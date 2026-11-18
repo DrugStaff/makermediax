@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Romko Tsubera — MAKER.MEDIAX: photo, video, design, branding, music. Czechia · Germany · Europe.">
+<meta property="og:title" content="Romko Tsubera — MakerMediaX">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romko Tsubera — MakerMediaX · EN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one cinematic scroll; chapters switch the whole page between ivory editorial and black club-night, with pinned horizontal galleries inside. */
+:root{
+  --ink:#0A0A0C;
+  --ivory:#F1EEE8;
+  --paper:#FAF8F4;
+  --blue:#3D7BFF;
+  --red:#FF3B30;
+  --violet:#8B3DFF;
+  --fg:#F1EEE8;
+  --mute:rgba(241,238,232,.62);
+  --line:rgba(241,238,232,.16);
+  --f-display:'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --f-body:'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif:'Cormorant Garamond', Georgia, serif;
+  --f-mono:'JetBrains Mono', ui-monospace, monospace;
+  --gut:clamp(18px, 4vw, 64px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.lenis, html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:var(--violet);color:#fff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.serif{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:0}
+.chrome{background:linear-gradient(100deg,#8b8f99 0%,#ffffff 18%,#b9bec8 32%,#f4f5f7 46%,#7d828c 60%,#ffffff 74%,#a9aeb8 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.wrap{padding-inline:var(--gut);max-width:1600px;margin-inline:auto}
+
+/* grain */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* preloader */
+.loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;pointer-events:none}
+.loader .half{position:absolute;left:0;right:0;height:50.5%;background:#050506}
+.loader .top{top:0}.loader .bot{bottom:0}
+.loader .core{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
+.loader img{width:clamp(110px,14vw,170px);filter:drop-shadow(0 0 30px rgba(61,123,255,.35)) drop-shadow(0 0 30px rgba(255,59,48,.25))}
+.loader .count{font-family:var(--f-display);font-weight:300;font-size:14px;letter-spacing:.3em;color:var(--mute)}
+.loader .bar{width:180px;height:1px;background:rgba(255,255,255,.12);overflow:hidden}
+.loader .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--violet),var(--red))}
+html:not(.js) .loader{display:none}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--gut);mix-blend-mode:difference;color:#fff}
+.nav .brand{font-family:var(--f-display);font-weight:500;font-size:14px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase}
+.nav .brand small{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;opacity:.7}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase;position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .chap{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;min-width:150px;text-align:right}
+.menu-btn{display:none;background:none;border:1px solid currentColor;border-radius:99px;padding:8px 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;min-height:40px}
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:85;background:linear-gradient(90deg,var(--blue),var(--violet),var(--red))}
+.mnav{position:fixed;inset:0;z-index:79;background:#050506;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:var(--gut);clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease)}
+.mnav.open{clip-path:inset(0 0 0 0)}
+.mnav a{font-family:var(--f-display);font-size:clamp(30px,9vw,56px);font-weight:500;text-decoration:none;line-height:1.15}
+
+/* cursor */
+.cur,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:150;border-radius:50%;transform:translate(-50%,-50%)}
+.cur{width:6px;height:6px;background:#fff;mix-blend-mode:difference}
+.cur-ring{width:38px;height:38px;border:1px solid rgba(255,255,255,.6);mix-blend-mode:difference;display:grid;place-items:center;transition:width .4s var(--ease),height .4s var(--ease),background .4s,border-color .4s}
+.cur-ring span{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#000;opacity:0;transition:opacity .3s}
+.cur-ring.big{width:96px;height:96px;background:#fff;border-color:#fff}
+.cur-ring.big span{opacity:1}
+@media (hover:none),(pointer:coarse){.cur,.cur-ring{display:none}}
+@media (hover:hover) and (pointer:fine){body.has-cursor,body.has-cursor a,body.has-cursor button,body.has-cursor [data-lb]{cursor:none}}
+
+/* sections */
+section{position:relative}
+.ch{padding-block:clamp(90px,14vw,190px)}
+html:not(.js) section[data-bg]{background:var(--sbg)}
+.light{--fg:#111114;--mute:rgba(17,17,20,.62);--line:rgba(17,17,20,.14);color:var(--fg)}
+.dark{--fg:#F1EEE8;--mute:rgba(241,238,232,.62);--line:rgba(241,238,232,.16);color:var(--fg)}
+
+/* hero */
+.hero{min-height:94vh;min-height:94svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding-bottom:clamp(28px,4vw,56px);padding-top:120px}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,rgba(10,10,12,.35) 0%,rgba(10,10,12,.75) 60%,#0A0A0C 100%)}
+.hero .inner{position:relative;z-index:2;display:flex;flex-direction:column;gap:clamp(18px,2.6vw,34px)}
+.hero h1{margin:0;font-family:var(--f-display);font-weight:900;font-size:clamp(58px,15.2vw,248px);line-height:.86;letter-spacing:-.035em;text-transform:uppercase}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln > span{display:inline-block}
+.hero h1 .ln:nth-child(2){text-align:right}
+.hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.roles{font-family:var(--f-display);font-weight:300;font-size:clamp(18px,2.2vw,30px);display:flex;gap:.4em;align-items:baseline;flex-wrap:wrap}
+.roles .rot{position:relative;display:inline-block;height:1.25em;overflow:hidden;vertical-align:bottom;min-width:15ch}
+.roles .rot b{position:absolute;left:0;top:0;font-weight:500;white-space:nowrap;transform:translateY(110%);transition:transform .8s var(--ease)}
+.roles .rot b.on{transform:translateY(0)}
+.roles .rot b.out{transform:translateY(-110%)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.04em;background:rgba(255,255,255,.04);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .4s,color .4s,border-color .4s}
+.btn.solid{background:#F1EEE8;color:#0A0A0C;border-color:#F1EEE8}
+.btn:hover{background:#fff;color:#0A0A0C;border-color:#fff}
+.btn svg{width:16px;height:16px}
+.scroll-cue{display:flex;align-items:center;gap:12px;color:var(--mute)}
+.scroll-cue i{display:block;width:1px;height:46px;background:linear-gradient(var(--fg),transparent);animation:cue 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* marquee */
+.marq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding-block:18px}
+.marq .trk{display:inline-flex;gap:48px;animation:marq 38s linear infinite;padding-right:48px}
+.marq.rev .trk{animation-direction:reverse}
+.marq span{font-family:var(--f-display);font-weight:500;font-size:clamp(22px,3.4vw,46px);text-transform:uppercase;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:48px}
+.marq span::after{content:"";width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--red))}
+.marq.small span{font-family:var(--f-mono);font-size:14px;letter-spacing:.14em;font-weight:400}
+.marq.small span::after{width:6px;height:6px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* about */
+.about .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.statement{grid-column:1/-1;margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(30px,5.2vw,84px);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.statement .w{opacity:.14;transition:opacity .2s}
+html:not(.js) .statement .w{opacity:1}
+.about .bio{grid-column:6/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;color:var(--mute);font-size:17px;max-width:900px}
+.about .bio p{margin:0}
+.about .bio strong{color:var(--fg);font-weight:600}
+.lbl{grid-column:1/6;display:flex;flex-direction:column;gap:12px}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(20px,4vw,60px)}
+.stat{padding:28px 20px 0 0;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--f-display);font-weight:300;font-size:clamp(46px,6vw,96px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:14px;max-width:22ch}
+
+/* section heading */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,90px)}
+.sh h2{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(40px,7vw,120px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+.sh p{margin:0;max-width:44ch;color:var(--mute)}
+
+/* services */
+.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.svc li{border-bottom:1px solid var(--line)}
+.svc .r{display:grid;grid-template-columns:80px minmax(0,1.2fr) minmax(0,1fr) 40px;gap:24px;align-items:center;padding:clamp(22px,3vw,40px) 0;position:relative}
+.svc .r::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(61,123,255,.12),rgba(139,61,255,.12),rgba(255,59,48,.12));transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:-1}
+.svc li:hover .r::before{transform:scaleY(1)}
+.svc h3{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(26px,4vw,58px);letter-spacing:-.03em;line-height:1;transition:transform .6s var(--ease)}
+.svc li:hover h3{transform:translateX(16px)}
+.svc .it{color:var(--mute);font-size:15px}
+.svc .arr{width:34px;height:34px;transition:transform .5s var(--ease)}
+.svc li:hover .arr{transform:rotate(-45deg)}
+.preview{position:fixed;left:0;top:0;width:min(340px,26vw);aspect-ratio:4/5;pointer-events:none;z-index:60;overflow:hidden;border-radius:14px;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .35s,transform .5s var(--ease)}
+.preview.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.preview img{width:100%;height:100%;object-fit:cover}
+@media (hover:none){.preview{display:none}}
+
+/* tools */
+.tools{padding-block:clamp(50px,7vw,100px)}
+.tools .mono{color:var(--mute);margin:0 var(--gut) 18px;display:block}
+
+/* index */
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);counter-reset:none}
+.idx a{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .5s var(--ease),color .3s}
+.idx a:hover{padding-left:18px}
+.idx .n{font-family:var(--f-mono);font-size:12px;color:var(--mute)}
+.idx .t{font-family:var(--f-display);font-weight:500;font-size:clamp(22px,3vw,42px);letter-spacing:-.02em;line-height:1.05}
+.idx .c{color:var(--mute);font-size:14px;text-align:right}
+
+/* case header */
+.case-h{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-bottom:clamp(50px,7vw,110px)}
+.case-h .num{grid-column:1/-1;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;color:var(--mute)}
+.case-h h2{grid-column:1/9;margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(44px,8.6vw,150px);line-height:.9;letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance}
+.case-h h2 .serif{text-transform:none;font-size:.62em;letter-spacing:-.01em;display:block;margin-top:.12em;font-weight:400}
+.case-h .meta{grid-column:9/-1;align-self:end;display:flex;flex-direction:column;gap:14px;font-size:15px}
+.case-h .meta div{display:grid;grid-template-columns:110px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:10px}
+.case-h .meta dt,.case-h .meta .k{color:var(--mute);font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding-top:3px}
+.case-h .lead{grid-column:1/8;margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.55;max-width:58ch}
+.tags{grid-column:8/-1;display:flex;flex-wrap:wrap;gap:8px;align-content:end}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px}
+
+/* media */
+.ph{position:relative;overflow:hidden;margin:0;border-radius:6px;background:rgba(127,127,127,.12)}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ph[data-lb]:hover img{transform:scale(1.045)}
+.ph figcaption,.cap{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:12px}
+.ph .tagai{position:absolute;left:12px;top:12px;background:rgba(10,10,12,.7);color:#F1EEE8;border-radius:99px;padding:4px 10px;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;backdrop-filter:blur(6px)}
+.contain img{object-fit:contain}
+.r34{aspect-ratio:3/4}.r23{aspect-ratio:2/3}.r32{aspect-ratio:3/2}.r11{aspect-ratio:1/1}.r169{aspect-ratio:16/9}.r916{aspect-ratio:9/16}.r45{aspect-ratio:4/5}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(10px,1.4vw,22px)}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.mt{margin-top:clamp(10px,1.4vw,22px)}
+.vtile{position:relative}
+.vtile .live{position:absolute;right:12px;top:12px;display:flex;gap:8px;align-items:center;background:rgba(10,10,12,.6);color:#fff;border-radius:99px;padding:5px 11px;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;backdrop-filter:blur(6px)}
+.vtile .live i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* horizontal track */
+.hwrap{overflow:hidden}
+.htrack{display:flex;gap:clamp(14px,2vw,28px);padding-inline:var(--gut);width:max-content;align-items:center}
+.hpanel{flex:0 0 auto;display:flex;flex-direction:column;gap:12px}
+.hpanel .ph{height:min(66vh,620px)}
+.hpanel .ph img{width:auto;height:100%}
+.hpanel.txt{width:min(420px,80vw);justify-content:center}
+.hpanel.txt h3{margin:0 0 14px;font-family:var(--f-display);font-weight:500;font-size:clamp(26px,3vw,44px);line-height:1.02;letter-spacing:-.02em}
+.hpanel.txt p{margin:0;color:var(--mute)}
+@media (max-width:900px),(prefers-reduced-motion:reduce){
+  .hwrap{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:10px}
+  .hpanel{scroll-snap-align:start}
+  .hpanel .ph{height:56vh}
+}
+
+/* lesni */
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatches span{width:64px;height:64px;border-radius:50%;display:grid;place-items:end center;font-family:var(--f-mono);font-size:9px;letter-spacing:.06em;padding-bottom:0;position:relative}
+.swatches span em{position:absolute;bottom:-20px;font-style:normal;color:var(--mute);white-space:nowrap}
+.lu-id{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);margin-top:clamp(60px,8vw,120px);align-items:stretch}
+.lu-id .logo{background:#163022;border-radius:6px;display:grid;place-items:center;padding:60px 20px;min-height:360px}
+.lu-id .logo img{width:min(260px,60%)}
+.lu-id .txt{display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding:clamp(10px,2vw,30px)}
+.lu-id h3{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(26px,3vw,44px);letter-spacing:-.02em;line-height:1.05}
+.lu-id p{margin:0;color:var(--mute);max-width:52ch}
+.phone{border-radius:34px;padding:10px;background:#0b130e;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.phone .ph{border-radius:26px}
+
+/* logofolio */
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
+.logo-t{aspect-ratio:1/1;border-radius:6px;display:grid;place-items:center;padding:14%;position:relative;overflow:hidden;transition:transform .7s var(--ease)}
+.logo-t img{max-height:100%;width:auto;max-width:100%;object-fit:contain;transition:transform .9s var(--ease)}
+.logo-t:hover img{transform:scale(1.08)}
+.logo-t .nm{position:absolute;left:14px;bottom:12px;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;transform:translateY(8px);transition:transform .5s var(--ease)}
+.logo-t:hover .nm{transform:translateY(0);opacity:1}
+.logo-t.full{padding:0}.logo-t.full img{width:100%;height:100%;object-fit:cover;max-height:none}
+
+/* mx */
+.mx-stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,4vw,70px);align-items:center}
+.tilt{perspective:900px}
+.tilt img{width:min(520px,100%);margin-inline:auto;filter:drop-shadow(0 0 60px rgba(61,123,255,.35)) drop-shadow(0 0 60px rgba(255,59,48,.25));transition:transform .2s linear}
+.fan{position:relative;height:clamp(420px,46vw,620px);margin-top:clamp(40px,6vw,90px)}
+.fan .ph{position:absolute;top:0;left:50%;width:min(300px,34%);aspect-ratio:1055/1491;transform-origin:50% 120%;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transition:transform .9s var(--ease)}
+.fan .ph:nth-child(1){transform:translateX(-50%) rotate(-14deg) translateX(-30%)}
+.fan .ph:nth-child(2){transform:translateX(-50%) rotate(-5deg) translateX(-10%)}
+.fan .ph:nth-child(3){transform:translateX(-50%) rotate(5deg) translateX(10%)}
+.fan .ph:nth-child(4){transform:translateX(-50%) rotate(14deg) translateX(30%)}
+.fan:hover .ph:nth-child(1){transform:translateX(-50%) rotate(-20deg) translateX(-82%)}
+.fan:hover .ph:nth-child(2){transform:translateX(-50%) rotate(-7deg) translateX(-28%)}
+.fan:hover .ph:nth-child(3){transform:translateX(-50%) rotate(7deg) translateX(28%)}
+.fan:hover .ph:nth-child(4){transform:translateX(-50%) rotate(20deg) translateX(82%)}
+
+/* noren */
+.noren-q{font-family:var(--f-display);font-weight:700;font-size:clamp(36px,7vw,120px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:0 0 clamp(40px,6vw,90px)}
+.noren-q .serif{text-transform:none;font-weight:400;display:block;font-size:.55em;letter-spacing:0;margin-top:.3em;color:#C9A7FF}
+.genres{display:flex;flex-wrap:wrap;gap:10px}
+.genres span{border:1px solid rgba(201,167,255,.4);color:#E6D8FF;border-radius:99px;padding:8px 16px;font-size:14px}
+
+/* contact */
+.contact h2{margin:0;font-family:var(--f-display);font-weight:900;font-size:clamp(54px,13vw,220px);line-height:.86;letter-spacing:-.05em;text-transform:uppercase}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(40px,6vw,90px)}
+.links a,.links button{display:flex;flex-direction:column;gap:6px;padding:26px 20px 26px 0;text-decoration:none;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+.links .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.links .v{font-family:var(--f-display);font-weight:500;font-size:clamp(16px,1.6vw,22px)}
+.links .v small{font-family:var(--f-mono);font-size:10px;color:var(--mute);margin-left:8px;letter-spacing:.1em}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:40px;color:var(--mute);font-size:13px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);opacity:0;z-index:120;background:#F1EEE8;color:#0A0A0C;border-radius:99px;padding:10px 20px;font-size:14px;transition:all .5s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:170;background:rgba(5,5,6,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:92vw;max-height:86vh;object-fit:contain;border-radius:4px;transform:scale(.96);transition:transform .6s var(--ease)}
+.lb.on img{transform:scale(1)}
+.lb button{position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:99px;width:52px;height:52px;display:grid;place-items:center;cursor:pointer}
+.lb .x{top:20px;right:20px}.lb .pv{left:20px;top:50%;transform:translateY(-50%)}.lb .nx{right:20px;top:50%;transform:translateY(-50%)}
+.lb .ct{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.6)}
+
+/* reveal states (only when motion is on) */
+html.anim [data-rv]{opacity:0;transform:translateY(50px)}
+html.anim .rv-img{clip-path:inset(100% 0 0 0)}
+html.anim .rv-img img{transform:scale(1.18)}
+html.anim .split .wd > span{transform:translateY(105%)}
+.split .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.split .wd > span{display:inline-block}
+
+@media (max-width:1100px){
+  .about .bio{grid-column:1/-1}
+  .lbl{grid-column:1/-1}
+  .case-h h2,.case-h .lead{grid-column:1/-1}
+  .case-h .meta,.tags{grid-column:1/-1}
+  .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .nav ul,.nav .chap{display:none}
+  .menu-btn{display:inline-flex;align-items:center}
+  .svc .r{grid-template-columns:50px minmax(0,1fr) 30px}
+  .svc .it{grid-column:2/3}
+  .svc .arr{grid-row:1;grid-column:3}
+  .idx a{grid-template-columns:44px minmax(0,1fr)}
+  .idx .c{grid-column:2;text-align:left}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about .bio{grid-template-columns:1fr}
+  .bento > *{grid-column:span 12}
+  .bento > .s3,.bento > .s4{grid-column:span 6}
+  .lu-id,.mx-stage{grid-template-columns:1fr}
+  .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .links{grid-template-columns:1fr 1fr}
+  .fan .ph{width:44%}
+}
+@media (max-width:520px){
+  .links{grid-template-columns:1fr}
+  .hero .row{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  .grain,.chrome,.marq .trk,.scroll-cue i{animation:none}
+  *{transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<div class="loader" aria-hidden="true">
+  <div class="half top"></div><div class="half bot"></div>
+  <div class="core"><img src="../img/mx-logo.png" alt=""><div class="bar"><i></i></div><div class="count">000</div></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div>
+<div class="cur-ring" aria-hidden="true"><span>Open</span></div>
+<div class="preview" aria-hidden="true"><img alt="" src="../img/wed-2.jpg"></div>
+
+<header class="nav">
+  <a class="brand" href="#top">Romko Tsubera<small>MAKER.MEDIAX</small></a>
+  <ul>
+    <li><a href="#works">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="../" data-ext>UA</a></li>
+  </ul>
+  <span class="chap" id="chap">00 / Intro</span>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button>
+</header>
+<nav class="mnav" id="mnav" aria-label="Mobile menu">
+  <a href="#works">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a><a href="../">Українською</a>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="hero dark" id="top" data-bg="#0A0A0C" data-chap="00 / Intro" style="--sbg:#0A0A0C">
+  <img class="poster" src="../vid/hero-poster.jpg" alt="">
+  <video src="../vid/hero.mp4" poster="../vid/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="shade"></div>
+  <div class="wrap inner">
+    <span class="mono" style="color:var(--mute)">Creative production · Photo · Video · Design · Music</span>
+    <h1 aria-label="Romko Tsubera"><span class="ln"><span class="chrome">Romko</span></span><span class="ln"><span class="chrome">Tsubera</span></span></h1>
+    <div class="row">
+      <div class="roles" aria-live="polite"><span>I'm a</span><span class="rot"><b class="on">photographer</b><b>videographer</b><b>designer</b><b>brand designer</b><b>marketer</b><b>DJ</b></span></div>
+      <div class="btns">
+        <a class="btn solid mag" href="#works">View work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <a class="btn mag" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="scroll-cue mono"><i></i>Scroll</div>
+      <span class="mono" style="color:var(--mute)">Czechia · Germany · Europe</span>
+    </div>
+  </div>
+</section>
+
+<div class="marq dark" style="background:#0A0A0C" aria-hidden="true"><div class="trk"><span>Photo</span><span>Video</span><span>Branding</span><span>Design</span><span>Marketing</span><span>Music</span><span>Photo</span><span>Video</span><span>Branding</span><span>Design</span><span>Marketing</span><span>Music</span></div></div>
+
+<!-- ABOUT -->
+<section class="ch about light" id="about" data-bg="#F1EEE8" data-chap="01 / About" style="--sbg:#F1EEE8">
+  <div class="wrap grid">
+    <div class="lbl"><span class="mono" style="color:var(--mute)">About</span></div>
+    <p class="statement" id="statement">I build atmospheres, identities and stories people remember. From the first frame to a finished brand.</p>
+    <div class="lbl" style="margin-top:20px"><span class="serif" style="font-size:clamp(26px,2.6vw,40px);line-height:1.1">Romko Tsubera,<br>founder of MAKER.MEDIAX</span></div>
+    <div class="bio" style="margin-top:20px">
+      <p data-rv>I picked up a camera at <strong>16</strong>. Back in Ukraine: weddings, graduation albums, studio work, portraits and reportage. That is where my love for real emotion and honest light comes from.</p>
+      <p data-rv>Then came video, commercial content, graphic design and marketing. Shooting festivals put me right next to the DJ booth, and that is how <strong>DJ NOREN</strong> started.</p>
+      <p data-rv>Today <strong>MAKER.MEDIAX</strong> is an independent production working across Czechia, Germany and Europe. I take a project from idea to finished material: shoot, edit, identity, print, social media.</p>
+      <p data-rv>My style is cinematic editorial: soft contrast, muted colour, fine film grain. Real photography as the base, graphics and AI as tools.</p>
+    </div>
+    <div class="stats">
+      <div class="stat" data-rv><b data-count="8">0</b><span>years in photography</span></div>
+      <div class="stat" data-rv><b data-count="5">0</b><span>disciplines: photo, video, design, marketing, music</span></div>
+      <div class="stat" data-rv><b data-count="12">0</b><span>chapters of work in this portfolio</span></div>
+      <div class="stat" data-rv><b data-count="4">0</b><span>languages in my projects: UA · CZ · DE · EN</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="ch dark" id="services" data-bg="#0A0A0C" data-chap="02 / Services" style="--sbg:#0A0A0C">
+  <div class="wrap">
+    <div class="sh"><h2 class="split">What I do</h2><p data-rv>One author for the whole chain: idea, shoot, edit, design and launch. That is why everything comes out in one style.</p></div>
+    <ul class="svc">
+      <li data-img="../img/wed-2.jpg"><div class="r"><span class="mono">01</span><h3>Photography</h3><span class="it">Portrait · weddings · concerts · fashion · product · travel</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></li>
+      <li data-img="../img/elya-art2.jpg"><div class="r"><span class="mono">02</span><h3>Video and editing</h3><span class="it">Ads · trailers · aftermovies · concert edits · Reels and TikTok · drone</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></li>
+      <li data-img="../img/lu-product-trio.jpg"><div class="r"><span class="mono">03</span><h3>Design and branding</h3><span class="it">Logos · identity · labels · print · shop windows · price lists</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></li>
+      <li data-img="../img/lu-social-cover.jpg"><div class="r"><span class="mono">04</span><h3>Marketing and social</h3><span class="it">Content plans · Stories · copy · ad campaigns</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></li>
+      <li data-img="../img/lu-photo-cottages.jpg"><div class="r"><span class="mono">05</span><h3>Websites</h3><span class="it">Landing pages and business websites, visual concepts</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></li>
+      <li data-img="../img/cover-terminal.jpg"><div class="r"><span class="mono">06</span><h3>Music</h3><span class="it">DJ NOREN · mashups · sound design for video</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="tools dark" data-bg="#0A0A0C" data-chap="02 / Services" style="--sbg:#0A0A0C" aria-label="Gear and software">
+  <span class="mono">Gear and software</span>
+  <div class="marq small"><div class="trk"><span>Sony A6500</span><span>Sigma 30mm f/1.4 Art</span><span>DJI Mavic 3 Pro</span><span>DJI Ronin RS3 Mini</span><span>Zoom H6</span><span>Pioneer DJ FLX4</span><span>Sony A6500</span><span>Sigma 30mm f/1.4 Art</span><span>DJI Mavic 3 Pro</span><span>DJI Ronin RS3 Mini</span><span>Zoom H6</span><span>Pioneer DJ FLX4</span></div></div>
+  <div class="marq small rev" style="border-top:0"><div class="trk"><span>Lightroom</span><span>Photoshop</span><span>DaVinci Resolve</span><span>Rekordbox</span><span>FL Studio</span><span>Reaper</span><span>Gemini</span><span>Veo</span><span>Suno</span><span>Hailuo</span><span>Lightroom</span><span>Photoshop</span><span>DaVinci Resolve</span><span>Rekordbox</span><span>FL Studio</span><span>Reaper</span><span>Gemini</span><span>Veo</span><span>Suno</span><span>Hailuo</span></div></div>
+</section>
+
+<!-- INDEX -->
+<section class="ch dark" id="works" data-bg="#0A0A0C" data-chap="03 / Work" style="--sbg:#0A0A0C">
+  <div class="wrap">
+    <div class="sh"><h2 class="split">Work</h2><p data-rv>Twelve chapters: brands, packaging, concerts, weddings, portraits, music. Hover a title to see a frame.</p></div>
+    <ul class="idx">
+      <li data-img="../img/lu-product-trio.jpg"><a href="#c-lesni"><span class="n">01</span><span class="t">Lesní Údolí</span><span class="c">Branding · packaging · retail · video</span></a></li>
+      <li data-img="../img/asiya-concept.jpg"><a href="#c-beauty"><span class="n">02</span><span class="t">Beauty identities</span><span class="c">Logos · price lists · content</span></a></li>
+      <li data-img="../img/fork-folder.jpg"><a href="#c-fork"><span class="n">03</span><span class="t">Forkozado Work</span><span class="c">Identity · print · Stories</span></a></li>
+      <li data-img="../img/mx-logo.png"><a href="#c-logos"><span class="n">04</span><span class="t">Logos</span><span class="c">Logofolio</span></a></li>
+      <li data-img="../img/deni-valentine.jpg"><a href="#c-promo"><span class="n">05</span><span class="t">Promo and HoReCa</span><span class="c">Social · stickers · product</span></a></li>
+      <li data-img="../img/elya-art1.jpg"><a href="#c-elya"><span class="n">06</span><span class="t">ELYAPLUGG — Prague</span><span class="c">Concert · video · art series</span></a></li>
+      <li data-img="../img/ugly-1.jpg"><a href="#c-live"><span class="n">07</span><span class="t">Concerts and the DJ scene</span><span class="c">Photo · video</span></a></li>
+      <li data-img="../img/wed-2.jpg"><a href="#c-wed"><span class="n">08</span><span class="t">Weddings</span><span class="c">Photo · reportage · directed</span></a></li>
+      <li data-img="../img/dk-3.jpg"><a href="#c-portrait"><span class="n">09</span><span class="t">Portrait and lifestyle</span><span class="c">Fashion · cars · dark fantasy</span></a></li>
+      <li data-img="../img/swiss-1.jpg"><a href="#c-travel"><span class="n">10</span><span class="t">Travel</span><span class="c">Venice · Milan · Switzerland</span></a></li>
+      <li data-img="../img/mx-price-main.jpg"><a href="#c-mx"><span class="n">11</span><span class="t">MAKER.MEDIAX</span><span class="c">Own brand</span></a></li>
+      <li data-img="../img/cover-coldfire.jpg"><a href="#c-noren"><span class="n">12</span><span class="t">DJ NOREN · AI</span><span class="c">Music · covers</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 01 LESNI -->
+<section class="ch dark" id="c-lesni" data-bg="#173024" data-chap="01 / Lesní Údolí" style="--sbg:#173024">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span>01 / 12</span><span>2026</span></div>
+      <h2 class="split">Lesní Údolí<span class="serif">forest, water, silence</span></h2>
+      <dl class="meta">
+        <div><dt>Client</dt><dd style="margin:0">Lesní Údolí · lesni-udoli.cz</dd></div>
+        <div><dt>Role</dt><dd style="margin:0">Creative, design, photo and video, marketing</dd></div>
+        <div><dt>Deliverables</dt><dd style="margin:0">Logo, 3 labels, shop windows, voucher, banner, trailer</dd></div>
+      </dl>
+      <p class="lead" data-rv>A private nature retreat in north-west Bohemia, two hours from Prague: cottages, a private lake, wellness and animals on site. It makes its own honey, pickled porcini and fermented cucumbers, and runs a small shop. The task: one visual language for everything a guest holds in their hands or scrolls past.</p>
+      <div class="tags" data-rv><span>Identity</span><span>Packaging</span><span>Print</span><span>Shop windows</span><span>Social</span><span>Video</span></div>
+    </div>
+
+    <div class="bento">
+      <div class="s7" style="display:flex;flex-direction:column;justify-content:space-between;gap:30px">
+        <figure class="ph rv-img r32" data-lb><img src="../img/lu-photo-cottages.jpg" alt="Lesní Údolí cottages and garden" loading="lazy"></figure>
+        <div>
+          <h3 style="margin:0 0 12px;font-family:var(--f-display);font-weight:500;font-size:clamp(24px,2.6vw,40px);letter-spacing:-.02em;line-height:1.05" data-rv>Vertical trailer: a couple drives the forest road to the cottages</h3>
+          <p style="margin:0;color:var(--mute);max-width:52ch" data-rv>Shot on Sony A6500, cut 9:16 for social. Cool, muted greens keep the colour of the place. The grounds were also filmed from the air.</p>
+        </div>
+      </div>
+      <div class="s5"><div class="phone vtile"><figure class="ph r916" style="margin:0"><video src="../vid/lesni.mp4" poster="../vid/lesni-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Lesní Údolí trailer clip"></video></figure><span class="live"><i></i>Trailer · 48 s</span></div></div>
+    </div>
+  </div>
+
+  <div class="hwrap" style="margin-top:clamp(70px,9vw,140px)" data-h>
+    <div class="htrack">
+      <div class="hpanel txt"><span class="mono" style="color:var(--mute)">Packaging</span><h3>Three labels, one village</h3><p>Every product gets its own illustrated scene: a timber cottage with porcini, a garden with the Czech flag, a swarm of bees for the honey. The line “Tradiční receptura z Lesního Údolí” and the green footer band hold the set together.</p></div>
+      <div class="hpanel" style="width:min(820px,84vw);justify-content:center;gap:14px">
+        <figure class="ph" data-lb style="height:auto"><img src="../img/lu-label-hriby.jpg" alt="Nakládané pravé hřiby label" loading="lazy" style="width:100%;height:auto"></figure>
+        <figure class="ph" data-lb style="height:auto"><img src="../img/lu-label-okurky.jpg" alt="Domácí kvašené okurky label" loading="lazy" style="width:100%;height:auto"></figure>
+        <figure class="ph" data-lb style="height:auto;width:62%"><img src="../img/lu-label-med.jpg" alt="Domácí lesní med label" loading="lazy" style="width:100%;height:auto"></figure>
+      </div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/lu-print-sheet.jpg" alt="Label print sheet in 4 sizes" loading="lazy"></figure><span class="cap">Print: 6×4 · 9×6 · 13×5 · 18×7 cm + honey seal</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/lu-product-trio.jpg" alt="Three-jar visualisation" loading="lazy"></figure><span class="cap">Product visualisation</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/lu-jars-light.jpg" alt="Jars in daylight" loading="lazy"></figure><span class="cap">Visualisation · daylight</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/lu-shop-window.jpg" alt="Obchůdek Lesní Údolí shop window" loading="lazy"></figure><span class="cap">Shop window · CZ / DE</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/lu-poster-winter.jpg" alt="Potraviny poster CZ/DE" loading="lazy"></figure><span class="cap">“Potraviny” panel · CZ / DE</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/lu-voucher.jpg" alt="Christmas gift voucher" loading="lazy"></figure><span class="cap">Gift voucher</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/lu-banner-dovolena.jpg" alt="Ad banner Vaše dovolená uprostřed přírody" loading="lazy"></figure><span class="cap">Ad banner</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/lu-social-cover.jpg" alt="Social cover Žít chvíli bez spěchu" loading="lazy"></figure><span class="cap">Social cover</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="lu-id">
+      <div class="logo"><img src="../img/lu-logo-white.png" alt="Lesní Údolí logo" loading="lazy"></div>
+      <div class="txt">
+        <div><span class="mono" style="color:var(--mute)">Identity</span><h3 style="margin-top:12px">An open circle and a sprout</h3></div>
+        <p>A light mark with a wide-spaced wordmark. It sits on every label, on the honey seal and on the voucher. The palette comes from the labels.</p>
+        <div class="swatches" style="margin-bottom:24px"><span style="background:#1E3B2A"><em>Forest</em></span><span style="background:#5B623A"><em>Moss</em></span><span style="background:#8F7231"><em>Bark</em></span><span style="background:#F2C493"><em>Honey</em></span><span style="background:#F7E6C9"><em>Linen</em></span></div>
+        <div style="display:flex;gap:18px;align-items:center;border-top:1px solid var(--line);padding-top:20px">
+          <figure class="ph" data-lb style="width:96px;height:140px;flex:0 0 auto"><img src="../img/lu-hobit.jpg" alt="HOBIT character concept, made with AI" loading="lazy"></figure>
+          <p style="font-size:15px"><b style="color:var(--fg)">HOBIT and ELFKA</b> are two guide characters for Stories. Concept stage, visuals generated with AI. The real product is the place; the characters only lead the guest through it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 BEAUTY -->
+<section class="ch light" id="c-beauty" data-bg="#F2E7E3" data-chap="02 / Beauty" style="--sbg:#F2E7E3">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span>02 / 12</span><span>Series</span></div>
+      <h2 class="split">Beauty identities<span class="serif">four studios, four characters</span></h2>
+      <dl class="meta">
+        <div><dt>Brands</dt><dd style="margin:0">Asiya Pink Studio · Stay Beauty Studio · MARIIASSMAKEUP · OLAMI studio</dd></div>
+        <div><dt>Role</dt><dd style="margin:0">Logo, brand collateral, price lists, content</dd></div>
+      </dl>
+      <p class="lead" data-rv>Rose gold and a line-drawn profile for Asiya. A black-and-gold B monogram for Stay Beauty. A copper M monogram and pastel price lists in two languages for a make-up artist. A neon mark for OLAMI.</p>
+      <div class="tags" data-rv><span>Logos</span><span>Brand book</span><span>Price lists</span><span>Photo shoot</span></div>
+    </div>
+    <div class="bento">
+      <figure class="ph rv-img s7 r11" data-lb><img src="../img/asiya-concept.jpg" alt="Asiya Pink Studio identity concept" loading="lazy"></figure>
+      <div class="s5" style="display:grid;gap:clamp(10px,1.4vw,22px)">
+        <figure class="ph rv-img r11" data-lb style="aspect-ratio:auto;height:100%"><img src="../img/asiya-logo.jpg" alt="Asiya Pink Studio logo" loading="lazy"></figure>
+      </div>
+      <figure class="ph rv-img s8 r32" data-lb><img src="../img/salon-photo.jpg" alt="Salon shoot" loading="lazy"></figure>
+      <figure class="ph rv-img s4 contain" data-lb style="background:#fff"><img src="../img/stay-logo.jpg" alt="Stay Beauty Studio logo" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r34" data-lb><img src="../img/stay-cenik.jpg" alt="Stay Beauty Studio price list" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r11" data-lb><img src="../img/mariia-logo.jpg" alt="MARIIASSMAKEUP logo" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r11" data-lb><img src="../img/mariia-visual.jpg" alt="MARIIASSMAKEUP visual" loading="lazy"></figure>
+      <figure class="ph rv-img s3 r916" data-lb style="aspect-ratio:759/1600"><img src="../img/mariia-price-ua.jpg" alt="MARIIASSMAKEUP price list, Ukrainian" loading="lazy"></figure>
+      <figure class="ph rv-img s3 r916" data-lb style="aspect-ratio:759/1600"><img src="../img/mariia-price-cz.jpg" alt="MARIIASSMAKEUP price list, Czech" loading="lazy"></figure>
+      <figure class="ph rv-img s6" data-lb style="aspect-ratio:3/2"><img src="../img/olami.jpg" alt="OLAMI studio neon logo" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 03 FORKOZADO -->
+<section class="ch dark" id="c-fork" data-bg="#0C0F17" data-chap="03 / Forkozado" style="--sbg:#0C0F17">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span>03 / 12</span><span>Prague</span></div>
+      <h2 class="split">Forkozado Work<span class="serif">«otevíráme dveře k novým příležitostem»</span></h2>
+      <dl class="meta">
+        <div><dt>Client</dt><dd style="margin:0">Forkozado work s.r.o. · personální agentura</dd></div>
+        <div><dt>Role</dt><dd style="margin:0">Identity, print, Stories</dd></div>
+      </dl>
+      <p class="lead" data-rv>A recruitment agency from Prague. An F/W mark in a hexagon, a black-and-gold palette, service icons on a honeycomb. A die-cut A4 folder, business cards and Stories for hiring in logistics, admin, production and construction.</p>
+      <div class="tags" data-rv><span>Logo</span><span>A4 folder</span><span>Business cards</span><span>Stories</span></div>
+    </div>
+    <div class="bento">
+      <figure class="ph rv-img s4" data-lb style="aspect-ratio:1147/1600"><img src="../img/fork-cover.jpg" alt="Forkozado Work cover" loading="lazy"></figure>
+      <div class="s8" style="display:grid;gap:clamp(10px,1.4vw,22px)">
+        <figure class="ph rv-img" data-lb style="aspect-ratio:1600/1209;background:#fff"><img src="../img/fork-folder.jpg" alt="Die-cut A4 folder layout" loading="lazy"></figure>
+      </div>
+      <figure class="ph rv-img s6" data-lb style="aspect-ratio:1600/877"><img src="../img/fork-cards.jpg" alt="Forkozado Work business cards" loading="lazy"></figure>
+      <figure class="ph rv-img s3" data-lb style="aspect-ratio:1147/1600"><img src="../img/fork-story1.jpg" alt="Stories listing job areas" loading="lazy"></figure>
+      <figure class="ph rv-img s3" data-lb style="aspect-ratio:1003/1400"><img src="../img/fork-story2.jpg" alt="Forkozado Stories" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 04 LOGOS -->
+<section class="ch light" id="c-logos" data-bg="#FAF8F4" data-chap="04 / Logos" style="--sbg:#FAF8F4">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span>04 / 12</span><span>Logofolio</span></div>
+      <h2 class="split">Logos<span class="serif">the mark that holds a brand</span></h2>
+      <p class="lead" data-rv>Marks for my own brand and for clients: a forest retreat, beauty salons, a make-up artist, a recruitment agency.</p>
+    </div>
+    <div class="logos">
+      <div class="logo-t" style="background:#050506"><img src="../img/mx-logo.png" alt="MAKER.MEDIAX" loading="lazy"><span class="nm" style="color:#fff">Maker.MediaX</span></div>
+      <div class="logo-t" style="background:#fff"><img src="../img/rm-mark.png" alt="RM monogram" loading="lazy"><span class="nm">RM / Maker.RM</span></div>
+      <div class="logo-t" style="background:#173024"><img src="../img/lu-logo-white.png" alt="Lesní Údolí" loading="lazy"><span class="nm" style="color:#fff">Lesní Údolí</span></div>
+      <div class="logo-t" style="background:#0A0A0C"><img src="../img/logo-fork.jpg" alt="Forkozado Work" loading="lazy"><span class="nm" style="color:#fff">Forkozado Work</span></div>
+                        <div class="logo-t full" style="background:#0A0A0C"><img src="../img/logo-vassago.jpg" alt="VASSAGO" loading="lazy"><span class="nm" style="color:#fff">Vassago</span></div>
+      <div class="logo-t full"><img src="../img/asiya-logo.jpg" alt="Asiya Pink Studio" loading="lazy"><span class="nm">Asiya Pink Studio</span></div>
+      <div class="logo-t" style="background:#fff"><img src="../img/stay-logo.jpg" alt="Stay Beauty Studio" loading="lazy"><span class="nm">Stay Beauty Studio</span></div>
+      <div class="logo-t full"><img src="../img/mariia-logo.jpg" alt="MARIIASSMAKEUP" loading="lazy"><span class="nm">Mariiassmakeup</span></div>
+      <div class="logo-t full"><img src="../img/olami.jpg" alt="OLAMI studio" loading="lazy" style="object-position:50% 45%"><span class="nm">Olami studio</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PROMO -->
+<section class="ch light" id="c-promo" data-bg="#EFE8DE" data-chap="05 / Promo" style="--sbg:#EFE8DE">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span>05 / 12</span><span>HoReCa · beauty · product</span></div>
+      <h2 class="split">Promo and HoReCa<span class="serif">what sells every day</span></h2>
+      <p class="lead" data-rv>Offers, holidays and stickers for Deni Fratelli pizzeria, a New Year post for Stories restaurant, a gift voucher for tattoo artist blackflex.ink, product photography of chocolate.</p>
+      <div class="tags" data-rv><span>Social</span><span>55 mm stickers</span><span>Vouchers</span><span>Product photography</span></div>
+    </div>
+    <div class="bento">
+      <figure class="ph rv-img s5 r11" data-lb><img src="../img/deni-valentine.jpg" alt="Deni Fratelli Valentine's offer" loading="lazy"></figure>
+      <figure class="ph rv-img s3 contain" data-lb style="background:#fff;aspect-ratio:910/1287"><img src="../img/deni-stickers.jpg" alt="Deni Fratelli 55 mm sticker sheet" loading="lazy"></figure>
+      <figure class="ph rv-img s4" data-lb style="aspect-ratio:9/16"><img src="../img/stories-ny.jpg" alt="Stories restaurant New Year post" loading="lazy"></figure>
+      <figure class="ph rv-img s7 r32" data-lb><img src="../img/zafir.jpg" alt="ZAFIR chocolate product shot" loading="lazy"></figure>
+      <figure class="ph rv-img s5" data-lb style="aspect-ratio:1600/1131"><img src="../img/blackflex-voucher.jpg" alt="blackflex.ink tattoo session voucher" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 06 ELYAPLUGG -->
+<section class="ch dark" id="c-elya" data-bg="#060608" data-chap="06 / ELYAPLUGG" style="--sbg:#060608">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span>06 / 12</span><span>2026 · Prague</span></div>
+      <h2 class="split">ELYAPLUGG<span class="serif">live in Prague</span></h2>
+      <dl class="meta">
+        <div><dt>Artist</dt><dd style="margin:0">ELYAPLUGG</dd></div>
+        <div><dt>Role</dt><dd style="margin:0">Photo, video, editing, grading</dd></div>
+        <div><dt>Deliverables</dt><dd style="margin:0">Reportage, backstage, vertical aftermovie, art series</dd></div>
+      </dl>
+      <p class="lead" data-rv>A Prague show from the street to the stage. Red and blue light, motion, sweat, a crowd of phones. Plus an art series: concert frames with heavier graphic treatment.</p>
+    </div>
+    <div class="bento">
+      <div class="s4"><div class="vtile"><figure class="ph r916" style="margin:0"><video src="../vid/elya.mp4" poster="../vid/elya-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ELYAPLUGG Prague aftermovie clip"></video></figure><span class="live"><i></i>Aftermovie</span></div></div>
+      <div class="s8" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,22px);align-content:start">
+        <figure class="ph rv-img r32" data-lb style="grid-column:1/-1"><img src="../img/elya-1.jpg" alt="ELYAPLUGG on stage" loading="lazy"></figure>
+        <figure class="ph rv-img r32" data-lb><img src="../img/elya-2.jpg" alt="ELYAPLUGG on the mic" loading="lazy"></figure>
+        <figure class="ph rv-img r32" data-lb><img src="../img/elya-3.jpg" alt="Concert guest" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+  <div class="hwrap" style="margin-top:clamp(70px,9vw,140px)" data-h>
+    <div class="htrack">
+      <div class="hpanel txt"><span class="mono" style="color:var(--mute)">Art series</span><h3>Concert Art Series</h3><p>Eight concert frames with their own treatment: light flares, deep red and blue, film texture.</p></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/elya-art1.jpg" alt="Art frame 1" loading="lazy"></figure></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/elya-art3.jpg" alt="Art frame 2" loading="lazy"></figure></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/elya-art2.jpg" alt="Art frame 3" loading="lazy"></figure></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/elya-art5.jpg" alt="Art frame 4" loading="lazy"></figure></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/elya-art4.jpg" alt="Art frame 5" loading="lazy"></figure></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/elya-art6.jpg" alt="Art frame 6" loading="lazy"></figure></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/elya-art7.jpg" alt="Art frame 7" loading="lazy"></figure></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/elya-art8.jpg" alt="Art frame 8" loading="lazy"></figure></div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(40px,6vw,90px)">
+    <div class="bento">
+      <figure class="ph rv-img s4 r23" data-lb><img src="../img/elya-4.jpg" alt="ELYAPLUGG backstage" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="../img/elya-5.jpg" alt="ELYAPLUGG backstage" loading="lazy"></figure>
+      <div class="s4" style="display:flex;flex-direction:column;justify-content:flex-end;gap:12px"><span class="mono" style="color:var(--mute)">Backstage</span><p style="margin:0;font-family:var(--f-serif);font-style:italic;font-size:clamp(26px,2.6vw,40px);line-height:1.15">Off stage, a minute before the next song.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 LIVE -->
+<section class="ch dark" id="c-live" data-bg="#0B0A14" data-chap="07 / Concerts" style="--sbg:#0B0A14">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span>07 / 12</span><span>Clubs · festivals</span></div>
+      <h2 class="split">Concerts and the DJ scene<span class="serif">lasers, smoke, crowd</span></h2>
+      <dl class="meta">
+        <div><dt>Artists</dt><dd style="margin:0">Kislo-Sladkiy · El Melfi · UglyStephan · Samuel Moreiro · VSX Prince</dd></div>
+        <div><dt>Role</dt><dd style="margin:0">Photo, video, editing</dd></div>
+      </dl>
+      <p class="lead" data-rv>Dark clubs, lasers and LED. The job is catching the peak: hands up, a flash across a face, the moment the room sings along.</p>
+    </div>
+    <div class="bento">
+      <div class="s7"><div class="vtile"><figure class="ph r169" style="margin:0"><video src="../vid/kyslo.mp4" poster="../vid/kyslo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Kislo-Sladkiy concert"></video></figure><span class="live"><i></i>Kislo-Sladkiy</span></div></div>
+      <div class="s5"><div class="vtile"><figure class="ph r169" style="margin:0;aspect-ratio:auto;height:100%"><video src="../vid/melfi.mp4" poster="../vid/melfi-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="El Melfi DJ set"></video></figure><span class="live"><i></i>El Melfi</span></div></div>
+      <figure class="ph rv-img s6 r32" data-lb><img src="../img/ugly-1.jpg" alt="UglyStephan on the decks" loading="lazy"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="../img/ugly-2.jpg" alt="UglyStephan with fans" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r32" data-lb><img src="../img/ugly-3.jpg" alt="Crowd at an UglyStephan show" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r32" data-lb><img src="../img/ugly-4.jpg" alt="UglyStephan on stage" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r32" data-lb><img src="../img/concert-crowd.jpg" alt="Club concert" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 08 WEDDINGS -->
+<section class="ch light" id="c-wed" data-bg="#F5F2EC" data-chap="08 / Weddings" style="--sbg:#F5F2EC">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span>08 / 12</span><span>Photo</span></div>
+      <h2 class="split">Weddings<span class="serif">natural light, real emotion</span></h2>
+      <dl class="meta">
+        <div><dt>Format</dt><dd style="margin:0">Reportage and directed, photo and video</dd></div>
+        <div><dt>Style</dt><dd style="margin:0">Soft contrast, creamy highlights, film colour</dd></div>
+      </dl>
+      <p class="lead" data-rv>Church ceremonies, civil weddings, city walks, a waterfall and rocks. Every couple gets their own story, told in one colour language.</p>
+    </div>
+    <div class="bento">
+      <figure class="ph rv-img s4 r23" data-lb><img src="../img/wed-2.jpg" alt="Couple in a garden" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="../img/wed-4.jpg" alt="Bride by a waterfall" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="../img/wed-3.jpg" alt="Kiss under a bridge" loading="lazy"></figure>
+      <figure class="ph rv-img s8 r32" data-lb><img src="../img/wed-12.jpg" alt="Church ceremony" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="../img/wed-11.jpg" alt="Bride with a candle" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="../img/wed-13.jpg" alt="Bride with an icon" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="../img/wed-9.jpg" alt="Bride with veil against mountains" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="../img/wed-8.jpg" alt="Couple walking to a timber arch" loading="lazy"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="../img/wed-10.jpg" alt="Candle in the bride's hand" loading="lazy"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="../img/wed-14.jpg" alt="Rings on flowers" loading="lazy"></figure>
+      <figure class="ph rv-img s3 r23" data-lb><img src="../img/wed-5.jpg" alt="Kiss by candlelight" loading="lazy"></figure>
+      <figure class="ph rv-img s3 r23" data-lb><img src="../img/wed-6.jpg" alt="Hands with rings" loading="lazy"></figure>
+      <figure class="ph rv-img s3 r23" data-lb><img src="../img/wed-1.jpg" alt="Couple by flowers" loading="lazy"></figure>
+      <figure class="ph rv-img s3 r23" data-lb><img src="../img/wed-7.jpg" alt="Bride with veil" loading="lazy"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="../img/wed-15.jpg" alt="Couple on a city street" loading="lazy"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="../img/wed-16.jpg" alt="Love story with roses" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 09 PORTRAIT -->
+<section class="ch dark" id="c-portrait" data-bg="#0E0E10" data-chap="09 / Portrait" style="--sbg:#0E0E10">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span>09 / 12</span><span>Photo</span></div>
+      <h2 class="split">Portrait and lifestyle<span class="serif">night city, forest, metal</span></h2>
+      <p class="lead" data-rv>A night fashion series with cars, dark fantasy in a smoky backlit forest, car lifestyle at sunset. Real photography, retouched by hand.</p>
+      <div class="tags" data-rv><span>Fashion</span><span>Lifestyle</span><span>Cars</span><span>Dark fantasy</span></div>
+    </div>
+    <div class="bento">
+      <figure class="ph rv-img s8 r32" data-lb><img src="../img/forest-1.jpg" alt="Dark fantasy in the forest" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="../img/dk-3.jpg" alt="Couple on the embankment" loading="lazy"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="../img/dk-1.jpg" alt="Night fashion shoot with a car" loading="lazy"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="../img/dk-6.jpg" alt="Night portrait by a car" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="../img/cars-1.jpg" alt="Portrait with a car" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="../img/cars-3.jpg" alt="Car headlight" loading="lazy"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="../img/cars-2.jpg" alt="Couple at sunset" loading="lazy"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="../img/forest-2.jpg" alt="Shaft of light in the forest" loading="lazy"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="../img/cars-4.jpg" alt="Two cars at sunset" loading="lazy"></figure>
+      <figure class="ph rv-img s12" data-lb style="aspect-ratio:21/9"><img src="../img/group-1.jpg" alt="Group fashion shoot" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 10 TRAVEL -->
+<section class="ch light" id="c-travel" data-bg="#E8EDEE" data-chap="10 / Travel" style="--sbg:#E8EDEE">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span>10 / 12</span><span>Italy · Switzerland</span></div>
+      <h2 class="split">Travel<span class="serif">people in places</span></h2>
+      <p class="lead" data-rv>Portraits on the road: the Grand Canal in Venice, Milan Cathedral at night, Swiss lakes and peaks.</p>
+    </div>
+  </div>
+  <div class="hwrap" data-h>
+    <div class="htrack">
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/venice-2.jpg" alt="Portrait on the Grand Canal" loading="lazy"></figure><span class="cap">Venice</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/swiss-1.jpg" alt="Chalet under the cliffs" loading="lazy"></figure><span class="cap">Switzerland</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/venice-1.jpg" alt="Portrait on a pier" loading="lazy"></figure><span class="cap">Venice</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/milan-1.jpg" alt="Milan Cathedral at night" loading="lazy"></figure><span class="cap">Milan</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/swiss-3.jpg" alt="Portrait by the lake" loading="lazy"></figure><span class="cap">Switzerland</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/venice-3.jpg" alt="Couple in Venice" loading="lazy"></figure><span class="cap">Venice</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/swiss-2.jpg" alt="Swiss mountains" loading="lazy"></figure><span class="cap">Switzerland</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="../img/swiss-4.jpg" alt="Couple in the mountains" loading="lazy"></figure><span class="cap">Switzerland</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 MAKER.MEDIAX -->
+<section class="ch dark" id="c-mx" data-bg="#050506" data-chap="11 / MAKER.MEDIAX" style="--sbg:#050506">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span>11 / 12</span><span>Own brand</span></div>
+      <h2 class="split"><span class="chrome">Maker.MediaX</span><span class="serif">enter the euphoria</span></h2>
+      <p class="lead" data-rv>My production brand. A chrome MX mark charged with blue and red energy, an RM monogram and 2026 price lists for photo, video and design, all in one technical style.</p>
+      <div class="tags" data-rv><span>Logo</span><span>Monogram</span><span>Price lists</span><span>5×5 cm sticker</span></div>
+    </div>
+    <div class="mx-stage">
+      <div class="tilt" id="tilt"><img src="../img/mx-logo.png" alt="MAKER.MEDIAX mark" loading="lazy"></div>
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <p data-rv style="margin:0;font-family:var(--f-serif);font-style:italic;font-size:clamp(28px,3vw,46px);line-height:1.12">Blue on the left, red on the right, chrome in the middle. A mark that hits like bass on a dancefloor.</p>
+        <p data-rv style="margin:0;color:var(--mute)">A 5×5 cm sticker design: matte black ground, a large translucent MAKER MEDIA, a chrome MX in gloss UV varnish and a thin blue-violet beam.</p>
+        <div data-rv style="background:#fff;border-radius:6px;padding:28px;width:min(260px,60%)"><img src="../img/rm-mark.png" alt="RM monogram" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="fan" aria-label="MAKER.MEDIAX price lists">
+      <figure class="ph" data-lb><img src="../img/mx-price-main.jpg" alt="MAKER.MEDIAX 2026 price list" loading="lazy"></figure>
+      <figure class="ph" data-lb><img src="../img/mx-price-photo.jpg" alt="Photo price list" loading="lazy"></figure>
+      <figure class="ph" data-lb><img src="../img/mx-price-video.jpg" alt="Video price list" loading="lazy"></figure>
+      <figure class="ph" data-lb><img src="../img/mx-price-design.jpg" alt="Design and print prices" loading="lazy"></figure>
+    </div>
+    <p class="cap" style="text-align:center">Hover to fan out the price lists</p>
+  </div>
+</section>
+
+<!-- 12 NOREN -->
+<section class="ch dark" id="c-noren" data-bg="#130A22" data-chap="12 / DJ NOREN" style="--sbg:#130A22">
+  <div class="wrap">
+    <div class="num mono" style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;color:var(--mute);margin-bottom:clamp(40px,6vw,90px)"><span>12 / 12</span><span>Music · AI</span></div>
+    <p class="noren-q split">Stone outside. Energy inside.<span class="serif">DJ NOREN — antique sculpture meets rave</span></p>
+    <div class="bento">
+      <div class="s5" style="display:flex;flex-direction:column;gap:24px;justify-content:space-between">
+        <p data-rv style="margin:0;color:var(--mute)">My DJ project. Techno and rave culture meet antique art: violet plasma, white, gold. I play on a Pioneer DJ FLX4 in Rekordbox and make mashups and sound design for concert videos.</p>
+        <div class="genres" data-rv><span>Techno</span><span>Hard Techno</span><span>Neo Rave</span><span>Trance</span><span>Melodic Techno</span></div>
+        <p data-rv class="cap" style="margin:0">Track covers · made with AI</p>
+      </div>
+      <figure class="ph rv-img s7 r11" data-lb style="aspect-ratio:auto"><div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,22px);height:100%"><img src="../img/cover-coldfire.jpg" alt="Cold Fire track cover" loading="lazy" style="aspect-ratio:1/1;height:auto;border-radius:6px"><img src="../img/cover-terminal.jpg" alt="Terminal Euphoria track cover" loading="lazy" style="aspect-ratio:1/1;height:auto;border-radius:6px"></div><span class="tagai">AI</span></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="ch contact dark" id="contact" data-bg="#0A0A0C" data-chap="Contact" style="--sbg:#0A0A0C">
+  <div class="wrap">
+    <span class="mono" style="color:var(--mute)">Got a project?</span>
+    <h2 class="split" style="margin-top:20px">Let's <span class="chrome">make</span> it</h2>
+    <div class="links">
+      <a href="https://www.instagram.com/maker.mediax/" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@maker.mediax</span></a>
+      <a href="https://t.me/makermediaa" target="_blank" rel="noopener"><span class="k">Telegram</span><span class="v">@makermediaa</span></a>
+      <button type="button" data-copy="tsubera@biben.cz"><span class="k">Email</span><span class="v">tsubera@biben.cz<small>copy</small></span></button>
+      <button type="button" data-copy="+420728604363"><span class="k">Phone / WhatsApp</span><span class="v">+420 728 604 363<small>copy</small></span></button>
+    </div>
+  </div>
+  <div class="marq" style="margin-top:clamp(60px,8vw,120px)" aria-hidden="true"><div class="trk"><span class="chrome">Maker.MediaX</span><span>Enter the Euphoria</span><span class="chrome">Maker.MediaX</span><span>Enter the Euphoria</span><span class="chrome">Maker.MediaX</span><span>Enter the Euphoria</span></div></div>
+  <div class="wrap foot"><span>© 2026 Romko Tsubera · MAKER.MEDIAX</span><span>TikTok @rmtsubera · Instagram @rmtsubera</span><a href="#top" style="text-decoration:none">Back to top ↑</a></div>
+</section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <img alt="" id="lbImg">
+  <button class="x" id="lbX" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="pv" id="lbP" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="nx" id="lbN" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+  <span class="ct" id="lbC"></span>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasG=!!(window.gsap&&window.ScrollTrigger);
+  var finePtr=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* split headings into words */
+  $$('.split').forEach(function(el){
+    var walk=function(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          var parts=n.textContent.split(/(\s+)/);var frag=document.createDocumentFragment();
+          parts.forEach(function(p){
+            if(!p)return;
+            if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(p));return;}
+            var w=document.createElement('span');w.className='wd';var i=document.createElement('span');i.textContent=p;w.appendChild(i);frag.appendChild(w);
+          });
+          node.replaceChild(frag,n);
+        } else if(n.nodeType===1 && !n.classList.contains('wd') && !n.classList.contains('chrome')){walk(n);}
+      });
+    };
+    walk(el);
+  });
+  /* statement words for scroll fill */
+  var st=$('#statement');
+  if(st){st.innerHTML=st.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');}
+
+  /* role rotator */
+  var roles=$$('.roles .rot b'),ri=0;
+  if(roles.length&&!reduce){setInterval(function(){var a=roles[ri];a.classList.remove('on');a.classList.add('out');ri=(ri+1)%roles.length;var b=roles[ri];b.classList.remove('out');void b.offsetWidth;b.classList.add('on');setTimeout(function(){a.classList.remove('out')},800);},2200);}
+
+  /* toast + copy */
+  var toast=$('#toast');
+  function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(function(){toast.classList.remove('on')},2200);}
+  $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-copy');try{navigator.clipboard.writeText(v).then(function(){say('Copied: '+v)},function(){say(v)})}catch(e){say(v)}})});
+
+  /* mobile menu */
+  var mb=$('#menuBtn'),mn=$('#mnav');
+  mb.addEventListener('click',function(){var o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';});
+  $$('#mnav a').forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='Menu';})});
+
+  /* lightbox */
+  var lbItems=$$('[data-lb]'),lb=$('#lb'),lbImg=$('#lbImg'),lbC=$('#lbC'),cur=0;
+  function srcOf(f){var i=f.querySelector('img');return i?i.getAttribute('src'):''}
+  function show(i){cur=(i+lbItems.length)%lbItems.length;var f=lbItems[cur];lbImg.src=srcOf(f);var im=f.querySelector('img');lbImg.alt=im?im.alt:'';lbC.textContent=(cur+1)+' / '+lbItems.length;}
+  function open(i){show(i);lb.classList.add('on');if(window.__lenis)window.__lenis.stop();$('#lbX').focus();}
+  function close(){lb.classList.remove('on');if(window.__lenis)window.__lenis.start();}
+  lbItems.forEach(function(f,i){f.setAttribute('tabindex','0');f.setAttribute('role','button');f.addEventListener('click',function(){open(i)});f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})});
+  $('#lbX').addEventListener('click',close);$('#lbP').addEventListener('click',function(){show(cur-1)});$('#lbN').addEventListener('click',function(){show(cur+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+  var tx=0;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+
+  /* videos: play only when visible */
+  var vids=$$('video');
+  if('IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause();})},{threshold:.15});vids.forEach(function(v){vo.observe(v)});}
+
+  /* cursor + hover preview */
+  var dot=$('.cur'),ring=$('.cur-ring'),pv=$('.preview'),pvImg=pv.querySelector('img');
+  var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,px=mx,py=my;
+  if(finePtr){
+    document.body.classList.add('has-cursor');
+    addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.transform='translate('+mx+'px,'+my+'px) translate(-50%,-50%)';});
+    (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;px+=(mx-px)*.1;py+=(my-py)*.1;ring.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';pv.style.left=px+'px';pv.style.top=py+'px';requestAnimationFrame(loop)})();
+    lbItems.forEach(function(f){f.addEventListener('mouseenter',function(){ring.classList.add('big')});f.addEventListener('mouseleave',function(){ring.classList.remove('big')})});
+    $$('.svc li, .idx li').forEach(function(li){li.addEventListener('mouseenter',function(){pvImg.src=li.getAttribute('data-img');pv.classList.add('on')});li.addEventListener('mouseleave',function(){pv.classList.remove('on')})});
+    /* magnetic */
+    $$('.mag').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();var x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;b.style.transform='translate('+x*.25+'px,'+y*.35+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});
+    /* tilt */
+    var tl=$('#tilt');if(tl){var ti=tl.querySelector('img');tl.addEventListener('mousemove',function(e){var r=tl.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ti.style.transform='rotateY('+x*24+'deg) rotateX('+(-y*24)+'deg) scale(1.03)'});tl.addEventListener('mouseleave',function(){ti.style.transform=''})}
+  }
+
+  /* chapter label + progress (works without GSAP too) */
+  var chap=$('#chap'),prog=$('.progress');
+  var secs=$$('section[data-chap]');
+  function onScroll(){var h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';var mid=innerHeight*.45,lab=null;secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)lab=s.getAttribute('data-chap')});if(lab&&chap.textContent!==lab)chap.textContent=lab;}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* counters (no-motion fallback) */
+  function setCounts(){$$('[data-count]').forEach(function(b){b.textContent=b.getAttribute('data-count')})}
+
+  if(!hasG||reduce){
+    setCounts();
+    $$('.statement .w').forEach(function(w){w.style.opacity=1});
+    var L0=$('.loader');if(L0)L0.remove();
+    $$('section[data-bg]').forEach(function(s){s.style.background=s.getAttribute('data-bg')});
+    return;
+  }
+
+  /* ===== motion on ===== */
+  root.classList.add('anim');
+  gsap.registerPlugin(ScrollTrigger);
+  var lenis=null;
+  if(window.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');var t=id==='#top'?0:$(id);if(t!==null&&t!==undefined){e.preventDefault();lenis.scrollTo(t,{offset:0,duration:1.6})}})});
+  }
+
+  /* body background morph between chapters */
+  document.body.style.backgroundColor='#0A0A0C';
+  secs.forEach(function(s){
+    var bg=s.getAttribute('data-bg');
+    ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',onEnter:function(){gsap.to(document.body,{backgroundColor:bg,duration:.9,ease:'power2.out',overwrite:true})},onEnterBack:function(){gsap.to(document.body,{backgroundColor:bg,duration:.9,ease:'power2.out',overwrite:true})}});
+  });
+
+  /* preloader */
+  var L=$('.loader'),cnt=$('.loader .count'),bar=$('.loader .bar i'),o={v:0};
+  var intro=gsap.timeline({onComplete:function(){if(L)L.remove();}});
+  intro.to(o,{v:100,duration:1.5,ease:'power2.inOut',onUpdate:function(){var n=Math.round(o.v);cnt.textContent=('00'+n).slice(-3);bar.style.width=n+'%'}})
+       .to('.loader .core',{opacity:0,scale:.9,duration:.4,ease:'power2.in'})
+       .to('.loader .top',{yPercent:-100,duration:1.1,ease:'expo.inOut'},'<')
+       .to('.loader .bot',{yPercent:100,duration:1.1,ease:'expo.inOut'},'<')
+       .from('.hero h1 .ln > span',{yPercent:110,duration:1.4,stagger:.12,ease:'expo.out'},'-=.55')
+       .from('.hero video, .hero .poster',{scale:1.25,duration:2.2,ease:'expo.out'},'<')
+       .from('.hero .inner > .mono, .hero .row',{y:30,opacity:0,duration:1,stagger:.1,ease:'expo.out'},'-=1.4');
+  setTimeout(function(){if(document.body.contains(L)){intro.progress(1)}},6000);
+
+  /* hero parallax */
+  gsap.to('.hero h1',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero video',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* split headings */
+  $$('.split').forEach(function(el){if(el.closest('.hero'))return;gsap.to(el.querySelectorAll('.wd > span'),{yPercent:0,y:0,duration:1.2,stagger:.06,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 85%'}})});
+  gsap.set('.split .wd > span',{yPercent:105});
+
+  /* generic reveals */
+  $$('[data-rv]').forEach(function(el){gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}})});
+  $$('.rv-img').forEach(function(el){var im=el.querySelector('img');var tl=gsap.timeline({scrollTrigger:{trigger:el,start:'top 92%'}});tl.to(el,{clipPath:'inset(0% 0 0 0)',duration:1.3,ease:'expo.inOut'});if(im)tl.to(im,{scale:1,duration:1.6,ease:'expo.out'},'<.1');});
+
+  /* statement fill */
+  gsap.to('.statement .w',{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:'#statement',start:'top 80%',end:'bottom 40%',scrub:true}});
+
+  /* counters */
+  $$('[data-count]').forEach(function(b){var n=+b.getAttribute('data-count'),c={v:0};ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:function(){gsap.to(c,{v:n,duration:1.8,ease:'power3.out',onUpdate:function(){b.textContent=Math.round(c.v)}})}})});
+
+  /* index rows stagger */
+  gsap.from('.idx li',{y:40,opacity:0,duration:1,stagger:.05,ease:'expo.out',scrollTrigger:{trigger:'.idx',start:'top 85%'}});
+  gsap.from('.svc li',{y:40,opacity:0,duration:1,stagger:.07,ease:'expo.out',scrollTrigger:{trigger:'.svc',start:'top 85%'}});
+
+  /* horizontal pinned galleries (desktop) */
+  gsap.matchMedia().add('(min-width: 901px)',function(){
+      $$('[data-h]').forEach(function(w){
+        var tr=w.querySelector('.htrack');
+        var dist=function(){return Math.max(0,tr.scrollWidth-innerWidth)};
+        gsap.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:w,start:'center center',end:function(){return '+='+dist()},pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
+        w.querySelectorAll('.hpanel .ph img').forEach(function(im){gsap.fromTo(im,{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:w,start:'center center',end:function(){return '+='+dist()},scrub:true}})});
+      });
+  });
+
+  /* image parallax inside big frames */
+  $$('.bento .ph.r32 img').forEach(function(im){gsap.fromTo(im,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:im.parentNode,start:'top bottom',end:'bottom top',scrub:true}})});
+
+  /* logo tiles pop */
+  gsap.from('.logo-t',{scale:.9,opacity:0,duration:1,stagger:{each:.05,from:'random'},ease:'expo.out',scrollTrigger:{trigger:'.logos',start:'top 80%'}});
+
+  /* marquee speed reacts to scroll velocity */
+  if(lenis){var mq=$$('.marq .trk');lenis.on('scroll',function(e){var v=Math.min(Math.abs(e.velocity||0)/30,3);mq.forEach(function(t){t.style.animationDuration=(38/(1+v))+'s'})});}
+
+  addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+</body>
+</html>
