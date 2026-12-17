@@ -2,7 +2,7 @@
 // Static page from ./public + overrides from D1 (texts, images, cases, SEO) edited in the MMX panel.
 // Media uploaded in the panel live in KV (MEDIA) and are served from /m/<id>.
 
-const LANGS = { ua: { path: '/', file: '/index.html', html: 'uk' }, en: { path: '/en/', file: '/en/index.html', html: 'en' } };
+const LANGS = { ua: { path: '/', file: '/index.html', html: 'uk' }, en: { path: '/en/', file: '/en/index.html', html: 'en' }, cz: { path: '/cz/', file: '/cz/index.html', html: 'cs' } };
 const T_TYPES = new Set(['t', 'l']); // per-language fields; the rest are shared by both languages
 
 const SCHEMA = [
@@ -48,7 +48,8 @@ function caseBlocks(html, tag) {
 
 const LBL = {
   ua: { client: 'Клієнт', role: 'Роль', what: 'Що є' },
-  en: { client: 'Client', role: 'Role', what: 'Deliverables' }
+  en: { client: 'Client', role: 'Role', what: 'Deliverables' },
+  cz: { client: 'Klient', role: 'Role', what: 'Výstupy' }
 };
 const BENTO = ['s8 r32', 's4 r23', 's4 r23', 's4 r23', 's4 r23', 's6 r32', 's6 r32', 's7 r32', 's5 r11'];
 function mediaTag(src, alt, cls, i) {
@@ -166,7 +167,7 @@ function rewriter(lang, st, env, url, edit, total) {
         const desc = seo('desc');
         el.append(`
 <link rel="canonical" href="${site}${LANGS[lang].path}">
-<link rel="alternate" hreflang="uk" href="${site}/"><link rel="alternate" hreflang="en" href="${site}/en/"><link rel="alternate" hreflang="x-default" href="${site}/">
+<link rel="alternate" hreflang="uk" href="${site}/"><link rel="alternate" hreflang="en" href="${site}/en/"><link rel="alternate" hreflang="cs" href="${site}/cz/"><link rel="alternate" hreflang="x-default" href="${site}/">
 <meta property="og:type" content="website"><meta property="og:url" content="${site}${LANGS[lang].path}">
 <meta property="og:image" content="${esc(abs)}"><meta name="twitter:card" content="summary_large_image">
 ${desc ? `<meta property="og:description" content="${esc(desc)}">` : ''}
@@ -228,7 +229,7 @@ async function lead(req, env, ctx) {
   let b = {}; try { b = await req.json(); } catch { return jres({ error: 'bad request' }, 400); }
   if (b.company) return jres({ ok: true }); // honeypot
   const s = (v, n) => String(v ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, n);
-  const row = { name: s(b.name, 120), contact: s(b.contact, 200), message: s(b.message, 3000), kind: s(b.kind, 200), lang: b.lang === 'en' ? 'en' : 'ua', src: s(b.src, 200) };
+  const row = { name: s(b.name, 120), contact: s(b.contact, 200), message: s(b.message, 3000), kind: s(b.kind, 200), lang: b.lang === 'en' ? 'en' : b.lang === 'cs' || b.lang === 'cz' ? 'cz' : 'ua', src: s(b.src, 200) };
   if (!row.contact) return jres({ error: 'contact required' }, 400);
   await ensureSchema(env.DB);
   const ip = await sha((req.headers.get('cf-connecting-ip') || '') + '|mmx-lead');
@@ -246,9 +247,11 @@ export default {
     const url = new URL(req.url);
     const p = url.pathname;
     if ((p === '/' || p === '/index.html') && (req.method === 'GET' || req.method === 'HEAD')) return renderPage(req, env, url, 'ua');
-    if ((p === '/en/' || p === '/en' || p === '/en/index.html') && (req.method === 'GET' || req.method === 'HEAD')) {
-      if (p === '/en') return Response.redirect(url.origin + '/en/' + url.search, 301);
-      return renderPage(req, env, url, 'en');
+    for (const lg of ['en', 'cz']) {
+      if ((p === `/${lg}/` || p === `/${lg}` || p === `/${lg}/index.html`) && (req.method === 'GET' || req.method === 'HEAD')) {
+        if (p === `/${lg}`) return Response.redirect(url.origin + `/${lg}/` + url.search, 301);
+        return renderPage(req, env, url, lg);
+      }
     }
     if (p.startsWith('/m/') && (req.method === 'GET' || req.method === 'HEAD')) return media(req, env, p.slice(3));
     if (p === '/api/lead' && req.method === 'POST') {
@@ -259,7 +262,7 @@ export default {
       o.headers.set('access-control-allow-origin', '*'); o.headers.set('cache-control', 'no-cache'); return o;
     }
     if (p === '/robots.txt') return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { 'content-type': 'text/plain' } });
-    if (p === '/sitemap.xml') return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url.origin}/</loc></url><url><loc>${url.origin}/en/</loc></url></urlset>`, { headers: { 'content-type': 'application/xml' } });
+    if (p === '/sitemap.xml') return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url.origin}/</loc></url><url><loc>${url.origin}/en/</loc></url><url><loc>${url.origin}/cz/</loc></url></urlset>`, { headers: { 'content-type': 'application/xml' } });
     const r = await env.ASSETS.fetch(req);
     return r;
   }

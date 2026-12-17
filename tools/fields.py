@@ -32,6 +32,7 @@ def collect(path):
     return s, vals, secs
 ua_s, ua, secs_ua = collect('public/index.html')
 en_s, en, secs_en = collect('public/en/index.html')
+cz_s, cz, secs_cz = collect('public/cz/index.html')
 from annotate import inner_html
 TYPES = {'data-k':'t','data-ki':'i','data-kp':'i','data-kh':'i','data-kn':'n','data-kc':'c','data-ka':'a','data-kl':'l'}
 fields = []
@@ -40,10 +41,10 @@ for k, f in ua.items():
     if f['attr'] == 'data-ki' and f['tag'] == 'video': t = 'v'
     item = {'k': k, 't': t, 's': k.split('.')[0]}
     if t in ('t',):
-        item['ua'] = inner_html(ua_s, f['node']); item['en'] = inner_html(en_s, en[k]['node'])
+        item['ua'] = inner_html(ua_s, f['node']); item['en'] = inner_html(en_s, en[k]['node']); item['cz'] = inner_html(cz_s, cz[k]['node'])
         item['tag'] = f['tag']
     elif t == 'l':
-        item['ua'] = f['v']; item['en'] = en[k]['v']
+        item['ua'] = f['v']; item['en'] = en[k]['v']; item['cz'] = cz[k]['v']
     elif t in ('i','v'):
         item['v'] = norm(f['v'], 'ua')
         if f['attr'] == 'data-kh': item['hover'] = 1
@@ -54,19 +55,19 @@ for k, f in ua.items():
         item['v'] = f['v']
     fields.append(item)
 secs = []
-for a, b in zip(secs_ua, secs_en):
-    secs.append({'id': a['id'], 'ua': a['title'], 'en': b['title'], 'case': a['case']})
-names = {'nav': ('Меню зверху', 'Top menu'), 'mnav': ('Мобільне меню', 'Mobile menu'), 'marq1': ('Біжучий рядок', 'Marquee')}
-secs = [{'id': 'nav', 'ua': names['nav'][0], 'en': names['nav'][1], 'case': False}, {'id': 'mnav', 'ua': names['mnav'][0], 'en': names['mnav'][1], 'case': False}] + secs
-secs.insert(3, {'id': 'marq1', 'ua': names['marq1'][0], 'en': names['marq1'][1], 'case': False})
+for a, b, c in zip(secs_ua, secs_en, secs_cz):
+    secs.append({'id': a['id'], 'ua': a['title'], 'en': b['title'], 'cz': c['title'], 'case': a['case']})
+names = {'nav': ('Меню зверху', 'Top menu', 'Horní menu'), 'mnav': ('Мобільне меню', 'Mobile menu', 'Mobilní menu'), 'marq1': ('Біжучий рядок', 'Marquee', 'Běžící řádek')}
+secs = [{'id': 'nav', 'ua': names['nav'][0], 'en': names['nav'][1], 'cz': names['nav'][2], 'case': False}, {'id': 'mnav', 'ua': names['mnav'][0], 'en': names['mnav'][1], 'cz': names['mnav'][2], 'case': False}] + secs
+secs.insert(3, {'id': 'marq1', 'ua': names['marq1'][0], 'en': names['marq1'][1], 'cz': names['marq1'][2], 'case': False})
 for s in secs:
-    if s['id'] == 'tools': s['ua'], s['en'] = 'Техніка та софт', 'Gear & software'
+    if s['id'] == 'tools': s['ua'], s['en'], s['cz'] = 'Техніка та софт', 'Gear & software', 'Technika a software'
 # cases with cover (first image) and title
 cases = []
 for s in secs:
     if not s['case']: continue
     imgs = [f for f in fields if f['s'] == s['id'] and f['t'] == 'i' and not f.get('poster')]
     title = re.sub(r'^\d+\s*/\s*', '', s['ua'])
-    cases.append({'id': s['id'], 'ua': title, 'en': re.sub(r'^\d+\s*/\s*', '', s['en']), 'cover': imgs[0]['v'] if imgs else ''})
+    cases.append({'id': s['id'], 'ua': title, 'en': re.sub(r'^\d+\s*/\s*', '', s['en']), 'cz': re.sub(r'^\d+\s*/\s*', '', s['cz']), 'cover': imgs[0]['v'] if imgs else ''})
 json.dump({'v': 1, 'sections': secs, 'cases': cases, 'fields': fields}, open('public/fields.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(fields), 'fields,', len(cases), 'cases,', len(secs), 'sections')

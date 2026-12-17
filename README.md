@@ -1,6 +1,6 @@
 # Romko Tsubera — MakerMediaX · портфоліо
 
-Сайт на Cloudflare Workers: https://makermediax.tsuberaromko.workers.dev (UA) і `/en/` (EN).
+Сайт на Cloudflare Workers: https://makermediax.tsuberaromko.workers.dev (UA), `/en/` (EN) і `/cz/` (CZ).
 Редагується з MMX панелі → **Редактор портфоліо** (тексти, фото, відео, кейси, заявки, SEO).
 
 ## Як це працює
@@ -13,6 +13,9 @@
 ## Деплой
 Cloudflare → Workers & Pages → `makermediax` → Settings → Build: репозиторій DrugStaff/makermediax, гілка `main`, команда деплою `npx wrangler deploy`. Кожен пуш у `main` публікує сайт.
 Вручну: `npm install && npx wrangler deploy`.
+
+## Чеська версія
+`public/cz/index.html` зібрана з англійської сторінки скриптом `python3 tools/build_cz.py` (тексти в `tools/cz_strings.py`). Далі тексти CZ правляться в панелі.
 
 ## Якщо міняєш верстку
 Нові тексти/фото без `data-k` редактор не бачить. Додай атрибут вручну (наступний номер у секції, напр. `data-k="about.t12"`) і запусти `npm run fields`.

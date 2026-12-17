@@ -9,7 +9,7 @@
     document.body.appendChild(n); return;
   }
   const parent = window.parent;
-  const lang = document.documentElement.lang === 'en' ? 'en' : 'ua';
+  const hl = document.documentElement.lang; const lang = hl === 'en' ? 'en' : hl === 'cs' ? 'cz' : 'ua';
   const send = m => parent.postMessage(Object.assign({ mmx: 'pf' }, m), '*');
 
   const css = document.createElement('style');
