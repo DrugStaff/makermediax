@@ -1,0 +1,11 @@
+
+.tagsvg{display:block;width:100%;height:auto;overflow:visible}
+.tagsvg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tagsvg .ink path{stroke:var(--tag,#E8FF2A)}
+.tagsvg .ink .a{stroke-width:30}.tagsvg .ink .b{stroke-width:21;opacity:.9}.tagsvg .ink .c{stroke-width:15;opacity:.85}
+.tagsvg .mist{opacity:.16}
+.tagsvg .mist path{stroke:var(--tag,#E8FF2A);stroke-width:66}
+.tagsvg .spray circle{fill:var(--tag,#E8FF2A);opacity:0}
+.tagsvg .drips path{stroke:var(--tag,#E8FF2A);stroke-width:8}
+.tagsvg .drop{fill:var(--tag,#E8FF2A)}
+.tagsvg .nozzle{fill:var(--tag,#E8FF2A);opacity:0}

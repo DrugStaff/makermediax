@@ -62,6 +62,7 @@ secs = [{'id': 'nav', 'ua': names['nav'][0], 'en': names['nav'][1], 'cz': names[
 secs.insert(3, {'id': 'marq1', 'ua': names['marq1'][0], 'en': names['marq1'][1], 'cz': names['marq1'][2], 'case': False})
 for s in secs:
     if s['id'] == 'tools': s['ua'], s['en'], s['cz'] = 'Техніка та софт', 'Gear & software', 'Technika a software'
+    if s['id'] == 'gen': s['ua'], s['en'], s['cz'] = 'GENERAZIONE · фото', 'GENERAZIONE · photo', 'GENERAZIONE · foto'
     if s['id'] == 'touch': s['ua'], s['en'], s['cz'] = 'AI × Руки', 'AI × Hands', 'AI × Ruce'
 # cases with cover (first image) and title
 cases = []
