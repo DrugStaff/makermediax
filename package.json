@@ -1,0 +1,12 @@
+{
+  "name": "makermediax",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "fields": "python3 tools/fields.py"
+  },
+  "devDependencies": {
+    "wrangler": "^4.40.0"
+  }
+}

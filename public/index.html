@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Romko Tsubera — MAKER.MEDIAX: photo, video, design, branding, music. Czechia · Germany · Europe.">
+<meta property="og:title" content="Romko Tsubera — MakerMediaX">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romko Tsubera — MakerMediaX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one cinematic scroll; chapters switch the whole page between ivory editorial and black club-night, with pinned horizontal galleries inside. */
+:root{
+  --ink:#0A0A0C;
+  --ivory:#F1EEE8;
+  --paper:#FAF8F4;
+  --blue:#3D7BFF;
+  --red:#FF3B30;
+  --violet:#8B3DFF;
+  --fg:#F1EEE8;
+  --mute:rgba(241,238,232,.62);
+  --line:rgba(241,238,232,.16);
+  --f-display:'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --f-body:'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif:'Cormorant Garamond', Georgia, serif;
+  --f-mono:'JetBrains Mono', ui-monospace, monospace;
+  --gut:clamp(18px, 4vw, 64px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.lenis, html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:var(--violet);color:#fff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.serif{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:0}
+.chrome{background:linear-gradient(100deg,#8b8f99 0%,#ffffff 18%,#b9bec8 32%,#f4f5f7 46%,#7d828c 60%,#ffffff 74%,#a9aeb8 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.wrap{padding-inline:var(--gut);max-width:1600px;margin-inline:auto}
+
+/* grain */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* preloader */
+.loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;pointer-events:none}
+.loader .half{position:absolute;left:0;right:0;height:50.5%;background:#050506}
+.loader .top{top:0}.loader .bot{bottom:0}
+.loader .core{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
+.loader img{width:clamp(110px,14vw,170px);filter:drop-shadow(0 0 30px rgba(61,123,255,.35)) drop-shadow(0 0 30px rgba(255,59,48,.25))}
+.loader .count{font-family:var(--f-display);font-weight:300;font-size:14px;letter-spacing:.3em;color:var(--mute)}
+.loader .bar{width:180px;height:1px;background:rgba(255,255,255,.12);overflow:hidden}
+.loader .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--violet),var(--red))}
+html:not(.js) .loader{display:none}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--gut);mix-blend-mode:difference;color:#fff}
+.nav .brand{font-family:var(--f-display);font-weight:500;font-size:14px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase}
+.nav .brand small{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;opacity:.7}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase;position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .chap{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;min-width:150px;text-align:right}
+.menu-btn{display:none;background:none;border:1px solid currentColor;border-radius:99px;padding:8px 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;min-height:40px}
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:85;background:linear-gradient(90deg,var(--blue),var(--violet),var(--red))}
+.mnav{position:fixed;inset:0;z-index:79;background:#050506;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:var(--gut);clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease)}
+.mnav.open{clip-path:inset(0 0 0 0)}
+.mnav a{font-family:var(--f-display);font-size:clamp(30px,9vw,56px);font-weight:500;text-decoration:none;line-height:1.15}
+
+/* cursor */
+.cur,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:150;border-radius:50%;transform:translate(-50%,-50%)}
+.cur{width:6px;height:6px;background:#fff;mix-blend-mode:difference}
+.cur-ring{width:38px;height:38px;border:1px solid rgba(255,255,255,.6);mix-blend-mode:difference;display:grid;place-items:center;transition:width .4s var(--ease),height .4s var(--ease),background .4s,border-color .4s}
+.cur-ring span{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#000;opacity:0;transition:opacity .3s}
+.cur-ring.big{width:96px;height:96px;background:#fff;border-color:#fff}
+.cur-ring.big span{opacity:1}
+@media (hover:none),(pointer:coarse){.cur,.cur-ring{display:none}}
+@media (hover:hover) and (pointer:fine){body.has-cursor,body.has-cursor a,body.has-cursor button,body.has-cursor [data-lb]{cursor:none}}
+
+/* sections */
+section{position:relative}
+.ch{padding-block:clamp(90px,14vw,190px)}
+html:not(.js) section[data-bg]{background:var(--sbg)}
+.light{--fg:#111114;--mute:rgba(17,17,20,.62);--line:rgba(17,17,20,.14);color:var(--fg)}
+.dark{--fg:#F1EEE8;--mute:rgba(241,238,232,.62);--line:rgba(241,238,232,.16);color:var(--fg)}
+
+/* hero */
+.hero{min-height:94vh;min-height:94svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding-bottom:clamp(28px,4vw,56px);padding-top:120px}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,rgba(10,10,12,.35) 0%,rgba(10,10,12,.75) 60%,#0A0A0C 100%)}
+.hero .inner{position:relative;z-index:2;display:flex;flex-direction:column;gap:clamp(18px,2.6vw,34px)}
+.hero h1{margin:0;font-family:var(--f-display);font-weight:900;font-size:clamp(58px,15.2vw,248px);line-height:.86;letter-spacing:-.035em;text-transform:uppercase}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln > span{display:inline-block}
+.hero h1 .ln:nth-child(2){text-align:right}
+.hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.roles{font-family:var(--f-display);font-weight:300;font-size:clamp(18px,2.2vw,30px);display:flex;gap:.4em;align-items:baseline;flex-wrap:wrap}
+.roles .rot{position:relative;display:inline-block;height:1.25em;overflow:hidden;vertical-align:bottom;min-width:15ch}
+.roles .rot b{position:absolute;left:0;top:0;font-weight:500;white-space:nowrap;transform:translateY(110%);transition:transform .8s var(--ease)}
+.roles .rot b.on{transform:translateY(0)}
+.roles .rot b.out{transform:translateY(-110%)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.04em;background:rgba(255,255,255,.04);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .4s,color .4s,border-color .4s}
+.btn.solid{background:#F1EEE8;color:#0A0A0C;border-color:#F1EEE8}
+.btn:hover{background:#fff;color:#0A0A0C;border-color:#fff}
+.btn svg{width:16px;height:16px}
+.scroll-cue{display:flex;align-items:center;gap:12px;color:var(--mute)}
+.scroll-cue i{display:block;width:1px;height:46px;background:linear-gradient(var(--fg),transparent);animation:cue 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* marquee */
+.marq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding-block:18px}
+.marq .trk{display:inline-flex;gap:48px;animation:marq 38s linear infinite;padding-right:48px}
+.marq.rev .trk{animation-direction:reverse}
+.marq span{font-family:var(--f-display);font-weight:500;font-size:clamp(22px,3.4vw,46px);text-transform:uppercase;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:48px}
+.marq span::after{content:"";width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--red))}
+.marq.small span{font-family:var(--f-mono);font-size:14px;letter-spacing:.14em;font-weight:400}
+.marq.small span::after{width:6px;height:6px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* about */
+.about .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.statement{grid-column:1/-1;margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(30px,5.2vw,84px);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.statement .w{opacity:.14;transition:opacity .2s}
+html:not(.js) .statement .w{opacity:1}
+.about .bio{grid-column:6/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;color:var(--mute);font-size:17px;max-width:900px}
+.about .bio p{margin:0}
+.about .bio strong{color:var(--fg);font-weight:600}
+.lbl{grid-column:1/6;display:flex;flex-direction:column;gap:12px}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(20px,4vw,60px)}
+.stat{padding:28px 20px 0 0;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--f-display);font-weight:300;font-size:clamp(46px,6vw,96px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:14px;max-width:22ch}
+
+/* section heading */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,90px)}
+.sh h2{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(40px,7vw,120px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+.sh p{margin:0;max-width:44ch;color:var(--mute)}
+
+/* services */
+.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.svc li{border-bottom:1px solid var(--line)}
+.svc .r{display:grid;grid-template-columns:80px minmax(0,1.2fr) minmax(0,1fr) 40px;gap:24px;align-items:center;padding:clamp(22px,3vw,40px) 0;position:relative}
+.svc .r::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(61,123,255,.12),rgba(139,61,255,.12),rgba(255,59,48,.12));transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:-1}
+.svc li:hover .r::before{transform:scaleY(1)}
+.svc h3{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(26px,4vw,58px);letter-spacing:-.03em;line-height:1;transition:transform .6s var(--ease)}
+.svc li:hover h3{transform:translateX(16px)}
+.svc .it{color:var(--mute);font-size:15px}
+.svc .arr{width:34px;height:34px;transition:transform .5s var(--ease)}
+.svc li:hover .arr{transform:rotate(-45deg)}
+.preview{position:fixed;left:0;top:0;width:min(340px,26vw);aspect-ratio:4/5;pointer-events:none;z-index:60;overflow:hidden;border-radius:14px;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .35s,transform .5s var(--ease)}
+.preview.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.preview img{width:100%;height:100%;object-fit:cover}
+@media (hover:none){.preview{display:none}}
+
+/* tools */
+.tools{padding-block:clamp(50px,7vw,100px)}
+.tools .mono{color:var(--mute);margin:0 var(--gut) 18px;display:block}
+
+/* index */
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);counter-reset:none}
+.idx a{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .5s var(--ease),color .3s}
+.idx a:hover{padding-left:18px}
+.idx .n{font-family:var(--f-mono);font-size:12px;color:var(--mute)}
+.idx .t{font-family:var(--f-display);font-weight:500;font-size:clamp(22px,3vw,42px);letter-spacing:-.02em;line-height:1.05}
+.idx .c{color:var(--mute);font-size:14px;text-align:right}
+
+/* case header */
+.case-h{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-bottom:clamp(50px,7vw,110px)}
+.case-h .num{grid-column:1/-1;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;color:var(--mute)}
+.case-h h2{grid-column:1/9;margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(44px,8.6vw,150px);line-height:.9;letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance}
+.case-h h2 .serif{text-transform:none;font-size:.62em;letter-spacing:-.01em;display:block;margin-top:.12em;font-weight:400}
+.case-h .meta{grid-column:9/-1;align-self:end;display:flex;flex-direction:column;gap:14px;font-size:15px}
+.case-h .meta div{display:grid;grid-template-columns:110px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:10px}
+.case-h .meta dt,.case-h .meta .k{color:var(--mute);font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding-top:3px}
+.case-h .lead{grid-column:1/8;margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.55;max-width:58ch}
+.tags{grid-column:8/-1;display:flex;flex-wrap:wrap;gap:8px;align-content:end}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px}
+
+/* media */
+.ph{position:relative;overflow:hidden;margin:0;border-radius:6px;background:rgba(127,127,127,.12)}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ph[data-lb]:hover img{transform:scale(1.045)}
+.ph figcaption,.cap{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:12px}
+.ph .tagai{position:absolute;left:12px;top:12px;background:rgba(10,10,12,.7);color:#F1EEE8;border-radius:99px;padding:4px 10px;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;backdrop-filter:blur(6px)}
+.contain img{object-fit:contain}
+.r34{aspect-ratio:3/4}.r23{aspect-ratio:2/3}.r32{aspect-ratio:3/2}.r11{aspect-ratio:1/1}.r169{aspect-ratio:16/9}.r916{aspect-ratio:9/16}.r45{aspect-ratio:4/5}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(10px,1.4vw,22px)}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.mt{margin-top:clamp(10px,1.4vw,22px)}
+.vtile{position:relative}
+.vtile .live{position:absolute;right:12px;top:12px;display:flex;gap:8px;align-items:center;background:rgba(10,10,12,.6);color:#fff;border-radius:99px;padding:5px 11px;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;backdrop-filter:blur(6px)}
+.vtile .live i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* horizontal track */
+.hwrap{overflow:hidden}
+.htrack{display:flex;gap:clamp(14px,2vw,28px);padding-inline:var(--gut);width:max-content;align-items:center}
+.hpanel{flex:0 0 auto;display:flex;flex-direction:column;gap:12px}
+.hpanel .ph{height:min(66vh,620px)}
+.hpanel .ph img{width:auto;height:100%}
+.hpanel.txt{width:min(420px,80vw);justify-content:center}
+.hpanel.txt h3{margin:0 0 14px;font-family:var(--f-display);font-weight:500;font-size:clamp(26px,3vw,44px);line-height:1.02;letter-spacing:-.02em}
+.hpanel.txt p{margin:0;color:var(--mute)}
+@media (max-width:900px),(prefers-reduced-motion:reduce){
+  .hwrap{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:10px}
+  .hpanel{scroll-snap-align:start}
+  .hpanel .ph{height:56vh}
+}
+
+/* lesni */
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatches span{width:64px;height:64px;border-radius:50%;display:grid;place-items:end center;font-family:var(--f-mono);font-size:9px;letter-spacing:.06em;padding-bottom:0;position:relative}
+.swatches span em{position:absolute;bottom:-20px;font-style:normal;color:var(--mute);white-space:nowrap}
+.lu-id{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);margin-top:clamp(60px,8vw,120px);align-items:stretch}
+.lu-id .logo{background:#163022;border-radius:6px;display:grid;place-items:center;padding:60px 20px;min-height:360px}
+.lu-id .logo img{width:min(260px,60%)}
+.lu-id .txt{display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding:clamp(10px,2vw,30px)}
+.lu-id h3{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(26px,3vw,44px);letter-spacing:-.02em;line-height:1.05}
+.lu-id p{margin:0;color:var(--mute);max-width:52ch}
+.phone{border-radius:34px;padding:10px;background:#0b130e;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.phone .ph{border-radius:26px}
+
+/* logofolio */
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
+.logo-t{aspect-ratio:1/1;border-radius:6px;display:grid;place-items:center;padding:14%;position:relative;overflow:hidden;transition:transform .7s var(--ease)}
+.logo-t img{max-height:100%;width:auto;max-width:100%;object-fit:contain;transition:transform .9s var(--ease)}
+.logo-t:hover img{transform:scale(1.08)}
+.logo-t .nm{position:absolute;left:14px;bottom:12px;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;transform:translateY(8px);transition:transform .5s var(--ease)}
+.logo-t:hover .nm{transform:translateY(0);opacity:1}
+.logo-t.full{padding:0}.logo-t.full img{width:100%;height:100%;object-fit:cover;max-height:none}
+
+/* mx */
+.mx-stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,4vw,70px);align-items:center}
+.tilt{perspective:900px}
+.tilt img{width:min(520px,100%);margin-inline:auto;filter:drop-shadow(0 0 60px rgba(61,123,255,.35)) drop-shadow(0 0 60px rgba(255,59,48,.25));transition:transform .2s linear}
+.fan{position:relative;height:clamp(420px,46vw,620px);margin-top:clamp(40px,6vw,90px)}
+.fan .ph{position:absolute;top:0;left:50%;width:min(300px,34%);aspect-ratio:1055/1491;transform-origin:50% 120%;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transition:transform .9s var(--ease)}
+.fan .ph:nth-child(1){transform:translateX(-50%) rotate(-14deg) translateX(-30%)}
+.fan .ph:nth-child(2){transform:translateX(-50%) rotate(-5deg) translateX(-10%)}
+.fan .ph:nth-child(3){transform:translateX(-50%) rotate(5deg) translateX(10%)}
+.fan .ph:nth-child(4){transform:translateX(-50%) rotate(14deg) translateX(30%)}
+.fan:hover .ph:nth-child(1){transform:translateX(-50%) rotate(-20deg) translateX(-82%)}
+.fan:hover .ph:nth-child(2){transform:translateX(-50%) rotate(-7deg) translateX(-28%)}
+.fan:hover .ph:nth-child(3){transform:translateX(-50%) rotate(7deg) translateX(28%)}
+.fan:hover .ph:nth-child(4){transform:translateX(-50%) rotate(20deg) translateX(82%)}
+
+/* noren */
+.noren-q{font-family:var(--f-display);font-weight:700;font-size:clamp(36px,7vw,120px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:0 0 clamp(40px,6vw,90px)}
+.noren-q .serif{text-transform:none;font-weight:400;display:block;font-size:.55em;letter-spacing:0;margin-top:.3em;color:#C9A7FF}
+.genres{display:flex;flex-wrap:wrap;gap:10px}
+.genres span{border:1px solid rgba(201,167,255,.4);color:#E6D8FF;border-radius:99px;padding:8px 16px;font-size:14px}
+
+/* brief form */
+.brief{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,90px);margin-top:clamp(28px,3vw,48px);padding-top:clamp(40px,5vw,70px);border-top:1px solid var(--line);position:relative}
+.brief .bh{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:clamp(32px,3.6vw,58px);line-height:1.06;margin:18px 0 0;letter-spacing:-.01em}
+.brief .bs{color:var(--mute);margin:22px 0 0;max-width:40ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px;padding:0;border:0;min-width:0}
+.chips legend{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;padding:0}
+.chips label{position:relative;display:inline-flex}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.chips label>span{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:600;letter-spacing:.02em;cursor:pointer;transition:background .35s,color .35s,border-color .35s,transform .35s var(--ease)}
+.chips label:hover>span{border-color:var(--fg)}
+.chips input:checked+span{background:#F1EEE8;color:#0A0A0C;border-color:#F1EEE8}
+.chips input:focus-visible+span{outline:2px solid var(--violet);outline-offset:3px}
+.fld{display:block;position:relative;margin-bottom:28px}
+.fld>span{position:absolute;left:0;top:0;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);pointer-events:none}
+.fld input,.fld textarea{display:block;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--fg);font:500 clamp(18px,1.7vw,24px)/1.4 var(--f-body);padding:30px 0 12px;outline:0;transition:border-color .4s}
+.fld textarea{resize:vertical;min-height:120px}
+.fld::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:100%;background:linear-gradient(90deg,var(--blue),var(--violet),var(--red));transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.fld:focus-within::after{transform:scaleX(1)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,3vw,40px)}
+.brow{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:8px}
+.brow .btn{cursor:pointer}
+.brow .btn[disabled]{opacity:.5;pointer-events:none}
+.bmsg{font-size:14px;color:var(--mute)}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.bdone{display:none}
+.brief.sent form{display:none}
+.brief.sent .bdone{display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:300px}
+.bdone b{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,4vw,64px);line-height:1;letter-spacing:-.03em;text-transform:uppercase}
+.bdone p{margin:0;color:var(--mute);max-width:42ch}
+@media (max-width:900px){.brief{grid-template-columns:1fr}.frow{grid-template-columns:1fr}}
+/* contact */
+.contact h2{margin:0;font-family:var(--f-display);font-weight:900;font-size:clamp(54px,13vw,220px);line-height:.86;letter-spacing:-.05em;text-transform:uppercase}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(40px,6vw,90px)}
+.links a,.links button{display:flex;flex-direction:column;gap:6px;padding:26px 20px 26px 0;text-decoration:none;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+.links .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.links .v{font-family:var(--f-display);font-weight:500;font-size:clamp(16px,1.6vw,22px)}
+.links .v small{font-family:var(--f-mono);font-size:10px;color:var(--mute);margin-left:8px;letter-spacing:.1em}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:40px;color:var(--mute);font-size:13px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);opacity:0;z-index:120;background:#F1EEE8;color:#0A0A0C;border-radius:99px;padding:10px 20px;font-size:14px;transition:all .5s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:170;background:rgba(5,5,6,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:92vw;max-height:86vh;object-fit:contain;border-radius:4px;transform:scale(.96);transition:transform .6s var(--ease)}
+.lb.on img{transform:scale(1)}
+.lb button{position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:99px;width:52px;height:52px;display:grid;place-items:center;cursor:pointer}
+.lb .x{top:20px;right:20px}.lb .pv{left:20px;top:50%;transform:translateY(-50%)}.lb .nx{right:20px;top:50%;transform:translateY(-50%)}
+.lb .ct{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.6)}
+
+/* reveal states (only when motion is on) */
+html.anim [data-rv]{opacity:0;transform:translateY(50px)}
+html.anim .rv-img{clip-path:inset(100% 0 0 0)}
+html.anim .rv-img img{transform:scale(1.18)}
+html.anim .split .wd > span{transform:translateY(105%)}
+.split .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.split .wd > span{display:inline-block}
+
+@media (max-width:1100px){
+  .about .bio{grid-column:1/-1}
+  .lbl{grid-column:1/-1}
+  .case-h h2,.case-h .lead{grid-column:1/-1}
+  .case-h .meta,.tags{grid-column:1/-1}
+  .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .nav ul,.nav .chap{display:none}
+  .menu-btn{display:inline-flex;align-items:center}
+  .svc .r{grid-template-columns:50px minmax(0,1fr) 30px}
+  .svc .it{grid-column:2/3}
+  .svc .arr{grid-row:1;grid-column:3}
+  .idx a{grid-template-columns:44px minmax(0,1fr)}
+  .idx .c{grid-column:2;text-align:left}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about .bio{grid-template-columns:1fr}
+  .bento > *{grid-column:span 12}
+  .bento > .s3,.bento > .s4{grid-column:span 6}
+  .lu-id,.mx-stage{grid-template-columns:1fr}
+  .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .links{grid-template-columns:1fr 1fr}
+  .fan .ph{width:44%}
+}
+@media (max-width:520px){
+  .links{grid-template-columns:1fr}
+  .hero .row{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  .grain,.chrome,.marq .trk,.scroll-cue i{animation:none}
+  *{transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<div class="loader" aria-hidden="true">
+  <div class="half top"></div><div class="half bot"></div>
+  <div class="core"><img src="img/mx-logo.png" alt=""><div class="bar"><i></i></div><div class="count">000</div></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div>
+<div class="cur-ring" aria-hidden="true"><span>Відкрити</span></div>
+<div class="preview" aria-hidden="true"><img alt="" src="img/wed-2.jpg"></div>
+
+<header class="nav">
+  <a class="brand" href="#top" data-k="nav.t1">Romko Tsubera<small>MAKER.MEDIAX</small></a>
+  <ul>
+    <li><a href="#works" data-k="nav.t2">Роботи</a></li>
+    <li><a href="#about" data-k="nav.t3">Про мене</a></li>
+    <li><a href="#services" data-k="nav.t4">Послуги</a></li>
+    <li><a href="#contact" data-k="nav.t5">Контакт</a></li>
+    <li><a href="en/" data-ext data-k="nav.t6">EN</a></li>
+  </ul>
+  <span class="chap" id="chap">00 / Вступ</span>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav">Меню</button>
+</header>
+<nav class="mnav" id="mnav" aria-label="Мобільне меню">
+  <a href="#works" data-k="mnav.t1">Роботи</a><a href="#about" data-k="mnav.t2">Про мене</a><a href="#services" data-k="mnav.t3">Послуги</a><a href="#contact" data-k="mnav.t4">Контакт</a><a href="en/" data-k="mnav.t5">English</a>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="hero dark" id="top" data-bg="#0A0A0C" data-chap="00 / Вступ" style="--sbg:#0A0A0C">
+  <img class="poster" src="vid/hero-poster.jpg" alt="" data-ki="top.i1">
+  <video src="vid/hero.mp4" poster="vid/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" data-kp="top.i2" data-ki="top.v1"></video>
+  <div class="shade"></div>
+  <div class="wrap inner">
+    <span class="mono" style="color:var(--mute)" data-k="top.t1">Creative production · Фото · Відео · Дизайн · Музика</span>
+    <h1 aria-label="Romko Tsubera" data-k="top.t2"><span class="ln"><span class="chrome">Romko</span></span><span class="ln"><span class="chrome">Tsubera</span></span></h1>
+    <div class="row">
+      <div class="roles" aria-live="polite"><span>Я</span><span class="rot" data-klc="|||||" data-klt="b" data-kl="top.l1"><b class="on">фотограф</b><b>відеограф</b><b>дизайнер</b><b>бренд-дизайнер</b><b>маркетолог</b><b>DJ NOREN</b></span></div>
+      <div class="btns">
+        <a class="btn solid mag" href="#works">Дивитись роботи <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <a class="btn mag" href="#contact" data-k="top.t3">Написати</a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="scroll-cue mono"><i></i>Гортай</div>
+      <span class="mono" style="color:var(--mute)" data-k="top.t4">Чехія · Німеччина · Європа</span>
+    </div>
+  </div>
+</section>
+
+<div class="marq dark" style="background:#0A0A0C" aria-hidden="true"><div class="trk" data-klc="|||||" data-klt="span" data-kld data-kl="marq1.l1"><span>Фото</span><span>Відео</span><span>Брендинг</span><span>Дизайн</span><span>Маркетинг</span><span>Музика</span><span>Фото</span><span>Відео</span><span>Брендинг</span><span>Дизайн</span><span>Маркетинг</span><span>Музика</span></div></div>
+
+<!-- ABOUT -->
+<section class="ch about light" id="about" data-bg="#F1EEE8" data-chap="01 / Про мене" style="--sbg:#F1EEE8">
+  <div class="wrap grid">
+    <div class="lbl"><span class="mono" style="color:var(--mute)" data-k="about.t1">Про мене</span></div>
+    <p class="statement" id="statement" data-k="about.t2">Я будую атмосферу, айдентику та історії, які запам'ятовують. Від першого кадру до готового бренду.</p>
+    <div class="lbl" style="margin-top:20px"><span class="serif" style="font-size:clamp(26px,2.6vw,40px);line-height:1.1" data-k="about.t3">Romko Tsubera,<br>засновник MAKER.MEDIAX</span></div>
+    <div class="bio" style="margin-top:20px">
+      <p data-rv data-k="about.t4">Почав знімати в <strong>16 років</strong>. В Україні: весілля, випускні альбоми, студія, портрети та репортаж. Звідти любов до живих емоцій і чесного світла.</p>
+      <p data-rv data-k="about.t5">Потім прийшли відео, комерційний контент, графічний дизайн і маркетинг. Знімаючи фестивалі, опинився біля діджейського пульта, і так з'явився <strong>DJ NOREN</strong>.</p>
+      <p data-rv data-k="about.t6">Сьогодні <strong>MAKER.MEDIAX</strong> — незалежний продакшн у Чехії, Німеччині та Європі. Беру проєкт від ідеї до фінального матеріалу: зйомка, монтаж, айдентика, друк, соцмережі.</p>
+      <p data-rv data-k="about.t7">Мій стиль — кінематографічний editorial: м'який контраст, приглушені кольори, тонке плівкове зерно. Реальна фотографія як основа, графіка й AI як інструмент.</p>
+    </div>
+    <div class="stats">
+      <div class="stat" data-rv><b data-count="8" data-kn="about.n1">0</b><span data-k="about.t8">років у фотографії</span></div>
+      <div class="stat" data-rv><b data-count="5" data-kn="about.n2">0</b><span data-k="about.t9">напрямів: фото, відео, дизайн, маркетинг, музика</span></div>
+      <div class="stat" data-rv><b data-count="12" data-kn="about.n3">0</b><span data-k="about.t10">розділів робіт у цьому портфоліо</span></div>
+      <div class="stat" data-rv><b data-count="4" data-kn="about.n4">0</b><span data-k="about.t11">мови в проєктах: UA · CZ · DE · EN</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="ch dark" id="services" data-bg="#0A0A0C" data-chap="02 / Послуги" style="--sbg:#0A0A0C">
+  <div class="wrap">
+    <div class="sh"><h2 class="split" data-k="services.t1">Що я роблю</h2><p data-rv data-k="services.t2">Один автор на весь ланцюжок: ідея, зйомка, монтаж, дизайн і запуск. Тому все виходить в одному стилі.</p></div>
+    <ul class="svc">
+      <li data-img="img/wed-2.jpg" data-kh="services.i1"><div class="r"><span class="mono" data-k="services.t3">01</span><h3 data-k="services.t4">Фотографія</h3><span class="it" data-k="services.t5">Портрет · весілля · концерти · fashion · предметна · travel</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></li>
+      <li data-img="img/elya-art2.jpg" data-kh="services.i2"><div class="r"><span class="mono" data-k="services.t6">02</span><h3 data-k="services.t7">Відео та монтаж</h3><span class="it" data-k="services.t8">Рекламні ролики · трейлери · aftermovie · концертні едіти · Reels і TikTok · дрон</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></li>
+      <li data-img="img/lu-product-trio.jpg" data-kh="services.i3"><div class="r"><span class="mono" data-k="services.t9">03</span><h3 data-k="services.t10">Дизайн і брендинг</h3><span class="it" data-k="services.t11">Логотипи · айдентика · етикетки · поліграфія · вітрини · прайси</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></li>
+      <li data-img="img/lu-social-cover.jpg" data-kh="services.i4"><div class="r"><span class="mono" data-k="services.t12">04</span><h3 data-k="services.t13">Маркетинг і соцмережі</h3><span class="it" data-k="services.t14">Контент-плани · сторіз · тексти · рекламні кампанії</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></li>
+      <li data-img="img/lu-photo-cottages.jpg" data-kh="services.i5"><div class="r"><span class="mono" data-k="services.t15">05</span><h3 data-k="services.t16">Сайти</h3><span class="it" data-k="services.t17">Лендінги та сайти для бізнесу, візуальні концепції</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></li>
+      <li data-img="img/cover-terminal.jpg" data-kh="services.i6"><div class="r"><span class="mono" data-k="services.t18">06</span><h3 data-k="services.t19">Музика</h3><span class="it" data-k="services.t20">DJ NOREN · мешапи · саунд-дизайн для відео</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="tools dark" data-bg="#0A0A0C" data-chap="02 / Послуги" style="--sbg:#0A0A0C" aria-label="Техніка та софт">
+  <span class="mono" data-k="tools.t1">Техніка та софт</span>
+  <div class="marq small"><div class="trk" data-klc="|||||" data-klt="span" data-kld data-kl="tools.l1"><span>Sony A6500</span><span>Sigma 30mm f/1.4 Art</span><span>DJI Mavic 3 Pro</span><span>DJI Ronin RS3 Mini</span><span>Zoom H6</span><span>Pioneer DJ FLX4</span><span>Sony A6500</span><span>Sigma 30mm f/1.4 Art</span><span>DJI Mavic 3 Pro</span><span>DJI Ronin RS3 Mini</span><span>Zoom H6</span><span>Pioneer DJ FLX4</span></div></div>
+  <div class="marq small rev" style="border-top:0"><div class="trk" data-klc="|||||||||" data-klt="span" data-kld data-kl="tools.l2"><span>Lightroom</span><span>Photoshop</span><span>DaVinci Resolve</span><span>Rekordbox</span><span>FL Studio</span><span>Reaper</span><span>Gemini</span><span>Veo</span><span>Suno</span><span>Hailuo</span><span>Lightroom</span><span>Photoshop</span><span>DaVinci Resolve</span><span>Rekordbox</span><span>FL Studio</span><span>Reaper</span><span>Gemini</span><span>Veo</span><span>Suno</span><span>Hailuo</span></div></div>
+</section>
+
+<!-- INDEX -->
+<section class="ch dark" id="works" data-bg="#0A0A0C" data-chap="03 / Роботи" style="--sbg:#0A0A0C">
+  <div class="wrap">
+    <div class="sh"><h2 class="split" data-k="works.t1">Роботи</h2><p data-rv data-k="works.t2">Дванадцять розділів: бренди, пакування, концерти, весілля, портрет, музика. Наведи на назву, щоб побачити кадр.</p></div>
+    <ul class="idx">
+      <!--idx:c-lesni--><li data-img="img/lu-product-trio.jpg" data-kh="works.i1"><a href="#c-lesni"><span class="n" data-idxn>01</span><span class="t" data-k="works.t3">Lesní Údolí</span><span class="c" data-k="works.t4">Брендинг · пакування · ритейл · відео</span></a></li><!--/idx:c-lesni-->
+      <!--idx:c-beauty--><li data-img="img/asiya-concept.jpg" data-kh="works.i2"><a href="#c-beauty"><span class="n" data-idxn>02</span><span class="t" data-k="works.t5">Beauty-айдентики</span><span class="c" data-k="works.t6">Логотипи · прайси · контент</span></a></li><!--/idx:c-beauty-->
+      <!--idx:c-fork--><li data-img="img/fork-folder.jpg" data-kh="works.i3"><a href="#c-fork"><span class="n" data-idxn>03</span><span class="t" data-k="works.t7">Forkozado Work</span><span class="c" data-k="works.t8">Айдентика · поліграфія · сторіз</span></a></li><!--/idx:c-fork-->
+      <!--idx:c-logos--><li data-img="img/mx-logo.png" data-kh="works.i4"><a href="#c-logos"><span class="n" data-idxn>04</span><span class="t" data-k="works.t9">Логотипи</span><span class="c" data-k="works.t10">Logofolio</span></a></li><!--/idx:c-logos-->
+      <!--idx:c-promo--><li data-img="img/deni-valentine.jpg" data-kh="works.i5"><a href="#c-promo"><span class="n" data-idxn>05</span><span class="t" data-k="works.t11">Промо та HoReCa</span><span class="c" data-k="works.t12">Соцмережі · наліпки · предметка</span></a></li><!--/idx:c-promo-->
+      <!--idx:c-elya--><li data-img="img/elya-art1.jpg" data-kh="works.i6"><a href="#c-elya"><span class="n" data-idxn>06</span><span class="t" data-k="works.t13">ELYAPLUGG — Prague</span><span class="c" data-k="works.t14">Концерт · відео · арт-серія</span></a></li><!--/idx:c-elya-->
+      <!--idx:c-live--><li data-img="img/ugly-1.jpg" data-kh="works.i7"><a href="#c-live"><span class="n" data-idxn>07</span><span class="t" data-k="works.t15">Концерти та DJ-сцена</span><span class="c" data-k="works.t16">Фото · відео</span></a></li><!--/idx:c-live-->
+      <!--idx:c-wed--><li data-img="img/wed-2.jpg" data-kh="works.i8"><a href="#c-wed"><span class="n" data-idxn>08</span><span class="t" data-k="works.t17">Весілля</span><span class="c" data-k="works.t18">Фото · репортаж · постановка</span></a></li><!--/idx:c-wed-->
+      <!--idx:c-portrait--><li data-img="img/dk-3.jpg" data-kh="works.i9"><a href="#c-portrait"><span class="n" data-idxn>09</span><span class="t" data-k="works.t19">Портрет і lifestyle</span><span class="c" data-k="works.t20">Fashion · авто · dark fantasy</span></a></li><!--/idx:c-portrait-->
+      <!--idx:c-travel--><li data-img="img/swiss-1.jpg" data-kh="works.i10"><a href="#c-travel"><span class="n" data-idxn>10</span><span class="t" data-k="works.t21">Travel</span><span class="c" data-k="works.t22">Венеція · Мілан · Швейцарія</span></a></li><!--/idx:c-travel-->
+      <!--idx:c-mx--><li data-img="img/mx-price-main.jpg" data-kh="works.i11"><a href="#c-mx"><span class="n" data-idxn>11</span><span class="t" data-k="works.t23">MAKER.MEDIAX</span><span class="c" data-k="works.t24">Власний бренд</span></a></li><!--/idx:c-mx-->
+      <!--idx:c-noren--><li data-img="img/cover-coldfire.jpg" data-kh="works.i12"><a href="#c-noren"><span class="n" data-idxn>12</span><span class="t" data-k="works.t25">DJ NOREN · AI</span><span class="c" data-k="works.t26">Музика · обкладинки</span></a></li><!--/idx:c-noren-->
+    </ul>
+  </div>
+</section>
+
+<!-- 01 LESNI -->
+<!--case:c-lesni--><section data-case="c-lesni" class="ch dark" id="c-lesni" data-bg="#173024" data-chap="01 / Lesní Údolí" style="--sbg:#173024">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span data-num>01 / 12</span><span data-k="c-lesni.t1">2026</span></div>
+      <h2 class="split" data-k="c-lesni.t2">Lesní Údolí<span class="serif">ліс, вода, тиша</span></h2>
+      <dl class="meta">
+        <div><dt data-k="c-lesni.t3">Клієнт</dt><dd style="margin:0" data-k="c-lesni.t4">Lesní Údolí · lesni-udoli.cz</dd></div>
+        <div><dt data-k="c-lesni.t5">Роль</dt><dd style="margin:0" data-k="c-lesni.t6">Креатив, дизайн, фото й відео, маркетинг</dd></div>
+        <div><dt data-k="c-lesni.t7">Що є</dt><dd style="margin:0" data-k="c-lesni.t8">Лого, 3 етикетки, вітрини, ваучер, банер, трейлер</dd></div>
+      </dl>
+      <p class="lead" data-rv data-k="c-lesni.t9">Приватний комплекс відпочинку в північно-західній Чехії, за дві години від Праги: котеджі, власне озеро, велнес і тварини на території. Тут роблять свій мед, мариновані гриби й квашені огірки та мають маленький магазин. Завдання — одна візуальна мова для всього, що гість бере в руки або бачить у стрічці.</p>
+      <div class="tags" data-rv><span data-k="c-lesni.t10">Айдентика</span><span data-k="c-lesni.t11">Пакування</span><span data-k="c-lesni.t12">Друк</span><span data-k="c-lesni.t13">Вітрини</span><span data-k="c-lesni.t14">Соцмережі</span><span data-k="c-lesni.t15">Відео</span></div>
+    </div>
+
+    <div class="bento">
+      <div class="s7" style="display:flex;flex-direction:column;justify-content:space-between;gap:30px">
+        <figure class="ph rv-img r32" data-lb><img src="img/lu-photo-cottages.jpg" alt="Котеджі Lesní Údolí з городом" loading="lazy" data-ki="c-lesni.i1"></figure>
+        <div>
+          <h3 style="margin:0 0 12px;font-family:var(--f-display);font-weight:500;font-size:clamp(24px,2.6vw,40px);letter-spacing:-.02em;line-height:1.05" data-rv data-k="c-lesni.t16">Вертикальний трейлер: пара їде лісовою дорогою до котеджів</h3>
+          <p style="margin:0;color:var(--mute);max-width:52ch" data-rv data-k="c-lesni.t17">Знято на Sony A6500, змонтовано 9:16 для соцмереж. Холодні приглушені зелені тримають колір місця. Окремо знято територію з дрона.</p>
+        </div>
+      </div>
+      <div class="s5"><div class="phone vtile"><figure class="ph r916" style="margin:0"><video src="vid/lesni.mp4" poster="vid/lesni-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Фрагмент трейлера Lesní Údolí" data-kp="c-lesni.i2" data-ki="c-lesni.v1"></video></figure><span class="live" data-k="c-lesni.t18"><i></i>Трейлер · 48 с</span></div></div>
+    </div>
+  </div>
+
+  <div class="hwrap" style="margin-top:clamp(70px,9vw,140px)" data-h>
+    <div class="htrack">
+      <div class="hpanel txt"><span class="mono" style="color:var(--mute)" data-k="c-lesni.t19">Пакування</span><h3 data-k="c-lesni.t20">Три етикетки, одне село</h3><p data-k="c-lesni.t21">Кожен продукт має свою ілюстровану сцену: дерев'яна хата й білі гриби, город з чеським прапорцем, рій бджіл для меду. Рядок «Tradiční receptura z Lesního Údolí» і зелена смуга внизу збирають серію докупи.</p></div>
+      <div class="hpanel" style="width:min(820px,84vw);justify-content:center;gap:14px">
+        <figure class="ph" data-lb style="height:auto"><img src="img/lu-label-hriby.jpg" alt="Етикетка Nakládané pravé hřiby" loading="lazy" style="width:100%;height:auto" data-ki="c-lesni.i3"></figure>
+        <figure class="ph" data-lb style="height:auto"><img src="img/lu-label-okurky.jpg" alt="Етикетка Domácí kvašené okurky" loading="lazy" style="width:100%;height:auto" data-ki="c-lesni.i4"></figure>
+        <figure class="ph" data-lb style="height:auto;width:62%"><img src="img/lu-label-med.jpg" alt="Етикетка Domácí lesní med" loading="lazy" style="width:100%;height:auto" data-ki="c-lesni.i5"></figure>
+      </div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/lu-print-sheet.jpg" alt="Друкарський аркуш етикеток у 4 розмірах" loading="lazy" data-ki="c-lesni.i6"></figure><span class="cap" data-k="c-lesni.t22">Друк: 6×4 · 9×6 · 13×5 · 18×7 см + пломба на мед</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/lu-product-trio.jpg" alt="Візуалізація трьох банок" loading="lazy" data-ki="c-lesni.i7"></figure><span class="cap" data-k="c-lesni.t23">Візуалізація продукції</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/lu-jars-light.jpg" alt="Банки в денному світлі" loading="lazy" data-ki="c-lesni.i8"></figure><span class="cap" data-k="c-lesni.t24">Візуалізація · денне світло</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/lu-shop-window.jpg" alt="Вітрина Obchůdek Lesní Údolí" loading="lazy" data-ki="c-lesni.i9"></figure><span class="cap" data-k="c-lesni.t25">Вітрина магазину · CZ / DE</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/lu-poster-winter.jpg" alt="Постер Potraviny CZ/DE" loading="lazy" data-ki="c-lesni.i10"></figure><span class="cap" data-k="c-lesni.t26">Панель «Potraviny» · CZ / DE</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/lu-voucher.jpg" alt="Різдвяний подарунковий ваучер" loading="lazy" data-ki="c-lesni.i11"></figure><span class="cap" data-k="c-lesni.t27">Подарунковий ваучер</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/lu-banner-dovolena.jpg" alt="Рекламний банер Vaše dovolená uprostřed přírody" loading="lazy" data-ki="c-lesni.i12"></figure><span class="cap" data-k="c-lesni.t28">Рекламний банер</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/lu-social-cover.jpg" alt="Обкладинка соцмереж Žít chvíli bez spěchu" loading="lazy" data-ki="c-lesni.i13"></figure><span class="cap" data-k="c-lesni.t29">Обкладинка соцмереж</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="lu-id">
+      <div class="logo"><img src="img/lu-logo-white.png" alt="Логотип Lesní Údolí" loading="lazy" data-ki="c-lesni.i14"></div>
+      <div class="txt">
+        <div><span class="mono" style="color:var(--mute)" data-k="c-lesni.t30">Айдентика</span><h3 style="margin-top:12px" data-k="c-lesni.t31">Відкрите коло й паросток</h3></div>
+        <p data-k="c-lesni.t32">Легкий знак з широко розставленим написом. Він стоїть на кожній етикетці, на пломбі для меду й на ваучері. Палітра взята з етикеток.</p>
+        <div class="swatches" style="margin-bottom:24px"><span style="background:#1E3B2A" data-k="c-lesni.t33"><em>Ліс</em></span><span style="background:#5B623A" data-k="c-lesni.t34"><em>Мох</em></span><span style="background:#8F7231" data-k="c-lesni.t35"><em>Кора</em></span><span style="background:#F2C493" data-k="c-lesni.t36"><em>Мед</em></span><span style="background:#F7E6C9" data-k="c-lesni.t37"><em>Льон</em></span></div>
+        <div style="display:flex;gap:18px;align-items:center;border-top:1px solid var(--line);padding-top:20px">
+          <figure class="ph" data-lb style="width:96px;height:140px;flex:0 0 auto"><img src="img/lu-hobit.jpg" alt="Концепт персонажа HOBIT, створений з AI" loading="lazy" data-ki="c-lesni.i15"></figure>
+          <p style="font-size:15px" data-k="c-lesni.t38"><b style="color:var(--fg)">HOBIT і ELFKA</b> — два персонажі-провідники для сторіз. Концепт, візуал згенерований з AI. Справжній продукт — саме місце, персонажі лише ведуть гостя.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><!--/case:c-lesni-->
+
+<!-- 02 BEAUTY -->
+<!--case:c-beauty--><section data-case="c-beauty" class="ch light" id="c-beauty" data-bg="#F2E7E3" data-chap="02 / Beauty" style="--sbg:#F2E7E3">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span data-num>02 / 12</span><span data-k="c-beauty.t1">Серія</span></div>
+      <h2 class="split" data-k="c-beauty.t2">Beauty-айдентики<span class="serif">чотири салони, чотири характери</span></h2>
+      <dl class="meta">
+        <div><dt data-k="c-beauty.t3">Бренди</dt><dd style="margin:0" data-k="c-beauty.t4">Asiya Pink Studio · Stay Beauty Studio · MARIIASSMAKEUP · OLAMI studio</dd></div>
+        <div><dt data-k="c-beauty.t5">Роль</dt><dd style="margin:0" data-k="c-beauty.t6">Логотип, фірмові носії, прайси, контент</dd></div>
+      </dl>
+      <p class="lead" data-rv data-k="c-beauty.t7">Рожеве золото й лінійний жіночий профіль для Asiya. Чорно-золота монограма B для Stay Beauty. Мідна монограма М і пастельні прайси двома мовами для візажистки. Неоновий знак для OLAMI.</p>
+      <div class="tags" data-rv><span data-k="c-beauty.t8">Логотипи</span><span data-k="c-beauty.t9">Брендбук</span><span data-k="c-beauty.t10">Прайс-листи</span><span data-k="c-beauty.t11">Зйомка</span></div>
+    </div>
+    <div class="bento">
+      <figure class="ph rv-img s7 r11" data-lb><img src="img/asiya-concept.jpg" alt="Концепт айдентики Asiya Pink Studio" loading="lazy" data-ki="c-beauty.i1"></figure>
+      <div class="s5" style="display:grid;gap:clamp(10px,1.4vw,22px)">
+        <figure class="ph rv-img r11" data-lb style="aspect-ratio:auto;height:100%"><img src="img/asiya-logo.jpg" alt="Логотип Asiya Pink Studio" loading="lazy" data-ki="c-beauty.i2"></figure>
+      </div>
+      <figure class="ph rv-img s8 r32" data-lb><img src="img/salon-photo.jpg" alt="Зйомка в салоні" loading="lazy" data-ki="c-beauty.i3"></figure>
+      <figure class="ph rv-img s4 contain" data-lb style="background:#fff"><img src="img/stay-logo.jpg" alt="Логотип Stay Beauty Studio" loading="lazy" data-ki="c-beauty.i4"></figure>
+      <figure class="ph rv-img s4 r34" data-lb><img src="img/stay-cenik.jpg" alt="Прайс Stay Beauty Studio" loading="lazy" data-ki="c-beauty.i5"></figure>
+      <figure class="ph rv-img s4 r11" data-lb><img src="img/mariia-logo.jpg" alt="Логотип MARIIASSMAKEUP" loading="lazy" data-ki="c-beauty.i6"></figure>
+      <figure class="ph rv-img s4 r11" data-lb><img src="img/mariia-visual.jpg" alt="Візуал MARIIASSMAKEUP" loading="lazy" data-ki="c-beauty.i7"></figure>
+      <figure class="ph rv-img s3 r916" data-lb style="aspect-ratio:759/1600"><img src="img/mariia-price-ua.jpg" alt="Прайс MARIIASSMAKEUP українською" loading="lazy" data-ki="c-beauty.i8"></figure>
+      <figure class="ph rv-img s3 r916" data-lb style="aspect-ratio:759/1600"><img src="img/mariia-price-cz.jpg" alt="Прайс MARIIASSMAKEUP чеською" loading="lazy" data-ki="c-beauty.i9"></figure>
+      <figure class="ph rv-img s6" data-lb style="aspect-ratio:3/2"><img src="img/olami.jpg" alt="Неоновий логотип OLAMI studio" loading="lazy" data-ki="c-beauty.i10"></figure>
+    </div>
+  </div>
+</section><!--/case:c-beauty-->
+
+<!-- 03 FORKOZADO -->
+<!--case:c-fork--><section data-case="c-fork" class="ch dark" id="c-fork" data-bg="#0C0F17" data-chap="03 / Forkozado" style="--sbg:#0C0F17">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span data-num>03 / 12</span><span data-k="c-fork.t1">Прага</span></div>
+      <h2 class="split" data-k="c-fork.t2">Forkozado Work<span class="serif">«otevíráme dveře k novým příležitostem»</span></h2>
+      <dl class="meta">
+        <div><dt data-k="c-fork.t3">Клієнт</dt><dd style="margin:0" data-k="c-fork.t4">Forkozado work s.r.o. · personální agentura</dd></div>
+        <div><dt data-k="c-fork.t5">Роль</dt><dd style="margin:0" data-k="c-fork.t6">Айдентика, поліграфія, сторіз</dd></div>
+      </dl>
+      <p class="lead" data-rv data-k="c-fork.t7">Кадрова агенція з Праги. Знак F/W у шестикутнику, чорно-золота палітра, іконки напрямів на сотах. Папка А4 з висічкою, візитки та сторіз для набору людей у логістику, адміністрацію, виробництво й будівництво.</p>
+      <div class="tags" data-rv><span data-k="c-fork.t8">Логотип</span><span data-k="c-fork.t9">Папка А4</span><span data-k="c-fork.t10">Візитки</span><span data-k="c-fork.t11">Сторіз</span></div>
+    </div>
+    <div class="bento">
+      <figure class="ph rv-img s4" data-lb style="aspect-ratio:1147/1600"><img src="img/fork-cover.jpg" alt="Обкладинка Forkozado Work" loading="lazy" data-ki="c-fork.i1"></figure>
+      <div class="s8" style="display:grid;gap:clamp(10px,1.4vw,22px)">
+        <figure class="ph rv-img" data-lb style="aspect-ratio:1600/1209;background:#fff"><img src="img/fork-folder.jpg" alt="Розгортка папки А4 з висічкою" loading="lazy" data-ki="c-fork.i2"></figure>
+      </div>
+      <figure class="ph rv-img s6" data-lb style="aspect-ratio:1600/877"><img src="img/fork-cards.jpg" alt="Візитки Forkozado Work" loading="lazy" data-ki="c-fork.i3"></figure>
+      <figure class="ph rv-img s3" data-lb style="aspect-ratio:1147/1600"><img src="img/fork-story1.jpg" alt="Сторіз з напрямами роботи" loading="lazy" data-ki="c-fork.i4"></figure>
+      <figure class="ph rv-img s3" data-lb style="aspect-ratio:1003/1400"><img src="img/fork-story2.jpg" alt="Сторіз Forkozado" loading="lazy" data-ki="c-fork.i5"></figure>
+    </div>
+  </div>
+</section><!--/case:c-fork-->
+
+<!-- 04 LOGOS -->
+<!--case:c-logos--><section data-case="c-logos" class="ch light" id="c-logos" data-bg="#FAF8F4" data-chap="04 / Логотипи" style="--sbg:#FAF8F4">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span data-num>04 / 12</span><span data-k="c-logos.t1">Logofolio</span></div>
+      <h2 class="split" data-k="c-logos.t2">Логотипи<span class="serif">знак, на якому тримається бренд</span></h2>
+      <p class="lead" data-rv data-k="c-logos.t3">Знаки для власного бренду й клієнтів: курорт у лісі, салони краси, візажистка, кадрова агенція.</p>
+    </div>
+    <div class="logos">
+      <div class="logo-t" style="background:#050506"><img src="img/mx-logo.png" alt="MAKER.MEDIAX" loading="lazy" data-ki="c-logos.i1"><span class="nm" style="color:#fff" data-k="c-logos.t4">Maker.MediaX</span></div>
+      <div class="logo-t" style="background:#fff"><img src="img/rm-mark.png" alt="Монограма RM" loading="lazy" data-ki="c-logos.i2"><span class="nm" data-k="c-logos.t5">RM / Maker.RM</span></div>
+      <div class="logo-t" style="background:#173024"><img src="img/lu-logo-white.png" alt="Lesní Údolí" loading="lazy" data-ki="c-logos.i3"><span class="nm" style="color:#fff" data-k="c-logos.t6">Lesní Údolí</span></div>
+      <div class="logo-t" style="background:#0A0A0C"><img src="img/logo-fork.jpg" alt="Forkozado Work" loading="lazy" data-ki="c-logos.i4"><span class="nm" style="color:#fff" data-k="c-logos.t7">Forkozado Work</span></div>
+                        <div class="logo-t full" style="background:#0A0A0C"><img src="img/logo-vassago.jpg" alt="VASSAGO" loading="lazy" data-ki="c-logos.i5"><span class="nm" style="color:#fff" data-k="c-logos.t8">Vassago</span></div>
+      <div class="logo-t full"><img src="img/asiya-logo.jpg" alt="Asiya Pink Studio" loading="lazy" data-ki="c-logos.i6"><span class="nm" data-k="c-logos.t9">Asiya Pink Studio</span></div>
+      <div class="logo-t" style="background:#fff"><img src="img/stay-logo.jpg" alt="Stay Beauty Studio" loading="lazy" data-ki="c-logos.i7"><span class="nm" data-k="c-logos.t10">Stay Beauty Studio</span></div>
+      <div class="logo-t full"><img src="img/mariia-logo.jpg" alt="MARIIASSMAKEUP" loading="lazy" data-ki="c-logos.i8"><span class="nm" data-k="c-logos.t11">Mariiassmakeup</span></div>
+      <div class="logo-t full"><img src="img/olami.jpg" alt="OLAMI studio" loading="lazy" style="object-position:50% 45%" data-ki="c-logos.i9"><span class="nm" data-k="c-logos.t12">Olami studio</span></div>
+    </div>
+  </div>
+</section><!--/case:c-logos-->
+
+<!-- 05 PROMO -->
+<!--case:c-promo--><section data-case="c-promo" class="ch light" id="c-promo" data-bg="#EFE8DE" data-chap="05 / Промо" style="--sbg:#EFE8DE">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span data-num>05 / 12</span><span data-k="c-promo.t1">HoReCa · beauty · продукт</span></div>
+      <h2 class="split" data-k="c-promo.t2">Промо та HoReCa<span class="serif">те, що продає щодня</span></h2>
+      <p class="lead" data-rv data-k="c-promo.t3">Акції, свята й наліпки для піцерії Deni Fratelli, новорічний пост для ресторану Stories, подарунковий ваучер для тату-майстра blackflex.ink, предметна зйомка шоколаду.</p>
+      <div class="tags" data-rv><span data-k="c-promo.t4">Соцмережі</span><span data-k="c-promo.t5">Наліпки 55 мм</span><span data-k="c-promo.t6">Ваучери</span><span data-k="c-promo.t7">Предметна зйомка</span></div>
+    </div>
+    <div class="bento">
+      <figure class="ph rv-img s5 r11" data-lb><img src="img/deni-valentine.jpg" alt="Валентинова акція піцерії Deni Fratelli" loading="lazy" data-ki="c-promo.i1"></figure>
+      <figure class="ph rv-img s3 contain" data-lb style="background:#fff;aspect-ratio:910/1287"><img src="img/deni-stickers.jpg" alt="Аркуш наліпок Deni Fratelli 55 мм" loading="lazy" data-ki="c-promo.i2"></figure>
+      <figure class="ph rv-img s4" data-lb style="aspect-ratio:9/16"><img src="img/stories-ny.jpg" alt="Новорічний пост ресторану Stories" loading="lazy" data-ki="c-promo.i3"></figure>
+      <figure class="ph rv-img s7 r32" data-lb><img src="img/zafir.jpg" alt="Предметна зйомка шоколаду ZAFIR" loading="lazy" data-ki="c-promo.i4"></figure>
+      <figure class="ph rv-img s5" data-lb style="aspect-ratio:1600/1131"><img src="img/blackflex-voucher.jpg" alt="Ваучер на тату-сесію blackflex.ink" loading="lazy" data-ki="c-promo.i5"></figure>
+    </div>
+  </div>
+</section><!--/case:c-promo-->
+
+<!-- 06 ELYAPLUGG -->
+<!--case:c-elya--><section data-case="c-elya" class="ch dark" id="c-elya" data-bg="#060608" data-chap="06 / ELYAPLUGG" style="--sbg:#060608">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span data-num>06 / 12</span><span data-k="c-elya.t1">2026 · Прага</span></div>
+      <h2 class="split" data-k="c-elya.t2">ELYAPLUGG<span class="serif">live in Prague</span></h2>
+      <dl class="meta">
+        <div><dt data-k="c-elya.t3">Артист</dt><dd style="margin:0" data-k="c-elya.t4">ELYAPLUGG</dd></div>
+        <div><dt data-k="c-elya.t5">Роль</dt><dd style="margin:0" data-k="c-elya.t6">Фото, відео, монтаж, обробка</dd></div>
+        <div><dt data-k="c-elya.t7">Що є</dt><dd style="margin:0" data-k="c-elya.t8">Репортаж, бекстейдж, вертикальний aftermovie, арт-серія</dd></div>
+      </dl>
+      <p class="lead" data-rv data-k="c-elya.t9">Концерт у Празі від вулиці до сцени. Червоне й синє світло, рух, піт, натовп у телефонах. Окремо зроблено арт-серію: кадри з концерту з глибшою графічною обробкою.</p>
+    </div>
+    <div class="bento">
+      <div class="s4"><div class="vtile"><figure class="ph r916" style="margin:0"><video src="vid/elya.mp4" poster="vid/elya-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Фрагмент aftermovie ELYAPLUGG у Празі" data-kp="c-elya.i1" data-ki="c-elya.v1"></video></figure><span class="live" data-k="c-elya.t10"><i></i>Aftermovie</span></div></div>
+      <div class="s8" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,22px);align-content:start">
+        <figure class="ph rv-img r32" data-lb style="grid-column:1/-1"><img src="img/elya-1.jpg" alt="ELYAPLUGG на сцені" loading="lazy" data-ki="c-elya.i2"></figure>
+        <figure class="ph rv-img r32" data-lb><img src="img/elya-2.jpg" alt="ELYAPLUGG з мікрофоном" loading="lazy" data-ki="c-elya.i3"></figure>
+        <figure class="ph rv-img r32" data-lb><img src="img/elya-3.jpg" alt="Гість концерту" loading="lazy" data-ki="c-elya.i4"></figure>
+      </div>
+    </div>
+  </div>
+  <div class="hwrap" style="margin-top:clamp(70px,9vw,140px)" data-h>
+    <div class="htrack">
+      <div class="hpanel txt"><span class="mono" style="color:var(--mute)" data-k="c-elya.t11">Арт-серія</span><h3 data-k="c-elya.t12">Concert Art Series</h3><p data-k="c-elya.t13">Вісім кадрів з концерту з окремою обробкою: світлові відблиски, глибокий червоний і синій, плівкова фактура.</p></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/elya-art1.jpg" alt="Арт-кадр 1" loading="lazy" data-ki="c-elya.i5"></figure></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/elya-art3.jpg" alt="Арт-кадр 2" loading="lazy" data-ki="c-elya.i6"></figure></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/elya-art2.jpg" alt="Арт-кадр 3" loading="lazy" data-ki="c-elya.i7"></figure></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/elya-art5.jpg" alt="Арт-кадр 4" loading="lazy" data-ki="c-elya.i8"></figure></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/elya-art4.jpg" alt="Арт-кадр 5" loading="lazy" data-ki="c-elya.i9"></figure></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/elya-art6.jpg" alt="Арт-кадр 6" loading="lazy" data-ki="c-elya.i10"></figure></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/elya-art7.jpg" alt="Арт-кадр 7" loading="lazy" data-ki="c-elya.i11"></figure></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/elya-art8.jpg" alt="Арт-кадр 8" loading="lazy" data-ki="c-elya.i12"></figure></div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(40px,6vw,90px)">
+    <div class="bento">
+      <figure class="ph rv-img s4 r23" data-lb><img src="img/elya-4.jpg" alt="Бекстейдж ELYAPLUGG" loading="lazy" data-ki="c-elya.i13"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="img/elya-5.jpg" alt="Бекстейдж ELYAPLUGG" loading="lazy" data-ki="c-elya.i14"></figure>
+      <div class="s4" style="display:flex;flex-direction:column;justify-content:flex-end;gap:12px"><span class="mono" style="color:var(--mute)" data-k="c-elya.t14">Бекстейдж</span><p style="margin:0;font-family:var(--f-serif);font-style:italic;font-size:clamp(26px,2.6vw,40px);line-height:1.15" data-k="c-elya.t15">Після сцени, за хвилину до наступної пісні.</p></div>
+    </div>
+  </div>
+</section><!--/case:c-elya-->
+
+<!-- 07 LIVE -->
+<!--case:c-live--><section data-case="c-live" class="ch dark" id="c-live" data-bg="#0B0A14" data-chap="07 / Концерти" style="--sbg:#0B0A14">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span data-num>07 / 12</span><span data-k="c-live.t1">Клуби · фестивалі</span></div>
+      <h2 class="split" data-k="c-live.t2">Концерти та DJ-сцена<span class="serif">лазери, дим, натовп</span></h2>
+      <dl class="meta">
+        <div><dt data-k="c-live.t3">Артисти</dt><dd style="margin:0" data-k="c-live.t4">Кисло-Сладкий · Ел Мелфі · UglyStephan · Samuel Moreiro · VSX Prince</dd></div>
+        <div><dt data-k="c-live.t5">Роль</dt><dd style="margin:0" data-k="c-live.t6">Фото, відео, монтаж</dd></div>
+      </dl>
+      <p class="lead" data-rv data-k="c-live.t7">Темні клуби, лазери й LED. Тут важливо зловити пік: руки вгору, спалах на обличчі, момент, коли зал співає разом з артистом.</p>
+    </div>
+    <div class="bento">
+      <div class="s7"><div class="vtile"><figure class="ph r169" style="margin:0"><video src="vid/kyslo.mp4" poster="vid/kyslo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Концерт Кисло-Сладкий" data-kp="c-live.i1" data-ki="c-live.v1"></video></figure><span class="live" data-k="c-live.t8"><i></i>Кисло-Сладкий</span></div></div>
+      <div class="s5"><div class="vtile"><figure class="ph r169" style="margin:0;aspect-ratio:auto;height:100%"><video src="vid/melfi.mp4" poster="vid/melfi-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="DJ-сет Ел Мелфі" data-kp="c-live.i2" data-ki="c-live.v2"></video></figure><span class="live" data-k="c-live.t9"><i></i>Ел Мелфі</span></div></div>
+      <figure class="ph rv-img s6 r32" data-lb><img src="img/ugly-1.jpg" alt="UglyStephan за пультом" loading="lazy" data-ki="c-live.i3"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="img/ugly-2.jpg" alt="UglyStephan і фанати" loading="lazy" data-ki="c-live.i4"></figure>
+      <figure class="ph rv-img s4 r32" data-lb><img src="img/ugly-3.jpg" alt="Натовп на концерті UglyStephan" loading="lazy" data-ki="c-live.i5"></figure>
+      <figure class="ph rv-img s4 r32" data-lb><img src="img/ugly-4.jpg" alt="UglyStephan на сцені" loading="lazy" data-ki="c-live.i6"></figure>
+      <figure class="ph rv-img s4 r32" data-lb><img src="img/concert-crowd.jpg" alt="Концерт у клубі" loading="lazy" data-ki="c-live.i7"></figure>
+    </div>
+  </div>
+</section><!--/case:c-live-->
+
+<!-- 08 WEDDINGS -->
+<!--case:c-wed--><section data-case="c-wed" class="ch light" id="c-wed" data-bg="#F5F2EC" data-chap="08 / Весілля" style="--sbg:#F5F2EC">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span data-num>08 / 12</span><span data-k="c-wed.t1">Фото</span></div>
+      <h2 class="split" data-k="c-wed.t2">Весілля<span class="serif">живе світло, справжні емоції</span></h2>
+      <dl class="meta">
+        <div><dt data-k="c-wed.t3">Формат</dt><dd style="margin:0" data-k="c-wed.t4">Репортаж і постановка, фото та відео</dd></div>
+        <div><dt data-k="c-wed.t5">Стиль</dt><dd style="margin:0" data-k="c-wed.t6">М'який контраст, кремові світла, плівкові кольори</dd></div>
+      </dl>
+      <p class="lead" data-rv data-k="c-wed.t7">Вінчання в церкві, розпис, прогулянка містом, водоспад і скелі. Кожна пара отримує свою історію, але одну мову кольору.</p>
+    </div>
+    <div class="bento">
+      <figure class="ph rv-img s4 r23" data-lb><img src="img/wed-2.jpg" alt="Пара в саду" loading="lazy" data-ki="c-wed.i1"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="img/wed-4.jpg" alt="Наречена біля водоспаду" loading="lazy" data-ki="c-wed.i2"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="img/wed-3.jpg" alt="Поцілунок під мостом" loading="lazy" data-ki="c-wed.i3"></figure>
+      <figure class="ph rv-img s8 r32" data-lb><img src="img/wed-12.jpg" alt="Вінчання в церкві" loading="lazy" data-ki="c-wed.i4"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="img/wed-11.jpg" alt="Наречена зі свічкою" loading="lazy" data-ki="c-wed.i5"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="img/wed-13.jpg" alt="Наречена з іконою" loading="lazy" data-ki="c-wed.i6"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="img/wed-9.jpg" alt="Наречена з фатою на тлі гір" loading="lazy" data-ki="c-wed.i7"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="img/wed-8.jpg" alt="Пара йде до дерев'яної арки" loading="lazy" data-ki="c-wed.i8"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="img/wed-10.jpg" alt="Свічка в руці нареченої" loading="lazy" data-ki="c-wed.i9"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="img/wed-14.jpg" alt="Обручки на квітах" loading="lazy" data-ki="c-wed.i10"></figure>
+      <figure class="ph rv-img s3 r23" data-lb><img src="img/wed-5.jpg" alt="Поцілунок при свічках" loading="lazy" data-ki="c-wed.i11"></figure>
+      <figure class="ph rv-img s3 r23" data-lb><img src="img/wed-6.jpg" alt="Руки з обручками" loading="lazy" data-ki="c-wed.i12"></figure>
+      <figure class="ph rv-img s3 r23" data-lb><img src="img/wed-1.jpg" alt="Пара біля квітів" loading="lazy" data-ki="c-wed.i13"></figure>
+      <figure class="ph rv-img s3 r23" data-lb><img src="img/wed-7.jpg" alt="Наречена з фатою" loading="lazy" data-ki="c-wed.i14"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="img/wed-15.jpg" alt="Пара на вулиці міста" loading="lazy" data-ki="c-wed.i15"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="img/wed-16.jpg" alt="Love story з трояндами" loading="lazy" data-ki="c-wed.i16"></figure>
+    </div>
+  </div>
+</section><!--/case:c-wed-->
+
+<!-- 09 PORTRAIT -->
+<!--case:c-portrait--><section data-case="c-portrait" class="ch dark" id="c-portrait" data-bg="#0E0E10" data-chap="09 / Портрет" style="--sbg:#0E0E10">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span data-num>09 / 12</span><span data-k="c-portrait.t1">Фото</span></div>
+      <h2 class="split" data-k="c-portrait.t2">Портрет і lifestyle<span class="serif">вечірнє місто, ліс, метал</span></h2>
+      <p class="lead" data-rv data-k="c-portrait.t3">Нічна fashion-серія з авто, dark fantasy у лісі з димом і контровим світлом, авто-лайфстайл на заході сонця. Реальна фотографія, обробка вручну.</p>
+      <div class="tags" data-rv><span data-k="c-portrait.t4">Fashion</span><span data-k="c-portrait.t5">Lifestyle</span><span data-k="c-portrait.t6">Автомобілі</span><span data-k="c-portrait.t7">Dark fantasy</span></div>
+    </div>
+    <div class="bento">
+      <figure class="ph rv-img s8 r32" data-lb><img src="img/forest-1.jpg" alt="Dark fantasy у лісі" loading="lazy" data-ki="c-portrait.i1"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="img/dk-3.jpg" alt="Пара на набережній" loading="lazy" data-ki="c-portrait.i2"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="img/dk-1.jpg" alt="Нічна fashion-зйомка з авто" loading="lazy" data-ki="c-portrait.i3"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="img/dk-6.jpg" alt="Нічний портрет біля авто" loading="lazy" data-ki="c-portrait.i4"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="img/cars-1.jpg" alt="Портрет з авто" loading="lazy" data-ki="c-portrait.i5"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="img/cars-3.jpg" alt="Фара авто" loading="lazy" data-ki="c-portrait.i6"></figure>
+      <figure class="ph rv-img s4 r23" data-lb><img src="img/cars-2.jpg" alt="Пара на тлі заходу" loading="lazy" data-ki="c-portrait.i7"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="img/forest-2.jpg" alt="Промінь світла в лісі" loading="lazy" data-ki="c-portrait.i8"></figure>
+      <figure class="ph rv-img s6 r32" data-lb><img src="img/cars-4.jpg" alt="Два авто на заході сонця" loading="lazy" data-ki="c-portrait.i9"></figure>
+      <figure class="ph rv-img s12" data-lb style="aspect-ratio:21/9"><img src="img/group-1.jpg" alt="Групова fashion-зйомка" loading="lazy" data-ki="c-portrait.i10"></figure>
+    </div>
+  </div>
+</section><!--/case:c-portrait-->
+
+<!-- 10 TRAVEL -->
+<!--case:c-travel--><section data-case="c-travel" class="ch light" id="c-travel" data-bg="#E8EDEE" data-chap="10 / Travel" style="--sbg:#E8EDEE">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span data-num>10 / 12</span><span data-k="c-travel.t1">Італія · Швейцарія</span></div>
+      <h2 class="split" data-k="c-travel.t2">Travel<span class="serif">люди на тлі місць</span></h2>
+      <p class="lead" data-rv data-k="c-travel.t3">Портрети в подорожах: Гранд-канал у Венеції, Міланський собор уночі, озеро й гори Швейцарії.</p>
+    </div>
+  </div>
+  <div class="hwrap" data-h>
+    <div class="htrack">
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/venice-2.jpg" alt="Портрет на Гранд-каналі" loading="lazy" data-ki="c-travel.i1"></figure><span class="cap" data-k="c-travel.t4">Венеція</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/swiss-1.jpg" alt="Шале біля скель" loading="lazy" data-ki="c-travel.i2"></figure><span class="cap" data-k="c-travel.t5">Швейцарія</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/venice-1.jpg" alt="Портрет на пристані" loading="lazy" data-ki="c-travel.i3"></figure><span class="cap" data-k="c-travel.t6">Венеція</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/milan-1.jpg" alt="Міланський собор уночі" loading="lazy" data-ki="c-travel.i4"></figure><span class="cap" data-k="c-travel.t7">Мілан</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/swiss-3.jpg" alt="Портрет біля озера" loading="lazy" data-ki="c-travel.i5"></figure><span class="cap" data-k="c-travel.t8">Швейцарія</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/venice-3.jpg" alt="Пара у Венеції" loading="lazy" data-ki="c-travel.i6"></figure><span class="cap" data-k="c-travel.t9">Венеція</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/swiss-2.jpg" alt="Гори Швейцарії" loading="lazy" data-ki="c-travel.i7"></figure><span class="cap" data-k="c-travel.t10">Швейцарія</span></div>
+      <div class="hpanel"><figure class="ph" data-lb><img src="img/swiss-4.jpg" alt="Пара в горах" loading="lazy" data-ki="c-travel.i8"></figure><span class="cap" data-k="c-travel.t11">Швейцарія</span></div>
+    </div>
+  </div>
+</section><!--/case:c-travel-->
+
+<!-- 11 MAKER.MEDIAX -->
+<!--case:c-mx--><section data-case="c-mx" class="ch dark" id="c-mx" data-bg="#050506" data-chap="11 / MAKER.MEDIAX" style="--sbg:#050506">
+  <div class="wrap">
+    <div class="case-h">
+      <div class="num mono"><span data-num>11 / 12</span><span data-k="c-mx.t1">Власний бренд</span></div>
+      <h2 class="split" data-k="c-mx.t2"><span class="chrome">Maker.MediaX</span><span class="serif">enter the euphoria</span></h2>
+      <p class="lead" data-rv data-k="c-mx.t3">Мій продакшн-бренд. Хромований знак MX із синьою та червоною енергією, монограма RM і прайс-листи 2026 на фото, відео й дизайн, в одному технічному стилі.</p>
+      <div class="tags" data-rv><span data-k="c-mx.t4">Логотип</span><span data-k="c-mx.t5">Монограма</span><span data-k="c-mx.t6">Прайс-листи</span><span data-k="c-mx.t7">Наліпка 5×5 см</span></div>
+    </div>
+    <div class="mx-stage">
+      <div class="tilt" id="tilt"><img src="img/mx-logo.png" alt="Знак MAKER.MEDIAX" loading="lazy" data-ki="c-mx.i1"></div>
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <p data-rv style="margin:0;font-family:var(--f-serif);font-style:italic;font-size:clamp(28px,3vw,46px);line-height:1.12" data-k="c-mx.t8">Синій ліворуч, червоний праворуч, хром посередині. Знак, що звучить як бас на танцполі.</p>
+        <p data-rv style="margin:0;color:var(--mute)" data-k="c-mx.t9">Дизайн наліпки 5×5 см: чорне матове тло, великий напівпрозорий напис MAKER MEDIA, хромований MX з глянцевим UV-лаком і тонкий синьо-фіолетовий промінь.</p>
+        <div data-rv style="background:#fff;border-radius:6px;padding:28px;width:min(260px,60%)"><img src="img/rm-mark.png" alt="Монограма RM" loading="lazy" data-ki="c-mx.i2"></div>
+      </div>
+    </div>
+    <div class="fan" aria-label="Прайс-листи MAKER.MEDIAX">
+      <figure class="ph" data-lb><img src="img/mx-price-main.jpg" alt="Прайс-лист MAKER.MEDIAX 2026" loading="lazy" data-ki="c-mx.i3"></figure>
+      <figure class="ph" data-lb><img src="img/mx-price-photo.jpg" alt="Прайс фотопослуги" loading="lazy" data-ki="c-mx.i4"></figure>
+      <figure class="ph" data-lb><img src="img/mx-price-video.jpg" alt="Прайс відеопослуги" loading="lazy" data-ki="c-mx.i5"></figure>
+      <figure class="ph" data-lb><img src="img/mx-price-design.jpg" alt="Прайс дизайн і поліграфія" loading="lazy" data-ki="c-mx.i6"></figure>
+    </div>
+    <p class="cap" style="text-align:center" data-k="c-mx.t10">Наведи, щоб розкласти прайси</p>
+  </div>
+</section><!--/case:c-mx-->
+
+<!-- 12 NOREN -->
+<!--case:c-noren--><section data-case="c-noren" class="ch dark" id="c-noren" data-bg="#130A22" data-chap="12 / DJ NOREN" style="--sbg:#130A22">
+  <div class="wrap">
+    <div class="num mono" style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;color:var(--mute);margin-bottom:clamp(40px,6vw,90px)"><span data-num>12 / 12</span><span data-k="c-noren.t1">Музика · AI</span></div>
+    <p class="noren-q split" data-k="c-noren.t2">Зовні камінь. Усередині енергія.<span class="serif">DJ NOREN — антична скульптура зустрічає рейв</span></p>
+    <div class="bento">
+      <div class="s5" style="display:flex;flex-direction:column;gap:24px;justify-content:space-between">
+        <p data-rv style="margin:0;color:var(--mute)" data-k="c-noren.t3">Мій DJ-проєкт. Техно й рейв-культура в поєднанні з античним мистецтвом: фіолетова плазма, біле, золото. Граю на Pioneer DJ FLX4 у Rekordbox, роблю мешапи й саунд-дизайн для концертних відео.</p>
+        <div class="genres" data-rv><span data-k="c-noren.t4">Techno</span><span data-k="c-noren.t5">Hard Techno</span><span data-k="c-noren.t6">Neo Rave</span><span data-k="c-noren.t7">Trance</span><span data-k="c-noren.t8">Melodic Techno</span></div>
+        <p data-rv class="cap" style="margin:0" data-k="c-noren.t9">Обкладинки до треків · створені з AI</p>
+      </div>
+      <figure class="ph rv-img s7 r11" data-lb style="aspect-ratio:auto"><div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,22px);height:100%"><img src="img/cover-coldfire.jpg" alt="Обкладинка треку Cold Fire" loading="lazy" style="aspect-ratio:1/1;height:auto;border-radius:6px" data-ki="c-noren.i1"><img src="img/cover-terminal.jpg" alt="Обкладинка треку Terminal Euphoria" loading="lazy" style="aspect-ratio:1/1;height:auto;border-radius:6px" data-ki="c-noren.i2"></div><span class="tagai" data-k="c-noren.t10">AI</span></figure>
+    </div>
+  </div>
+</section><!--/case:c-noren-->
+
+<!-- CONTACT -->
+<section class="ch contact dark" id="contact" data-bg="#0A0A0C" data-chap="Контакт" style="--sbg:#0A0A0C">
+  <div class="wrap">
+    <span class="mono" style="color:var(--mute)" data-k="contact.t1">Є проєкт?</span>
+    <h2 class="split" style="margin-top:20px" data-k="contact.t2">Давай <span class="chrome">зробимо</span> це</h2>
+    <div class="links">
+      <a href="https://www.instagram.com/maker.mediax/" target="_blank" rel="noopener" data-ka="contact.a1"><span class="k" data-k="contact.t3">Instagram</span><span class="v" data-k="contact.t4">@maker.mediax</span></a>
+      <a href="https://t.me/makermediaa" target="_blank" rel="noopener" data-ka="contact.a2"><span class="k" data-k="contact.t5">Telegram</span><span class="v" data-k="contact.t6">@makermediaa</span></a>
+      <button type="button" data-copy="tsubera@biben.cz" data-kc="contact.c1"><span class="k" data-k="contact.t7">Email</span><span class="v" data-k="contact.t8">tsubera@biben.cz<small>копіювати</small></span></button>
+      <button type="button" data-copy="+420728604363" data-kc="contact.c2"><span class="k" data-k="contact.t9">Телефон / WhatsApp</span><span class="v" data-k="contact.t10">+420 728 604 363<small>копіювати</small></span></button>
+    </div>
+  
+    <div class="brief" id="brief-wrap">
+      <div>
+        <span class="mono" style="color:var(--mute)" data-k="contact.t11">Бриф</span>
+        <p class="bh" data-rv data-k="contact.t12">Розкажи про проєкт — повернусь з ідеями й ціною.</p>
+        <p class="bs" data-rv data-k="contact.t13">Обери, що потрібно, і залиш контакт. Заявка прилетить мені одразу.</p>
+      </div>
+      <div>
+        <form id="brief" data-track="Заявка" novalidate data-need="Залиш контакт, щоб я міг відповісти" data-wait="Надсилаю…" data-err="Не вийшло. Напиши в Telegram або на email вище.">
+          <fieldset class="chips"><legend data-k="contact.t14">Що потрібно</legend><label><input type="checkbox" name="kind" value="photo"><span data-k="contact.t15">Фото</span></label><label><input type="checkbox" name="kind" value="video"><span data-k="contact.t16">Відео</span></label><label><input type="checkbox" name="kind" value="design"><span data-k="contact.t17">Дизайн</span></label><label><input type="checkbox" name="kind" value="branding"><span data-k="contact.t18">Брендинг</span></label><label><input type="checkbox" name="kind" value="web"><span data-k="contact.t19">Сайт</span></label><label><input type="checkbox" name="kind" value="marketing"><span data-k="contact.t20">Маркетинг</span></label><label><input type="checkbox" name="kind" value="music"><span data-k="contact.t21">Музика / DJ</span></label></fieldset>
+          <div class="frow">
+            <label class="fld"><span data-k="contact.t22">Імʼя</span><input name="name" autocomplete="name" maxlength="120"></label>
+            <label class="fld"><span data-k="contact.t23">Telegram, email або телефон</span><input name="contact" autocomplete="email" maxlength="200" required></label>
+          </div>
+          <label class="fld"><span data-k="contact.t24">Коротко про задачу, дати, місто</span><textarea name="message" rows="3" maxlength="3000"></textarea></label>
+          <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+          <div class="brow"><button class="btn solid mag" type="submit" data-k="contact.t25">Надіслати</button><span class="bmsg" role="status"></span></div>
+        </form>
+        <div class="bdone" role="status"><b data-k="contact.t26">Дякую!</b><p data-k="contact.t27">Заявка вже в мене. Напишу тобі найближчим часом.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="marq" style="margin-top:clamp(60px,8vw,120px)" aria-hidden="true"><div class="trk" data-klc="chrome||chrome" data-klt="span" data-kld data-kl="contact.l1"><span class="chrome">Maker.MediaX</span><span>Enter the Euphoria</span><span class="chrome">Maker.MediaX</span><span>Enter the Euphoria</span><span class="chrome">Maker.MediaX</span><span>Enter the Euphoria</span></div></div>
+  <div class="wrap foot"><span data-k="contact.t28">© 2026 Romko Tsubera · MAKER.MEDIAX</span><span data-k="contact.t29">TikTok @rmtsubera · Instagram @rmtsubera</span><a href="#top" style="text-decoration:none" data-k="contact.t30">Нагору ↑</a></div>
+</section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Перегляд зображення">
+  <img alt="" id="lbImg">
+  <button class="x" id="lbX" aria-label="Закрити"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="pv" id="lbP" aria-label="Попереднє"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="nx" id="lbN" aria-label="Наступне"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+  <span class="ct" id="lbC"></span>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasG=!!(window.gsap&&window.ScrollTrigger);
+  var finePtr=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* split headings into words */
+  if(!window.__EDIT)$$('.split').forEach(function(el){
+    var walk=function(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          var parts=n.textContent.split(/(\s+)/);var frag=document.createDocumentFragment();
+          parts.forEach(function(p){
+            if(!p)return;
+            if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(p));return;}
+            var w=document.createElement('span');w.className='wd';var i=document.createElement('span');i.textContent=p;w.appendChild(i);frag.appendChild(w);
+          });
+          node.replaceChild(frag,n);
+        } else if(n.nodeType===1 && !n.classList.contains('wd') && !n.classList.contains('chrome')){walk(n);}
+      });
+    };
+    walk(el);
+  });
+  /* statement words for scroll fill */
+  var st=$('#statement');
+  if(st&&!window.__EDIT){st.innerHTML=st.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');}
+
+  /* role rotator */
+  var roles=$$('.roles .rot b'),ri=0;
+  if(roles.length&&!reduce&&!window.__EDIT){setInterval(function(){var a=roles[ri];a.classList.remove('on');a.classList.add('out');ri=(ri+1)%roles.length;var b=roles[ri];b.classList.remove('out');void b.offsetWidth;b.classList.add('on');setTimeout(function(){a.classList.remove('out')},800);},2200);}
+
+  /* toast + copy */
+  var toast=$('#toast');
+  function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(function(){toast.classList.remove('on')},2200);}
+  $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-copy');try{navigator.clipboard.writeText(v).then(function(){say('Скопійовано: '+v)},function(){say(v)})}catch(e){say(v)}})});
+
+  /* mobile menu */
+  var mb=$('#menuBtn'),mn=$('#mnav');
+  mb.addEventListener('click',function(){var o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Закрити':'Меню';});
+  $$('#mnav a').forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='Меню';})});
+
+  /* lightbox */
+  var lbItems=$$('[data-lb]'),lb=$('#lb'),lbImg=$('#lbImg'),lbC=$('#lbC'),cur=0;
+  function srcOf(f){var i=f.querySelector('img');return i?i.getAttribute('src'):''}
+  function show(i){cur=(i+lbItems.length)%lbItems.length;var f=lbItems[cur];lbImg.src=srcOf(f);var im=f.querySelector('img');lbImg.alt=im?im.alt:'';lbC.textContent=(cur+1)+' / '+lbItems.length;}
+  function open(i){show(i);lb.classList.add('on');if(window.__lenis)window.__lenis.stop();$('#lbX').focus();}
+  function close(){lb.classList.remove('on');if(window.__lenis)window.__lenis.start();}
+  lbItems.forEach(function(f,i){f.setAttribute('tabindex','0');f.setAttribute('role','button');f.addEventListener('click',function(){open(i)});f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})});
+  $('#lbX').addEventListener('click',close);$('#lbP').addEventListener('click',function(){show(cur-1)});$('#lbN').addEventListener('click',function(){show(cur+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+  var tx=0;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+
+  /* videos: play only when visible */
+  var vids=$$('video');
+  if('IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause();})},{threshold:.15});vids.forEach(function(v){vo.observe(v)});}
+
+  /* cursor + hover preview */
+  var dot=$('.cur'),ring=$('.cur-ring'),pv=$('.preview'),pvImg=pv.querySelector('img');
+  var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,px=mx,py=my;
+  if(finePtr){
+    document.body.classList.add('has-cursor');
+    addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.transform='translate('+mx+'px,'+my+'px) translate(-50%,-50%)';});
+    (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;px+=(mx-px)*.1;py+=(my-py)*.1;ring.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';pv.style.left=px+'px';pv.style.top=py+'px';requestAnimationFrame(loop)})();
+    lbItems.forEach(function(f){f.addEventListener('mouseenter',function(){ring.classList.add('big')});f.addEventListener('mouseleave',function(){ring.classList.remove('big')})});
+    $$('.svc li, .idx li').forEach(function(li){li.addEventListener('mouseenter',function(){pvImg.src=li.getAttribute('data-img');pv.classList.add('on')});li.addEventListener('mouseleave',function(){pv.classList.remove('on')})});
+    /* magnetic */
+    $$('.mag').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();var x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;b.style.transform='translate('+x*.25+'px,'+y*.35+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});
+    /* tilt */
+    var tl=$('#tilt');if(tl){var ti=tl.querySelector('img');tl.addEventListener('mousemove',function(e){var r=tl.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ti.style.transform='rotateY('+x*24+'deg) rotateX('+(-y*24)+'deg) scale(1.03)'});tl.addEventListener('mouseleave',function(){ti.style.transform=''})}
+  }
+
+  /* chapter label + progress (works without GSAP too) */
+  var chap=$('#chap'),prog=$('.progress');
+  var secs=$$('section[data-chap]');
+  function onScroll(){var h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';var mid=innerHeight*.45,lab=null;secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)lab=s.getAttribute('data-chap')});if(lab&&chap.textContent!==lab)chap.textContent=lab;}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* counters (no-motion fallback) */
+  function setCounts(){$$('[data-count]').forEach(function(b){b.textContent=b.getAttribute('data-count')})}
+
+
+  /* brief form -> /api/lead */
+  (function(){var f=document.getElementById('brief');if(!f)return;var st=f.querySelector('.bmsg'),b=f.querySelector('button[type=submit]');
+  f.addEventListener('submit',function(e){e.preventDefault();if(window.__EDIT)return;var d=new FormData(f);
+    var body={name:d.get('name')||'',contact:d.get('contact')||'',message:d.get('message')||'',kind:d.getAll('kind').join(', '),company:d.get('company')||'',lang:root.lang,src:location.search.slice(0,200)};
+    if(!String(body.contact).trim()){st.textContent=f.dataset.need;f.contact.focus();return}
+    b.disabled=true;st.textContent=f.dataset.wait;
+    fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error(r.status)})
+    .then(function(){var w=document.getElementById('brief-wrap');w.classList.add('sent');f.reset();st.textContent='';b.disabled=false;if(window.ScrollTrigger)ScrollTrigger.refresh()})
+    .catch(function(){st.textContent=f.dataset.err;b.disabled=false})})})();
+
+  if(!hasG||reduce||window.__EDIT){
+    setCounts();
+    $$('.statement .w').forEach(function(w){w.style.opacity=1});
+    var L0=$('.loader');if(L0)L0.remove();
+    $$('section[data-bg]').forEach(function(s){s.style.background=s.getAttribute('data-bg')});
+    return;
+  }
+
+  /* ===== motion on ===== */
+  root.classList.add('anim');
+  gsap.registerPlugin(ScrollTrigger);
+  var lenis=null;
+  if(window.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');var t=id==='#top'?0:$(id);if(t!==null&&t!==undefined){e.preventDefault();lenis.scrollTo(t,{offset:0,duration:1.6})}})});
+  }
+
+  /* body background morph between chapters */
+  document.body.style.backgroundColor='#0A0A0C';
+  secs.forEach(function(s){
+    var bg=s.getAttribute('data-bg');
+    ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',onEnter:function(){gsap.to(document.body,{backgroundColor:bg,duration:.9,ease:'power2.out',overwrite:true})},onEnterBack:function(){gsap.to(document.body,{backgroundColor:bg,duration:.9,ease:'power2.out',overwrite:true})}});
+  });
+
+  /* preloader */
+  var L=$('.loader'),cnt=$('.loader .count'),bar=$('.loader .bar i'),o={v:0};
+  var intro=gsap.timeline({onComplete:function(){if(L)L.remove();}});
+  intro.to(o,{v:100,duration:1.5,ease:'power2.inOut',onUpdate:function(){var n=Math.round(o.v);cnt.textContent=('00'+n).slice(-3);bar.style.width=n+'%'}})
+       .to('.loader .core',{opacity:0,scale:.9,duration:.4,ease:'power2.in'})
+       .to('.loader .top',{yPercent:-100,duration:1.1,ease:'expo.inOut'},'<')
+       .to('.loader .bot',{yPercent:100,duration:1.1,ease:'expo.inOut'},'<')
+       .from('.hero h1 .ln > span',{yPercent:110,duration:1.4,stagger:.12,ease:'expo.out'},'-=.55')
+       .from('.hero video, .hero .poster',{scale:1.25,duration:2.2,ease:'expo.out'},'<')
+       .from('.hero .inner > .mono, .hero .row',{y:30,opacity:0,duration:1,stagger:.1,ease:'expo.out'},'-=1.4');
+  setTimeout(function(){if(document.body.contains(L)){intro.progress(1)}},6000);
+
+  /* hero parallax */
+  gsap.to('.hero h1',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero video',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* split headings */
+  $$('.split').forEach(function(el){if(el.closest('.hero'))return;gsap.to(el.querySelectorAll('.wd > span'),{yPercent:0,y:0,duration:1.2,stagger:.06,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 85%'}})});
+  gsap.set('.split .wd > span',{yPercent:105});
+
+  /* generic reveals */
+  $$('[data-rv]').forEach(function(el){gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}})});
+  $$('.rv-img').forEach(function(el){var im=el.querySelector('img');var tl=gsap.timeline({scrollTrigger:{trigger:el,start:'top 92%'}});tl.to(el,{clipPath:'inset(0% 0 0 0)',duration:1.3,ease:'expo.inOut'});if(im)tl.to(im,{scale:1,duration:1.6,ease:'expo.out'},'<.1');});
+
+  /* statement fill */
+  gsap.to('.statement .w',{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:'#statement',start:'top 80%',end:'bottom 40%',scrub:true}});
+
+  /* counters */
+  $$('[data-count]').forEach(function(b){var n=+b.getAttribute('data-count'),c={v:0};ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:function(){gsap.to(c,{v:n,duration:1.8,ease:'power3.out',onUpdate:function(){b.textContent=Math.round(c.v)}})}})});
+
+  /* index rows stagger */
+  gsap.from('.idx li',{y:40,opacity:0,duration:1,stagger:.05,ease:'expo.out',scrollTrigger:{trigger:'.idx',start:'top 85%'}});
+  gsap.from('.svc li',{y:40,opacity:0,duration:1,stagger:.07,ease:'expo.out',scrollTrigger:{trigger:'.svc',start:'top 85%'}});
+
+  /* horizontal pinned galleries (desktop) */
+  gsap.matchMedia().add('(min-width: 901px)',function(){
+      $$('[data-h]').forEach(function(w){
+        var tr=w.querySelector('.htrack');
+        var dist=function(){return Math.max(0,tr.scrollWidth-innerWidth)};
+        gsap.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:w,start:'center center',end:function(){return '+='+dist()},pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
+        w.querySelectorAll('.hpanel .ph img').forEach(function(im){gsap.fromTo(im,{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:w,start:'center center',end:function(){return '+='+dist()},scrub:true}})});
+      });
+  });
+
+  /* image parallax inside big frames */
+  $$('.bento .ph.r32 img').forEach(function(im){gsap.fromTo(im,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:im.parentNode,start:'top bottom',end:'bottom top',scrub:true}})});
+
+  /* logo tiles pop */
+  gsap.from('.logo-t',{scale:.9,opacity:0,duration:1,stagger:{each:.05,from:'random'},ease:'expo.out',scrollTrigger:{trigger:'.logos',start:'top 80%'}});
+
+  /* marquee speed reacts to scroll velocity */
+  if(lenis){var mq=$$('.marq .trk');lenis.on('scroll',function(e){var v=Math.min(Math.abs(e.velocity||0)/30,3);mq.forEach(function(t){t.style.animationDuration=(38/(1+v))+'s'})});}
+
+  addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+</body>
+</html>

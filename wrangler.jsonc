@@ -1,0 +1,29 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	// Портфоліо Romko Tsubera — MakerMediaX. Редагується з MMX панелі (розділ «Портфоліо»).
+	"name": "makermediax",
+	"main": "src/site.js",
+	"compatibility_date": "2026-09-18",
+	"workers_dev": true,
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		"run_worker_first": ["/", "/index.html", "/en", "/en/", "/en/index.html", "/m/*", "/api/*", "/fields.json", "/robots.txt", "/sitemap.xml"]
+	},
+	"observability": { "enabled": true },
+	// Тексти, кейси, SEO і заявки (ту саму базу бачить MMX панель)
+	"d1_databases": [
+		{ "binding": "DB", "database_name": "makermediax-site", "database_id": "12a095fa-44ed-4b07-9812-40323c1d2810" }
+	],
+	// Фото й відео, завантажені з панелі
+	"kv_namespaces": [
+		{ "binding": "MEDIA", "id": "6f42fcb3a4724405ad800808a6c3ba81" }
+	],
+	// Нова заявка → панель шле сповіщення в Telegram
+	"services": [
+		{ "binding": "PANEL", "service": "mmx-panel" }
+	],
+	"vars": {
+		"PANEL_URL": "https://mmx-panel.tsuberaromko.workers.dev"
+	}
+}
