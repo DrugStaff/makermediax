@@ -246,6 +246,11 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const p = url.pathname;
+    // Старі посилання на галереї wfolio (mmediax.space/disk/...) → піддомен галерей
+    if (p === '/disk' || p.startsWith('/disk/')) {
+      const gh = env.GALLERY_HOST || 'gallery.mmediax.space';
+      return Response.redirect('https://' + gh + p + url.search, 301);
+    }
     if ((p === '/' || p === '/index.html') && (req.method === 'GET' || req.method === 'HEAD')) return renderPage(req, env, url, 'ua');
     for (const lg of ['en', 'cz']) {
       if ((p === `/${lg}/` || p === `/${lg}` || p === `/${lg}/index.html`) && (req.method === 'GET' || req.method === 'HEAD')) {
