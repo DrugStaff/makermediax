@@ -293,9 +293,8 @@ export default {
     const O = env.SITE_URL || url.origin;
     if (p === '/sitemap.xml') {
       const day = new Date().toISOString().slice(0, 10);
-      const alt = `<xhtml:link rel="alternate" hreflang="uk" href="${O}/"/><xhtml:link rel="alternate" hreflang="en" href="${O}/en/"/><xhtml:link rel="alternate" hreflang="cs" href="${O}/cz/"/><xhtml:link rel="alternate" hreflang="x-default" href="${O}/"/>`;
-      const altC = `<xhtml:link rel="alternate" hreflang="uk" href="${O}/contact/"/><xhtml:link rel="alternate" hreflang="en" href="${O}/en/contact/"/><xhtml:link rel="alternate" hreflang="cs" href="${O}/cz/contact/"/>`;
-      const u = ['/', '/en/', '/cz/'].map(x => `<url><loc>${O}${x}</loc><lastmod>${day}</lastmod>${alt}</url>`).join('') + ['/contact/', '/en/contact/', '/cz/contact/'].map(x => `<url><loc>${O}${x}</loc><lastmod>${day}</lastmod>${altC}</url>`).join('');
+      const grp = slug => { const p = ['/', '/en/', '/cz/'].map(x => x + slug); const al = `<xhtml:link rel="alternate" hreflang="uk" href="${O}${p[0]}"/><xhtml:link rel="alternate" hreflang="en" href="${O}${p[1]}"/><xhtml:link rel="alternate" hreflang="cs" href="${O}${p[2]}"/><xhtml:link rel="alternate" hreflang="x-default" href="${O}${p[0]}"/>`; return p.map(x => `<url><loc>${O}${x}</loc><lastmod>${day}</lastmod>${al}</url>`).join(''); };
+      const u = ['', 'contact/', 'visual-production/', 'digital-development/', 'branding-marketing/'].map(grp).join('');
       return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${u}</urlset>`, { headers: { 'content-type': 'application/xml' } });
     }
     const r = await env.ASSETS.fetch(req);
