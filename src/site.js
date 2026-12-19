@@ -134,7 +134,7 @@ const safeUrl = v => {
 function rewriter(lang, st, env, url, edit, total) {
   const tx = { ...(st.text['*'] || {}), ...(st.text[lang] || {}) };
   const seo = k => tx['seo.' + k];
-  const site = url.origin;
+  const site = env.SITE_URL || url.origin;
   const panel = env.PANEL_URL || '';
   let rw = new HTMLRewriter()
     .on('[data-k]', { element(el) { const k = el.getAttribute('data-k'); if (tx[k] != null) el.setInnerContent(cleanHtml(tx[k]), { html: true }); } })
@@ -246,6 +246,8 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const p = url.pathname;
+    // www.mmediax.space → mmediax.space
+    if (url.hostname.startsWith('www.') && env.SITE_URL) return Response.redirect(env.SITE_URL + p + url.search, 301);
     // Старі посилання на галереї wfolio (mmediax.space/disk/...) → піддомен галерей
     if (p === '/disk' || p.startsWith('/disk/')) {
       const gh = env.GALLERY_HOST || 'gallery.mmediax.space';
@@ -266,8 +268,9 @@ export default {
       const r = await env.ASSETS.fetch(req); const o = new Response(r.body, r);
       o.headers.set('access-control-allow-origin', '*'); o.headers.set('cache-control', 'no-cache'); return o;
     }
-    if (p === '/robots.txt') return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { 'content-type': 'text/plain' } });
-    if (p === '/sitemap.xml') return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url.origin}/</loc></url><url><loc>${url.origin}/en/</loc></url><url><loc>${url.origin}/cz/</loc></url></urlset>`, { headers: { 'content-type': 'application/xml' } });
+    if (p === '/robots.txt') return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${env.SITE_URL || url.origin}/sitemap.xml\n`, { headers: { 'content-type': 'text/plain' } });
+    const O = env.SITE_URL || url.origin;
+    if (p === '/sitemap.xml') return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${O}/</loc></url><url><loc>${O}/en/</loc></url><url><loc>${O}/cz/</loc></url></urlset>`, { headers: { 'content-type': 'application/xml' } });
     const r = await env.ASSETS.fetch(req);
     return r;
   }

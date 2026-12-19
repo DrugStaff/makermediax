@@ -26,6 +26,8 @@
 	"vars": {
 		"PANEL_URL": "https://mmx-panel.tsuberaromko.workers.dev",
 		// Піддомен, де живуть галереї wfolio (старі посилання /disk/... перекидаються туди)
-		"GALLERY_HOST": "gallery.mmediax.space"
+		"GALLERY_HOST": "gallery.mmediax.space",
+		// Основна адреса сайту (canonical, sitemap, www → сюди)
+		"SITE_URL": "https://mmediax.space"
 	}
 }
