@@ -390,6 +390,29 @@ html.anim .split .wd > span{transform:translateY(105%)}
   *{transition-duration:.01ms !important}
 }
 </style>
+<style id="dock-css">
+html,body{overflow-x:clip}
+.dock{display:none}
+@media (max-width:900px){
+.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:78;display:flex;align-items:center;gap:10px;padding:7px 7px 7px 8px;border-radius:999px;background:rgba(18,18,22,.62);border:1px solid rgba(241,238,232,.16);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 14px 40px rgba(0,0,0,.45);color:#F1EEE8;text-decoration:none;transform:translateY(140%);opacity:0;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .4s}
+.dock.on{transform:none;opacity:1}
+.dock::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(90deg,#3D7BFF,#8B3DFF,#FF3B30,#3D7BFF);background-size:300% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:dkb 6s linear infinite;opacity:.8;pointer-events:none}
+@keyframes dkb{to{background-position:300% 0}}
+.dock .av{position:relative;flex:none;width:46px;height:46px}
+.dock .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid rgba(241,238,232,.35)}
+.dock .av i{position:absolute;right:0;bottom:1px;width:12px;height:12px;border-radius:50%;background:#2bd67b;border:2px solid #121216;animation:dkp 2s infinite}
+@keyframes dkp{0%{box-shadow:0 0 0 0 rgba(43,214,123,.6)}70%{box-shadow:0 0 0 8px rgba(43,214,123,0)}100%{box-shadow:0 0 0 0 rgba(43,214,123,0)}}
+.dock .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.dock .tx small{font:500 10px/1.2 var(--f-mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:rgba(241,238,232,.6)}
+.dock .rot{position:relative;height:20px;overflow:hidden;margin-top:3px}
+.dock .rot b{position:absolute;left:0;top:0;font:800 15.5px/20px var(--f-body,sans-serif);letter-spacing:-.01em;white-space:nowrap;transform:translateY(110%);opacity:0;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .4s}
+.dock .rot b.on{transform:none;opacity:1}.dock .rot b.out{transform:translateY(-110%);opacity:0}
+.dock .go{flex:none;display:flex;align-items:center;gap:8px;padding:0 18px;height:46px;border-radius:999px;background:#F1EEE8;color:#0A0A0C;font:700 14px var(--f-display,sans-serif)}
+.dock .go span{display:inline-block;transition:transform .4s}
+.dock:active .go span{transform:translate(3px,-3px)}
+}
+@media (max-width:360px){.dock .rot b{font-size:12.5px}.dock .go{padding:0 14px}}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js');</script>
@@ -1159,6 +1182,15 @@ g.fromTo(s.querySelectorAll('.gtxt>*'),{y:40,opacity:0},{y:0,opacity:1,stagger:.
 var out=g.timeline({scrollTrigger:{trigger:s,start:'bottom bottom',end:'bottom top',scrub:true}});
 out.to(svg,{scale:1.1,opacity:.12,ease:'none'},0).to(s.querySelectorAll('.gtxt,.gloc'),{y:-90,opacity:0,ease:'none'},0)
  .fromTo(s.querySelector('.bridge'),{scaleY:0},{scaleY:1,ease:'none'},0);
+})();
+</script>
+<a class="dock" id="dock" href="contact/" data-ext aria-label="Перейти до контактів"><span class="av"><img src="/img/romko-avatar.webp" alt="" width="46" height="46"><i></i></span><span class="tx"><small>Romko · на зв’язку</small><span class="rot"><b class=on>Твій хід.</b><b>Зніму. Змонтую.</b><b>Пиши — відповім</b></span></span><span class="go">Контакти <span>↗</span></span></a>
+<script>
+(function(){var d=document.getElementById('dock');if(!d)return;var bs=d.querySelectorAll('.rot b'),i=0,c=document.getElementById('contact'),cv=false;
+function upd(){var show=window.scrollY>window.innerHeight*.55&&!cv;d.classList.toggle('on',show)}
+addEventListener('scroll',upd,{passive:true});upd();
+if(c&&'IntersectionObserver' in window)new IntersectionObserver(function(e){cv=e[0].isIntersecting;upd()},{threshold:.15}).observe(c);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){var a=bs[i];a.classList.remove('on');a.classList.add('out');i=(i+1)%bs.length;var b=bs[i];b.classList.remove('out');void b.offsetWidth;b.classList.add('on');setTimeout(function(){a.classList.remove('out')},700)},3200);
 })();
 </script>
 </body>
