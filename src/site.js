@@ -3,6 +3,13 @@
 // Media uploaded in the panel live in KV (MEDIA) and are served from /m/<id>.
 
 const LANGS = { ua: { path: '/', file: '/index.html', html: 'uk' }, en: { path: '/en/', file: '/en/index.html', html: 'en' }, cz: { path: '/cz/', file: '/cz/index.html', html: 'cs' } };
+// SEO за замовчуванням (панель → SEO може перекрити title/desc для кожної мови)
+const SEO = {
+  ua: { title: 'Romko Tsubera — фотограф, відеограф і дизайнер | MAKER.MEDIAX', desc: 'Фото, відео, сайти й брендинг у Чехії та Німеччині: концерти, артисти, портрети й реклама для бізнесу. Портфоліо Romko Tsubera — MAKER.MEDIAX.', locale: 'uk_UA' },
+  en: { title: 'Romko Tsubera — Photographer, Videographer & Designer | MAKER.MEDIAX', desc: 'Photo, video, websites and branding in Czechia and Germany: concerts, artists, portraits and ads for business. Portfolio of Romko Tsubera — MAKER.MEDIAX.', locale: 'en_US' },
+  cz: { title: 'Romko Tsubera — fotograf, kameraman a designér | MAKER.MEDIAX', desc: 'Fotografie, video, weby a branding v Česku a Německu: koncerty, umělci, portréty a reklama pro firmy. Portfolio Romko Tsubera — MAKER.MEDIAX.', locale: 'cs_CZ' }
+};
+const SAME_AS = ['https://instagram.com/maker.mediax', 'https://instagram.com/rmtsubera', 'https://www.tiktok.com/@rmtsubera', 'https://t.me/makermediaa'];
 const T_TYPES = new Set(['t', 'l']); // per-language fields; the rest are shared by both languages
 
 const SCHEMA = [
@@ -133,7 +140,7 @@ const safeUrl = v => {
 
 function rewriter(lang, st, env, url, edit, total) {
   const tx = { ...(st.text['*'] || {}), ...(st.text[lang] || {}) };
-  const seo = k => tx['seo.' + k];
+  const seo = k => tx['seo.' + k] || (SEO[lang] && SEO[lang][k]);
   const site = env.SITE_URL || url.origin;
   const panel = env.PANEL_URL || '';
   let rw = new HTMLRewriter()
@@ -162,16 +169,29 @@ function rewriter(lang, st, env, url, edit, total) {
     .on('meta[property="og:title"]', { element(el) { if (seo('title')) el.setAttribute('content', seo('title')); } })
     .on('head', {
       element(el) {
-        const og = safeUrl(seo('og')) || '/vid/hero-poster.jpg';
+        const og = safeUrl(seo('og')) || '/img/og-mmediax.jpg';
         const abs = og.startsWith('http') ? og : site + og;
-        const desc = seo('desc');
+        const desc = seo('desc'), title = seo('title'), loc = SEO[lang].locale;
+        const page = site + LANGS[lang].path;
+        const ld = { '@context': 'https://schema.org', '@graph': [
+          { '@type': 'WebSite', '@id': site + '/#website', url: site + '/', name: 'MAKER.MEDIAX', inLanguage: LANGS[lang].html, publisher: { '@id': site + '/#studio' } },
+          { '@type': 'WebPage', '@id': page + '#page', url: page, name: title, description: desc, inLanguage: LANGS[lang].html, isPartOf: { '@id': site + '/#website' }, about: { '@id': site + '/#romko' }, primaryImageOfPage: abs },
+          { '@type': 'Person', '@id': site + '/#romko', name: 'Romko Tsubera', alternateName: 'DJ NOREN', jobTitle: 'Founder, Creative Director, Visual Artist', url: site + '/', sameAs: SAME_AS, worksFor: { '@id': site + '/#studio' }, knowsAbout: ['Photography', 'Videography', 'Video editing', 'Graphic design', 'Branding', 'Web development', 'DJing'] },
+          { '@type': 'ProfessionalService', '@id': site + '/#studio', name: 'MAKER.MEDIAX', url: site + '/', logo: site + '/img/icon-512.png', image: abs, description: desc, founder: { '@id': site + '/#romko' }, sameAs: SAME_AS, areaServed: [{ '@type': 'Country', name: 'Czechia' }, { '@type': 'Country', name: 'Germany' }], knowsAbout: ['Photography', 'Video production', 'Websites', 'Branding', 'Social media design'] }
+        ] };
         el.append(`
-<link rel="canonical" href="${site}${LANGS[lang].path}">
+<link rel="canonical" href="${page}">
 <link rel="alternate" hreflang="uk" href="${site}/"><link rel="alternate" hreflang="en" href="${site}/en/"><link rel="alternate" hreflang="cs" href="${site}/cz/"><link rel="alternate" hreflang="x-default" href="${site}/">
-<meta property="og:type" content="website"><meta property="og:url" content="${site}${LANGS[lang].path}">
-<meta property="og:image" content="${esc(abs)}"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Romko Tsubera">
+<meta name="theme-color" content="#0A0A0C">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MAKER.MEDIAX"><meta property="og:url" content="${page}">
+<meta property="og:locale" content="${loc}">${Object.keys(SEO).filter(l => l !== lang).map(l => `<meta property="og:locale:alternate" content="${SEO[l].locale}">`).join('')}
+<meta property="og:image" content="${esc(abs)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MAKER.MEDIAX — Romko Tsubera">
 ${desc ? `<meta property="og:description" content="${esc(desc)}">` : ''}
-<link rel="icon" href="/img/mx-logo.png">`, { html: true });
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title || '')}">${desc ? `<meta name="twitter:description" content="${esc(desc)}">` : ''}<meta name="twitter:image" content="${esc(abs)}">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`, { html: true });
         if (edit) el.append('<script>window.__EDIT=1</script>', { html: true });
       }
     })
@@ -195,7 +215,8 @@ async function renderPage(req, env, url, lang) {
       'content-type': 'text/html; charset=utf-8',
       'cache-control': edit ? 'no-store' : 'public, max-age=0, must-revalidate',
       'x-content-type-options': 'nosniff',
-      'referrer-policy': 'strict-origin-when-cross-origin'
+      'referrer-policy': 'strict-origin-when-cross-origin',
+      ...(env.SITE_URL && url.origin !== env.SITE_URL ? { 'x-robots-tag': 'noindex' } : {})
     }
   });
   return rewriter(lang, st, env, url, edit, total).transform(res);
@@ -270,7 +291,12 @@ export default {
     }
     if (p === '/robots.txt') return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${env.SITE_URL || url.origin}/sitemap.xml\n`, { headers: { 'content-type': 'text/plain' } });
     const O = env.SITE_URL || url.origin;
-    if (p === '/sitemap.xml') return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${O}/</loc></url><url><loc>${O}/en/</loc></url><url><loc>${O}/cz/</loc></url></urlset>`, { headers: { 'content-type': 'application/xml' } });
+    if (p === '/sitemap.xml') {
+      const day = new Date().toISOString().slice(0, 10);
+      const alt = `<xhtml:link rel="alternate" hreflang="uk" href="${O}/"/><xhtml:link rel="alternate" hreflang="en" href="${O}/en/"/><xhtml:link rel="alternate" hreflang="cs" href="${O}/cz/"/><xhtml:link rel="alternate" hreflang="x-default" href="${O}/"/>`;
+      const u = ['/', '/en/', '/cz/'].map(x => `<url><loc>${O}${x}</loc><lastmod>${day}</lastmod>${alt}</url>`).join('');
+      return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${u}</urlset>`, { headers: { 'content-type': 'application/xml' } });
+    }
     const r = await env.ASSETS.fetch(req);
     return r;
   }
