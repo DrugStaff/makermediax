@@ -53,33 +53,36 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .syn h2 s::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:3px;background:var(--mus);transform:scaleX(0) rotate(-3deg);transform-origin:left;transition:transform 1s .5s cubic-bezier(.7,0,.2,1)}
 .syn.on h2 s::after{transform:scaleX(1) rotate(-3deg)}
 .syn p{margin:0;color:var(--mute);font-size:16px;max-width:46ch}
-/* split */
-.split{position:relative;height:min(92svh,820px);margin:0 auto;max-width:1400px;overflow:hidden;cursor:ew-resize;--x:50%;touch-action:pan-y}
-.split .L,.split .R{position:absolute;inset:0}
-.split .L{background:#1a1a1a}.split .R{background:#000;clip-path:inset(0 0 0 var(--x))}
-.split img{position:absolute;left:50%;bottom:0;height:96%;transform:translateX(-50%);object-fit:contain}
-.split .L img{filter:blur(22px) saturate(.7) brightness(.85);transform:translateX(-50%) scale(1.04)}
-.split .w{position:absolute;top:50%;transform:translateY(-50%);font:200 clamp(44px,8vw,120px)/1 var(--O);text-transform:uppercase;letter-spacing:-.01em;z-index:3;pointer-events:none}
-.split .L .w{right:calc(100% - var(--x) + 3vw)}.split .R .w{left:calc(var(--x) + 3vw)}
-.split .cn{position:absolute;z-index:4;font:500 12px var(--B);letter-spacing:.16em;color:var(--ink)}
-.cn.a{left:4%;top:6%}.cn.b{right:4%;top:6%}.cn.c{left:4%;bottom:6%}.cn.d{right:4%;bottom:6%}
-.split .mid{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:4;text-align:center;font-size:13px}.split .mid b{display:block;font-weight:700}
-.split .hd{position:absolute;top:0;bottom:0;left:var(--x);width:1px;background:rgba(237,230,218,.5);z-index:5}
-.split .hd span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font:500 9px var(--B);letter-spacing:.2em;text-transform:uppercase;background:rgba(11,11,11,.4);backdrop-filter:blur(6px)}
-/* carousel */
-.inc{padding:clamp(90px,14vh,150px) 0 40px}
-.inc .hdr{max-width:1180px;margin:0 auto 34px;padding:0 var(--gut);display:flex;justify-content:space-between;align-items:end;gap:20px}
-.inc h2{margin:10px 0 0;font:300 clamp(34px,4.6vw,64px)/1 var(--O);text-transform:uppercase}
-.nav{display:flex;gap:10px}.nav button{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;font-size:18px;transition:.3s}.nav button:hover{border-color:var(--mus);color:var(--mus)}
-.car{position:relative;height:min(64vw,620px);max-height:72svh}
-.sl{position:absolute;top:0;left:50%;margin:0;width:min(64vw,860px);height:100%;overflow:hidden;transition:transform 1s cubic-bezier(.16,1,.3,1),filter 1s,opacity 1s;cursor:pointer}
-.sl img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.05)}
-.sl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.75))}
-.sl figcaption{position:absolute;left:clamp(16px,2.4vw,32px);right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,28px);z-index:2;transition:opacity .6s}
-.sl figcaption span{font:500 11px var(--B);letter-spacing:.24em;color:var(--mus)}.sl figcaption b{display:block;margin:6px 0 6px;font:500 clamp(22px,2.6vw,34px)/1.05 var(--O);text-transform:uppercase}.sl figcaption p{margin:0;max-width:52ch;font-size:14px;color:rgba(237,230,218,.8)}
-.pl{position:absolute;right:clamp(16px,2.4vw,28px);top:clamp(16px,2.4vw,28px);z-index:3;width:60px;height:60px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;transition:.4s}.pl svg{width:20px;fill:var(--ink);margin-left:3px}.pl:hover{background:var(--mus);border-color:var(--mus)}
-.sl:not(.c) figcaption,.sl:not(.c) .pl{opacity:0;pointer-events:none}
-.dots{display:flex;justify-content:center;gap:8px;margin-top:22px}.dots i{width:24px;height:2px;background:var(--line);transition:.4s}.dots i.on{width:48px;background:var(--mus)}
+/* film strip */
+.strip{padding:clamp(70px,10vh,120px) 0 clamp(60px,8vh,100px);overflow:hidden}
+.strip .sh{max-width:1180px;margin:0 auto 40px;padding:0 var(--gut)}
+.strip h2{margin:10px 0 0;font:300 clamp(38px,6vw,86px)/1 var(--O);text-transform:uppercase}.strip h2 em{font-style:normal;color:var(--mus)}
+.band{position:relative;background:#050505;padding:26px 0;margin:0 -4vw;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(237,230,218,.85) 10px 22px,transparent 22px 34px);-webkit-mask:linear-gradient(#000,#000);opacity:.85}
+.band::before{top:7px}.band::after{bottom:7px}
+.b1{transform:rotate(-2.5deg)}.b2{transform:rotate(1.8deg);margin-top:26px}
+.trk{display:flex;gap:10px;width:max-content;will-change:transform}
+.band figure{position:relative;margin:0;width:clamp(200px,22vw,320px);aspect-ratio:4/3;overflow:hidden;flex:none}
+.band img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05);transition:filter .5s,transform .8s}
+.band figure:hover img{filter:saturate(1.2);transform:scale(1.05)}
+.band figcaption{position:absolute;left:8px;bottom:6px;font:600 9px var(--B);letter-spacing:.2em;color:var(--mus)}
+/* index list */
+.inc{padding:clamp(80px,12vh,140px) 0 40px}
+.inc .hdr{max-width:1180px;margin:0 auto 26px;padding:0 var(--gut);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.inc h2{margin:10px 0 0;font:300 clamp(38px,6vw,86px)/1 var(--O);text-transform:uppercase}
+.hint{margin:0;font:500 11px var(--B);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.idxl{list-style:none;margin:0 auto;padding:0;max-width:1400px;border-top:1px solid var(--line)}
+.ix{position:relative;display:grid;grid-template-columns:90px minmax(0,1.3fr) minmax(0,1fr) auto 40px;align-items:center;gap:24px;padding:clamp(26px,3.4vw,46px) var(--gut);border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate;cursor:pointer}
+.ix .bg{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .7s}
+.ix .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s cubic-bezier(.16,1,.3,1);filter:brightness(.38) saturate(1.1)}
+.ix:hover .bg,.ix.op .bg{opacity:1}.ix:hover .bg img,.ix.op .bg img{transform:scale(1)}
+.ix .n{font:500 14px var(--B);letter-spacing:.2em;color:var(--mus)}
+.ix h3{margin:0;font:300 clamp(34px,5.4vw,84px)/.95 var(--O);text-transform:uppercase;letter-spacing:-.01em;transition:color .5s,transform .7s cubic-bezier(.16,1,.3,1)}
+.ix:hover h3,.ix.op h3{color:var(--mus);transform:translateX(14px)}
+.ix p{margin:0;color:rgba(237,230,218,.78);font-size:15px;max-width:40ch}
+.ix .ar{font-style:normal;font-size:24px;color:var(--mute);transition:transform .5s,color .5s}.ix:hover .ar,.ix.op .ar{transform:rotate(45deg);color:var(--mus)}
+.pl{justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:99px;border:1px solid rgba(237,230,218,.5);font:600 11px var(--B);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transition:.4s}
+.pl svg{width:14px;height:14px;fill:currentColor}.pl:hover{background:var(--mus);border-color:var(--mus);color:#120c00}
 /* orbit */
 .orb{position:relative;max-width:1180px;margin:0 auto;padding:clamp(90px,14vh,150px) var(--gut);display:grid;place-items:center}
 .os{position:relative;width:min(84vw,720px);aspect-ratio:1.8}
@@ -125,9 +128,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 @media(max-width:900px){.top{grid-template-columns:1fr auto}.lg{display:none}.tb a.ghost{display:none}
  .hq{left:var(--gut);right:var(--gut);max-width:none}.bds{gap:6px}.bd{width:84px;height:84px}.scroll{display:none}
  .syn{grid-template-columns:minmax(0,1fr);align-items:start}.wg,.oth{grid-template-columns:minmax(0,1fr)}
- .sl{width:82vw}.car{height:112vw}.os{aspect-ratio:1}.os .ring,.os .knob,.os .line{display:none}.ce{width:78%}.ce .ph{transform:rotate(var(--a)) translateY(-38vw)}
- .s0,.s1{top:-2%}.s2,.s3{bottom:-2%}.split .w{font-size:13vw}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.ttl .ch{opacity:1;transform:none}}
+ .ix{grid-template-columns:44px minmax(0,1fr) 30px;row-gap:10px}.ix .bg{opacity:1}.ix p,.ix .pl{grid-column:2/3}.ix .ar{grid-row:1;grid-column:3}.ix h3{font-size:clamp(30px,9vw,44px)}.band figure{width:46vw}.os{aspect-ratio:1}.os .ring,.os .knob,.os .line{display:none}.ce{width:78%}.ce .ph{transform:rotate(var(--a)) translateY(-38vw)}
+ .s0,.s1{top:-2%}.s2,.s3{bottom:-2%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.ttl .ch{opacity:1;transform:none}.trk{transform:none!important}}
 </style>
 </head>
 <body>
@@ -142,15 +145,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
   <div class="scroll">SCROLL</div>
 </section>
 <section class="syn rv" id="syn"><div><div class="lbl">O čem to je</div><h2>Nejen <s>obrázek</s>.<br>Emoce, kterou cítíš.</h2></div><p>Foto, video a tvorba vizuálního obsahu. Portréty, svatby, koncerty a umělci, komerční obsah a kompletní postprodukce — od prvního záběru po hotový spot. Jeden autor, jeden styl.</p></section>
-<section class="split rv" id="split" aria-label="Foto / Video">
-  <div class="L"><img src="/img/dk-3.jpg" alt=""><span class="w">Foto</span></div>
-  <div class="R"><img src="/img/dk-3.jpg" alt="Портрет — MAKER.MEDIAX"><span class="w">Video</span></div>
-  <span class="cn a">01 / 05</span><span class="cn b">MMX</span><span class="cn c">photo · video</span><span class="cn d">2026</span>
-  <div class="mid"><b>Jeden autor · jeden styl</b>natáčení, střih a barvy v jedněch rukou</div>
-  <div class="hd"><span>táhni</span></div>
-</section>
-<section class="inc"><div class="hdr"><div><div class="lbl">Visual Production</div><h2>Co zahrnuje</h2></div><div class="nav"><button id="pv" aria-label="Prev">←</button><button id="nx" aria-label="Next">→</button></div></div>
-  <div class="car" id="car"><figure class="sl" data-i="0"><img src="/img/forest-1.jpg" alt="Photography" loading="lazy"><figcaption><span>01 / 05</span><b>Photography</b><p>Portrét, fashion, svatby, produktová a travel fotografie ve filmovém stylu.</p></figcaption></figure><figure class="sl" data-i="1"><img src="/vid/lesni-poster.jpg" alt="Videography" loading="lazy"><button class="pl" data-v="/vid/lesni.mp4" aria-label="Přehrát: Videography"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><figcaption><span>02 / 05</span><b>Videography</b><p>Reklamní spoty, trailery, aftermovie, Reels a TikTok, záběry z dronu.</p></figcaption></figure><figure class="sl" data-i="2"><img src="/vid/kyslo-poster.jpg" alt="Event & Artist Production" loading="lazy"><button class="pl" data-v="/vid/kyslo.mp4" aria-label="Přehrát: Event & Artist Production"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><figcaption><span>03 / 05</span><b>Event & Artist Production</b><p>Koncerty, kluby, festivaly a umělci: foto a video z pódia i backstage.</p></figcaption></figure><figure class="sl" data-i="3"><img src="/img/deni-valentine.jpg" alt="Commercial Content" loading="lazy"><figcaption><span>04 / 05</span><b>Commercial Content</b><p>Obsah pro firmy: produkty, podniky a služby — pro web, reklamu a sociální sítě.</p></figcaption></figure><figure class="sl" data-i="4"><img src="/vid/elya-poster.jpg" alt="Editing & Post-production" loading="lazy"><button class="pl" data-v="/vid/elya.mp4" aria-label="Přehrát: Editing & Post-production"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><figcaption><span>05 / 05</span><b>Editing & Post-production</b><p>Střih, color grading, zvuk a titulky; vertikální i horizontální verze.</p></figcaption></figure></div><div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div></section>
+<section class="strip" id="strip"><div class="sh rv"><div class="lbl">Záběry</div><h2>Každý záběr — <em>příběh</em>.</h2></div><div class="band b1"><div class="trk"><figure><img src="/img/strip/ugly-2.webp" alt="" loading="lazy"><figcaption>MMX 01A</figcaption></figure><figure><img src="/img/strip/elya-2.webp" alt="" loading="lazy"><figcaption>MMX 02A</figcaption></figure><figure><img src="/img/strip/wed-5.webp" alt="" loading="lazy"><figcaption>MMX 03A</figcaption></figure><figure><img src="/img/strip/forest-2.webp" alt="" loading="lazy"><figcaption>MMX 04A</figcaption></figure><figure><img src="/img/strip/venice-1.webp" alt="" loading="lazy"><figcaption>MMX 05A</figcaption></figure><figure><img src="/img/strip/cars-2.webp" alt="" loading="lazy"><figcaption>MMX 06A</figcaption></figure><figure><img src="/img/strip/ugly-2.webp" alt="" loading="lazy"><figcaption>MMX 07A</figcaption></figure><figure><img src="/img/strip/elya-2.webp" alt="" loading="lazy"><figcaption>MMX 08A</figcaption></figure><figure><img src="/img/strip/wed-5.webp" alt="" loading="lazy"><figcaption>MMX 09A</figcaption></figure><figure><img src="/img/strip/forest-2.webp" alt="" loading="lazy"><figcaption>MMX 10A</figcaption></figure><figure><img src="/img/strip/venice-1.webp" alt="" loading="lazy"><figcaption>MMX 11A</figcaption></figure><figure><img src="/img/strip/cars-2.webp" alt="" loading="lazy"><figcaption>MMX 12A</figcaption></figure></div></div><div class="band b2"><div class="trk"><figure><img src="/img/strip/swiss-2.webp" alt="" loading="lazy"><figcaption>MMX 01B</figcaption></figure><figure><img src="/img/strip/elya-3.webp" alt="" loading="lazy"><figcaption>MMX 02B</figcaption></figure><figure><img src="/img/strip/wed-8.webp" alt="" loading="lazy"><figcaption>MMX 03B</figcaption></figure><figure><img src="/img/strip/ugly-3.webp" alt="" loading="lazy"><figcaption>MMX 04B</figcaption></figure><figure><img src="/img/strip/dk-1.webp" alt="" loading="lazy"><figcaption>MMX 05B</figcaption></figure><figure><img src="/img/strip/milan-1.webp" alt="" loading="lazy"><figcaption>MMX 06B</figcaption></figure><figure><img src="/img/strip/swiss-2.webp" alt="" loading="lazy"><figcaption>MMX 07B</figcaption></figure><figure><img src="/img/strip/elya-3.webp" alt="" loading="lazy"><figcaption>MMX 08B</figcaption></figure><figure><img src="/img/strip/wed-8.webp" alt="" loading="lazy"><figcaption>MMX 09B</figcaption></figure><figure><img src="/img/strip/ugly-3.webp" alt="" loading="lazy"><figcaption>MMX 10B</figcaption></figure><figure><img src="/img/strip/dk-1.webp" alt="" loading="lazy"><figcaption>MMX 11B</figcaption></figure><figure><img src="/img/strip/milan-1.webp" alt="" loading="lazy"><figcaption>MMX 12B</figcaption></figure></div></div></section>
+<section class="inc"><div class="hdr rv"><div><div class="lbl">Visual Production · 05</div><h2>Co zahrnuje</h2></div><p class="hint">Klepni na řádek a uvidíš záběr</p></div>
+  <ol class="idxl" id="idxl"><li class="ix rv"><div class="bg"><img src="/img/forest-1.jpg" alt="Photography" loading="lazy"></div><span class="n">01</span><h3>Photography</h3><p>Portrét, fashion, svatby, produktová a travel fotografie ve filmovém stylu.</p><i class="ar">↗</i></li><li class="ix rv"><div class="bg"><img src="/vid/lesni-poster.jpg" alt="Videography" loading="lazy"></div><span class="n">02</span><h3>Videography</h3><p>Reklamní spoty, trailery, aftermovie, Reels a TikTok, záběry z dronu.</p><button class="pl" data-v="/vid/lesni.mp4" aria-label="Přehrát: Videography"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Přehrát</span></button><i class="ar">↗</i></li><li class="ix rv"><div class="bg"><img src="/vid/kyslo-poster.jpg" alt="Event & Artist Production" loading="lazy"></div><span class="n">03</span><h3>Event & Artist Production</h3><p>Koncerty, kluby, festivaly a umělci: foto a video z pódia i backstage.</p><button class="pl" data-v="/vid/kyslo.mp4" aria-label="Přehrát: Event & Artist Production"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Přehrát</span></button><i class="ar">↗</i></li><li class="ix rv"><div class="bg"><img src="/img/deni-valentine.jpg" alt="Commercial Content" loading="lazy"></div><span class="n">04</span><h3>Commercial Content</h3><p>Obsah pro firmy: produkty, podniky a služby — pro web, reklamu a sociální sítě.</p><i class="ar">↗</i></li><li class="ix rv"><div class="bg"><img src="/vid/elya-poster.jpg" alt="Editing & Post-production" loading="lazy"></div><span class="n">05</span><h3>Editing & Post-production</h3><p>Střih, color grading, zvuk a titulky; vertikální i horizontální verze.</p><button class="pl" data-v="/vid/elya.mp4" aria-label="Přehrát: Editing & Post-production"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Přehrát</span></button><i class="ar">↗</i></li></ol></section>
 <section class="orb rv"><span class="ocn a">02 / 05</span><span class="ocn b">Česko · Německo</span>
   <div class="os"><i class="line"></i><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><i class="ring r4"></i><i class="knob k1"></i><i class="knob k2"></i>
     <div class="ce"><div class="ph-wrap"><i class="ph" style="--a:0deg"><s></s></i><i class="ph" style="--a:45deg"><s></s></i><i class="ph" style="--a:90deg"><s></s></i><i class="ph" style="--a:135deg"><s></s></i><i class="ph" style="--a:180deg"><s></s></i><i class="ph" style="--a:225deg"><s></s></i><i class="ph" style="--a:270deg"><s></s></i><i class="ph" style="--a:315deg"><s></s></i></div><div class="pic"><img src="/img/concert-crowd.jpg" alt="" loading="lazy"></div><div class="ot2"><b>Od nápadu</b><small>k záběru</small></div></div>
@@ -171,16 +168,13 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 // hero parallax
 const hv=$('#hv'),po=$('.hero .po');addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight*1.2){const tr=`translateY(${y*.25}px) scale(1.08)`;hv.style.transform=tr;po.style.transform=tr;ttl.style.transform=`translateY(${y*.12}px)`;}},{passive:true});
 if(RM)hv.pause();
-// split drag
-const sp=$('#split');let drag=false;const setX=cx=>{const r=sp.getBoundingClientRect();const p=Math.max(8,Math.min(92,(cx-r.left)/r.width*100));sp.style.setProperty('--x',p+'%')};
-sp.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||drag)setX(e.clientX)});sp.addEventListener('pointerdown',e=>{drag=true;setX(e.clientX)});addEventListener('pointerup',()=>drag=false);
-sp.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')sp.style.setProperty('--x','50%')});
-// carousel
-const sl=$$('.sl'),dots=$$('#dots i');let ci=0;const N=sl.length;
-function lay(){const w=sl[0].offsetWidth,gap=innerWidth<900?16:40;sl.forEach((s,i)=>{let d=((i-ci)%N+N)%N;if(d>N/2)d-=N;const x=-w/2+d*(w+gap);s.classList.toggle('c',d===0);s.style.transform=`translateX(${x}px) scale(${d===0?1:.86})`;s.style.filter=d===0?'none':'blur(4px) brightness(.45)';s.style.opacity=Math.abs(d)>1?0:1;s.style.zIndex=d===0?2:1;});dots.forEach((d,i)=>d.classList.toggle('on',i===ci))}
-const go=s=>{ci=(ci+s+N)%N;lay()};$('#nx').onclick=()=>go(1);$('#pv').onclick=()=>go(-1);sl.forEach((s,i)=>s.addEventListener('click',e=>{if(e.target.closest('.pl'))return;if(i!==ci){ci=i;lay()}}));
-let tx=null;const car=$('#car');car.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});car.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(dx<0?1:-1);tx=null});
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')closeLb()});addEventListener('resize',lay);lay();
+// film strip: moves with scroll
+const bands=$$('.band .trk'),strip=$('#strip');
+function sm(){const r=strip.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=(innerHeight-r.top)/(innerHeight+r.height);bands.forEach((t,i)=>{const w=t.scrollWidth/2;const x=(i?-1:1)*(p*w*.55)-(i?0:w*.35);t.style.transform=`translate3d(${x}px,0,0)`})}
+if(!RM){addEventListener('scroll',sm,{passive:true});sm();}
+// index rows: tap to open on touch
+$$('.ix').forEach(r=>r.addEventListener('click',e=>{if(e.target.closest('.pl'))return;const o=r.classList.contains('op');$$('.ix').forEach(x=>x.classList.remove('op'));if(!o)r.classList.add('op')}));
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
 // lightbox
 const lb=$('#lb'),lbv=$('#lbv');function closeLb(){lb.classList.remove('on');lbv.pause();lbv.removeAttribute('src');lbv.load()}
 $$('.pl').forEach(b=>b.addEventListener('click',()=>{lbv.src=b.dataset.v;lb.classList.add('on');lbv.play().catch(()=>{})}));$('#lbx').onclick=closeLb;lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});

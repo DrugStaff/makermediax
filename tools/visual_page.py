@@ -10,6 +10,7 @@ SUBS = [
  ('Commercial Content', '/img/deni-valentine.jpg', None, dict(ua='Контент для бізнесу: продукти, заклади й послуги — для сайту, реклами та соцмереж.', en='Content for business: products, venues and services — for websites, ads and social.', cz='Obsah pro firmy: produkty, podniky a služby — pro web, reklamu a sociální sítě.')),
  ('Editing & Post-production', '/vid/elya-poster.jpg', '/vid/elya.mp4', dict(ua='Монтаж, колорграфія, звук і титри; вертикальні й горизонтальні версії.', en='Editing, colour grading, sound and titles; vertical and horizontal versions.', cz='Střih, color grading, zvuk a titulky; vertikální i horizontální verze.')),
 ]
+STRIP = ['ugly-2','elya-2','wed-5','forest-2','venice-1','cars-2','swiss-2','elya-3','wed-8','ugly-3','dk-1','milan-1']
 WORKS = [('c-live', '/img/ugly-1.jpg', 'CONCERT', dict(ua='Концерти та DJ-сцена', en='Concerts and the DJ scene', cz='Koncerty a DJ scéna')),
          ('c-elya', '/img/elya-1.jpg', 'ARTIST', dict(ua='ELYAPLUGG — Prague', en='ELYAPLUGG — Prague', cz='ELYAPLUGG — Praha')),
          ('c-wed', '/img/wed-2.jpg', 'WEDDING', dict(ua='Весілля', en='Weddings', cz='Svatby')),
@@ -17,9 +18,9 @@ WORKS = [('c-live', '/img/ugly-1.jpg', 'CONCERT', dict(ua='Концерти та
          ('c-travel', '/img/venice-2.jpg', 'TRAVEL', dict(ua='Travel: Венеція · Мілан · Швейцарія', en='Travel: Venice · Milan · Switzerland', cz='Travel: Benátky · Milán · Švýcarsko')),
          ('c-promo', '/img/deni-valentine.jpg', 'COMMERCIAL', dict(ua='Промо та HoReCa', en='Promo and HoReCa', cz='Promo a HoReCa'))]
 T = {
- 'ua': dict(title='Visual Production — фото й відео | Romko Tsubera · MAKER.MEDIAX', desc='Фото, відео та візуальний контент: портрет, весілля, концерти й артисти, реклама, монтаж і колір. Чехія та Німеччина.', back='← На головну', cta_top='Написати', presents='MAKER.MEDIAX представляє', quote='«Make them feel it.»', by='Romko Tsubera · засновник MAKER.MEDIAX', badges=[('8 років', 'у фотографії'), ('Live', 'концерти й артисти'), ('Drone', 'DJI Mavic 3 Pro')], syn_l='Що це', syn_h='Не просто <s>картинка</s>.<br>Емоція, яку відчуваєш.', syn_p='Фото, відео та створення візуального контенту. Портрет, весілля, концерти й артисти, комерційний контент і повний пост-продакшн — від першого кадру до готового ролика. Один автор, один стиль.', split=('Фото', 'Відео'), split_c=('Один автор · один стиль', 'зйомка, монтаж і колір в одних руках'), drag='тягни', inc='Що входить', play='Дивитись', orb=('Від ідеї', 'до кадру'), steps=['Бриф', 'Концепція', 'Зйомка', 'Монтаж і колір'], corners=('Чехія', 'Німеччина'), works='Роботи', view='Дивитись кейс', cta='Знімемо твою історію?', ctas='Розкажи, що задумав — запропоную ідею й формат.', contact='Контакти', other='Інші напрями', close='Закрити'),
- 'en': dict(title='Visual Production — photo & video | Romko Tsubera · MAKER.MEDIAX', desc='Photo, video and visual content: portraits, weddings, concerts and artists, ads, editing and colour. Czechia and Germany.', back='← Home', cta_top='Get in touch', presents='MAKER.MEDIAX presents', quote='“Make them feel it.”', by='Romko Tsubera · founder of MAKER.MEDIAX', badges=[('8 years', 'in photography'), ('Live', 'concerts & artists'), ('Drone', 'DJI Mavic 3 Pro')], syn_l='Synopsis', syn_h='Not just <s>a picture</s>.<br>A feeling you live.', syn_p='Photo, video and visual content creation. Portraits, weddings, concerts and artists, commercial content and full post-production — from the first frame to the final cut. One author, one style.', split=('Photo', 'Video'), split_c=('One author · one style', 'shoot, edit and colour in one pair of hands'), drag='drag', inc='What’s included', play='Watch', orb=('From idea', 'to frame'), steps=['Brief', 'Concept', 'Shoot', 'Edit & colour'], corners=('Czechia', 'Germany'), works='Work', view='View case', cta='Shall we film your story?', ctas='Tell me your idea — I’ll suggest a concept and format.', contact='Contact', other='Other directions', close='Close'),
- 'cz': dict(title='Visual Production — foto a video | Romko Tsubera · MAKER.MEDIAX', desc='Foto, video a vizuální obsah: portréty, svatby, koncerty a umělci, reklama, střih a barvy. Česko a Německo.', back='← Domů', cta_top='Napsat', presents='MAKER.MEDIAX uvádí', quote='„Make them feel it.“', by='Romko Tsubera · zakladatel MAKER.MEDIAX', badges=[('8 let', 've fotografii'), ('Live', 'koncerty a umělci'), ('Drone', 'DJI Mavic 3 Pro')], syn_l='O čem to je', syn_h='Nejen <s>obrázek</s>.<br>Emoce, kterou cítíš.', syn_p='Foto, video a tvorba vizuálního obsahu. Portréty, svatby, koncerty a umělci, komerční obsah a kompletní postprodukce — od prvního záběru po hotový spot. Jeden autor, jeden styl.', split=('Foto', 'Video'), split_c=('Jeden autor · jeden styl', 'natáčení, střih a barvy v jedněch rukou'), drag='táhni', inc='Co zahrnuje', play='Přehrát', orb=('Od nápadu', 'k záběru'), steps=['Brief', 'Koncept', 'Natáčení', 'Střih a barvy'], corners=('Česko', 'Německo'), works='Práce', view='Zobrazit', cta='Natočíme tvůj příběh?', ctas='Napiš, co máš v plánu — navrhnu nápad i formát.', contact='Kontakt', other='Další směry', close='Zavřít'),
+ 'ua': dict(strip_l='Кадри', strip_h='Кожен кадр — <em>історія</em>.', idx_hint='Натисни на напрям, щоб побачити кадр', title='Visual Production — фото й відео | Romko Tsubera · MAKER.MEDIAX', desc='Фото, відео та візуальний контент: портрет, весілля, концерти й артисти, реклама, монтаж і колір. Чехія та Німеччина.', back='← На головну', cta_top='Написати', presents='MAKER.MEDIAX представляє', quote='«Make them feel it.»', by='Romko Tsubera · засновник MAKER.MEDIAX', badges=[('8 років', 'у фотографії'), ('Live', 'концерти й артисти'), ('Drone', 'DJI Mavic 3 Pro')], syn_l='Що це', syn_h='Не просто <s>картинка</s>.<br>Емоція, яку відчуваєш.', syn_p='Фото, відео та створення візуального контенту. Портрет, весілля, концерти й артисти, комерційний контент і повний пост-продакшн — від першого кадру до готового ролика. Один автор, один стиль.', split=('Фото', 'Відео'), split_c=('Один автор · один стиль', 'зйомка, монтаж і колір в одних руках'), drag='тягни', inc='Що входить', play='Дивитись', orb=('Від ідеї', 'до кадру'), steps=['Бриф', 'Концепція', 'Зйомка', 'Монтаж і колір'], corners=('Чехія', 'Німеччина'), works='Роботи', view='Дивитись кейс', cta='Знімемо твою історію?', ctas='Розкажи, що задумав — запропоную ідею й формат.', contact='Контакти', other='Інші напрями', close='Закрити'),
+ 'en': dict(strip_l='Frames', strip_h='Every frame — <em>a story</em>.', idx_hint='Tap a line to see a frame', title='Visual Production — photo & video | Romko Tsubera · MAKER.MEDIAX', desc='Photo, video and visual content: portraits, weddings, concerts and artists, ads, editing and colour. Czechia and Germany.', back='← Home', cta_top='Get in touch', presents='MAKER.MEDIAX presents', quote='“Make them feel it.”', by='Romko Tsubera · founder of MAKER.MEDIAX', badges=[('8 years', 'in photography'), ('Live', 'concerts & artists'), ('Drone', 'DJI Mavic 3 Pro')], syn_l='Synopsis', syn_h='Not just <s>a picture</s>.<br>A feeling you live.', syn_p='Photo, video and visual content creation. Portraits, weddings, concerts and artists, commercial content and full post-production — from the first frame to the final cut. One author, one style.', split=('Photo', 'Video'), split_c=('One author · one style', 'shoot, edit and colour in one pair of hands'), drag='drag', inc='What’s included', play='Watch', orb=('From idea', 'to frame'), steps=['Brief', 'Concept', 'Shoot', 'Edit & colour'], corners=('Czechia', 'Germany'), works='Work', view='View case', cta='Shall we film your story?', ctas='Tell me your idea — I’ll suggest a concept and format.', contact='Contact', other='Other directions', close='Close'),
+ 'cz': dict(strip_l='Záběry', strip_h='Každý záběr — <em>příběh</em>.', idx_hint='Klepni na řádek a uvidíš záběr', title='Visual Production — foto a video | Romko Tsubera · MAKER.MEDIAX', desc='Foto, video a vizuální obsah: portréty, svatby, koncerty a umělci, reklama, střih a barvy. Česko a Německo.', back='← Domů', cta_top='Napsat', presents='MAKER.MEDIAX uvádí', quote='„Make them feel it.“', by='Romko Tsubera · zakladatel MAKER.MEDIAX', badges=[('8 let', 've fotografii'), ('Live', 'koncerty a umělci'), ('Drone', 'DJI Mavic 3 Pro')], syn_l='O čem to je', syn_h='Nejen <s>obrázek</s>.<br>Emoce, kterou cítíš.', syn_p='Foto, video a tvorba vizuálního obsahu. Portréty, svatby, koncerty a umělci, komerční obsah a kompletní postprodukce — od prvního záběru po hotový spot. Jeden autor, jeden styl.', split=('Foto', 'Video'), split_c=('Jeden autor · jeden styl', 'natáčení, střih a barvy v jedněch rukou'), drag='táhni', inc='Co zahrnuje', play='Přehrát', orb=('Od nápadu', 'k záběru'), steps=['Brief', 'Koncept', 'Natáčení', 'Střih a barvy'], corners=('Česko', 'Německo'), works='Práce', view='Zobrazit', cta='Natočíme tvůj příběh?', ctas='Napiš, co máš v plánu — navrhnu nápad i formát.', contact='Kontakt', other='Další směry', close='Zavřít'),
 }
 OTHERS = [('digital-development', '02', 'Digital Development'), ('branding-marketing', '03', 'Branding & Marketing')]
 
@@ -40,10 +41,15 @@ def page(k):
     alt = ''.join(f'<link rel="alternate" hreflang="{LG[x]["html"]}" href="{SITE}{LG[x]["pre"]}/visual-production/">' for x in LG) + f'<link rel="alternate" hreflang="x-default" href="{SITE}/visual-production/">'
     langs = ''.join(f'<a href="{LG[x]["pre"]}/visual-production/"{" class=on" if x == k else ""}>{ {"ua":"UA","en":"EN","cz":"CZ"}[x]}</a>' for x in LG)
     badges = ''.join(f'<div class="bd">{laurel()}<b>{a}</b><small>{b}</small></div>' for a, b in t['badges'])
-    slides = ''
+    rows = ''
     for i, (nm, img, vid, d) in enumerate(SUBS):
-        pl = f'<button class="pl" data-v="{vid}" aria-label="{t["play"]}: {nm}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>' if vid else ''
-        slides += f'<figure class="sl" data-i="{i}"><img src="{img}" alt="{nm}" loading="lazy">{pl}<figcaption><span>{i+1:02d} / 05</span><b>{nm}</b><p>{d[k]}</p></figcaption></figure>'
+        pl = f'<button class="pl" data-v="{vid}" aria-label="{t["play"]}: {nm}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>{t["play"]}</span></button>' if vid else ''
+        rows += f'<li class="ix rv"><div class="bg"><img src="{img}" alt="{nm}" loading="lazy"></div><span class="n">{i+1:02d}</span><h3>{nm}</h3><p>{d[k]}</p>{pl}<i class="ar">↗</i></li>'
+    half = len(STRIP) // 2
+    def band(lst, cls):
+        fr = ''.join(f'<figure><img src="/img/strip/{f}.webp" alt="" loading="lazy"><figcaption>MMX {j+1:02d}{"A" if cls=="b1" else "B"}</figcaption></figure>' for j, f in enumerate(lst + lst))
+        return f'<div class="band {cls}"><div class="trk">{fr}</div></div>'
+    strip = band(STRIP[:half], 'b1') + band(STRIP[half:], 'b2')
     steps = ''.join(f'<li class="st s{i}"><span>{i+1:02d}</span>{s}</li>' for i, s in enumerate(t['steps']))
     works = ''.join(f'<a class="wc rv" href="{L["home"]}#{cid}"><div class="im"><img src="{img}" alt="" loading="lazy"></div><span class="tg"><em>{tag}</em> MAKER.MEDIAX</span><b>{nm[k]}</b><i>{t["view"]} ↗</i></a>' for cid, img, tag, nm in WORKS)
     others = ''.join(f'<a class="ot" href="{L["pre"]}/{s}/"><small>{n}</small><b>{name}</b><i>→</i></a>' for s, n, name in OTHERS)
@@ -104,33 +110,36 @@ a{{color:inherit;text-decoration:none}}button{{font:inherit;color:inherit;backgr
 .syn h2 s::after{{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:3px;background:var(--mus);transform:scaleX(0) rotate(-3deg);transform-origin:left;transition:transform 1s .5s cubic-bezier(.7,0,.2,1)}}
 .syn.on h2 s::after{{transform:scaleX(1) rotate(-3deg)}}
 .syn p{{margin:0;color:var(--mute);font-size:16px;max-width:46ch}}
-/* split */
-.split{{position:relative;height:min(92svh,820px);margin:0 auto;max-width:1400px;overflow:hidden;cursor:ew-resize;--x:50%;touch-action:pan-y}}
-.split .L,.split .R{{position:absolute;inset:0}}
-.split .L{{background:#1a1a1a}}.split .R{{background:#000;clip-path:inset(0 0 0 var(--x))}}
-.split img{{position:absolute;left:50%;bottom:0;height:96%;transform:translateX(-50%);object-fit:contain}}
-.split .L img{{filter:blur(22px) saturate(.7) brightness(.85);transform:translateX(-50%) scale(1.04)}}
-.split .w{{position:absolute;top:50%;transform:translateY(-50%);font:200 clamp(44px,8vw,120px)/1 var(--O);text-transform:uppercase;letter-spacing:-.01em;z-index:3;pointer-events:none}}
-.split .L .w{{right:calc(100% - var(--x) + 3vw)}}.split .R .w{{left:calc(var(--x) + 3vw)}}
-.split .cn{{position:absolute;z-index:4;font:500 12px var(--B);letter-spacing:.16em;color:var(--ink)}}
-.cn.a{{left:4%;top:6%}}.cn.b{{right:4%;top:6%}}.cn.c{{left:4%;bottom:6%}}.cn.d{{right:4%;bottom:6%}}
-.split .mid{{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:4;text-align:center;font-size:13px}}.split .mid b{{display:block;font-weight:700}}
-.split .hd{{position:absolute;top:0;bottom:0;left:var(--x);width:1px;background:rgba(237,230,218,.5);z-index:5}}
-.split .hd span{{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font:500 9px var(--B);letter-spacing:.2em;text-transform:uppercase;background:rgba(11,11,11,.4);backdrop-filter:blur(6px)}}
-/* carousel */
-.inc{{padding:clamp(90px,14vh,150px) 0 40px}}
-.inc .hdr{{max-width:1180px;margin:0 auto 34px;padding:0 var(--gut);display:flex;justify-content:space-between;align-items:end;gap:20px}}
-.inc h2{{margin:10px 0 0;font:300 clamp(34px,4.6vw,64px)/1 var(--O);text-transform:uppercase}}
-.nav{{display:flex;gap:10px}}.nav button{{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;font-size:18px;transition:.3s}}.nav button:hover{{border-color:var(--mus);color:var(--mus)}}
-.car{{position:relative;height:min(64vw,620px);max-height:72svh}}
-.sl{{position:absolute;top:0;left:50%;margin:0;width:min(64vw,860px);height:100%;overflow:hidden;transition:transform 1s cubic-bezier(.16,1,.3,1),filter 1s,opacity 1s;cursor:pointer}}
-.sl img{{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.05)}}
-.sl::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.75))}}
-.sl figcaption{{position:absolute;left:clamp(16px,2.4vw,32px);right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,28px);z-index:2;transition:opacity .6s}}
-.sl figcaption span{{font:500 11px var(--B);letter-spacing:.24em;color:var(--mus)}}.sl figcaption b{{display:block;margin:6px 0 6px;font:500 clamp(22px,2.6vw,34px)/1.05 var(--O);text-transform:uppercase}}.sl figcaption p{{margin:0;max-width:52ch;font-size:14px;color:rgba(237,230,218,.8)}}
-.pl{{position:absolute;right:clamp(16px,2.4vw,28px);top:clamp(16px,2.4vw,28px);z-index:3;width:60px;height:60px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;transition:.4s}}.pl svg{{width:20px;fill:var(--ink);margin-left:3px}}.pl:hover{{background:var(--mus);border-color:var(--mus)}}
-.sl:not(.c) figcaption,.sl:not(.c) .pl{{opacity:0;pointer-events:none}}
-.dots{{display:flex;justify-content:center;gap:8px;margin-top:22px}}.dots i{{width:24px;height:2px;background:var(--line);transition:.4s}}.dots i.on{{width:48px;background:var(--mus)}}
+/* film strip */
+.strip{{padding:clamp(70px,10vh,120px) 0 clamp(60px,8vh,100px);overflow:hidden}}
+.strip .sh{{max-width:1180px;margin:0 auto 40px;padding:0 var(--gut)}}
+.strip h2{{margin:10px 0 0;font:300 clamp(38px,6vw,86px)/1 var(--O);text-transform:uppercase}}.strip h2 em{{font-style:normal;color:var(--mus)}}
+.band{{position:relative;background:#050505;padding:26px 0;margin:0 -4vw;box-shadow:0 20px 60px rgba(0,0,0,.6)}}
+.band::before,.band::after{{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(237,230,218,.85) 10px 22px,transparent 22px 34px);-webkit-mask:linear-gradient(#000,#000);opacity:.85}}
+.band::before{{top:7px}}.band::after{{bottom:7px}}
+.b1{{transform:rotate(-2.5deg)}}.b2{{transform:rotate(1.8deg);margin-top:26px}}
+.trk{{display:flex;gap:10px;width:max-content;will-change:transform}}
+.band figure{{position:relative;margin:0;width:clamp(200px,22vw,320px);aspect-ratio:4/3;overflow:hidden;flex:none}}
+.band img{{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05);transition:filter .5s,transform .8s}}
+.band figure:hover img{{filter:saturate(1.2);transform:scale(1.05)}}
+.band figcaption{{position:absolute;left:8px;bottom:6px;font:600 9px var(--B);letter-spacing:.2em;color:var(--mus)}}
+/* index list */
+.inc{{padding:clamp(80px,12vh,140px) 0 40px}}
+.inc .hdr{{max-width:1180px;margin:0 auto 26px;padding:0 var(--gut);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}}
+.inc h2{{margin:10px 0 0;font:300 clamp(38px,6vw,86px)/1 var(--O);text-transform:uppercase}}
+.hint{{margin:0;font:500 11px var(--B);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}}
+.idxl{{list-style:none;margin:0 auto;padding:0;max-width:1400px;border-top:1px solid var(--line)}}
+.ix{{position:relative;display:grid;grid-template-columns:90px minmax(0,1.3fr) minmax(0,1fr) auto 40px;align-items:center;gap:24px;padding:clamp(26px,3.4vw,46px) var(--gut);border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate;cursor:pointer}}
+.ix .bg{{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .7s}}
+.ix .bg img{{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s cubic-bezier(.16,1,.3,1);filter:brightness(.38) saturate(1.1)}}
+.ix:hover .bg,.ix.op .bg{{opacity:1}}.ix:hover .bg img,.ix.op .bg img{{transform:scale(1)}}
+.ix .n{{font:500 14px var(--B);letter-spacing:.2em;color:var(--mus)}}
+.ix h3{{margin:0;font:300 clamp(34px,5.4vw,84px)/.95 var(--O);text-transform:uppercase;letter-spacing:-.01em;transition:color .5s,transform .7s cubic-bezier(.16,1,.3,1)}}
+.ix:hover h3,.ix.op h3{{color:var(--mus);transform:translateX(14px)}}
+.ix p{{margin:0;color:rgba(237,230,218,.78);font-size:15px;max-width:40ch}}
+.ix .ar{{font-style:normal;font-size:24px;color:var(--mute);transition:transform .5s,color .5s}}.ix:hover .ar,.ix.op .ar{{transform:rotate(45deg);color:var(--mus)}}
+.pl{{justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:99px;border:1px solid rgba(237,230,218,.5);font:600 11px var(--B);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transition:.4s}}
+.pl svg{{width:14px;height:14px;fill:currentColor}}.pl:hover{{background:var(--mus);border-color:var(--mus);color:#120c00}}
 /* orbit */
 .orb{{position:relative;max-width:1180px;margin:0 auto;padding:clamp(90px,14vh,150px) var(--gut);display:grid;place-items:center}}
 .os{{position:relative;width:min(84vw,720px);aspect-ratio:1.8}}
@@ -176,9 +185,9 @@ a{{color:inherit;text-decoration:none}}button{{font:inherit;color:inherit;backgr
 @media(max-width:900px){{.top{{grid-template-columns:1fr auto}}.lg{{display:none}}.tb a.ghost{{display:none}}
  .hq{{left:var(--gut);right:var(--gut);max-width:none}}.bds{{gap:6px}}.bd{{width:84px;height:84px}}.scroll{{display:none}}
  .syn{{grid-template-columns:minmax(0,1fr);align-items:start}}.wg,.oth{{grid-template-columns:minmax(0,1fr)}}
- .sl{{width:82vw}}.car{{height:112vw}}.os{{aspect-ratio:1}}.os .ring,.os .knob,.os .line{{display:none}}.ce{{width:78%}}.ce .ph{{transform:rotate(var(--a)) translateY(-38vw)}}
- .s0,.s1{{top:-2%}}.s2,.s3{{bottom:-2%}}.split .w{{font-size:13vw}}}}
-@media(prefers-reduced-motion:reduce){{*{{animation:none!important;transition:none!important}}.rv,.ttl .ch{{opacity:1;transform:none}}}}
+ .ix{{grid-template-columns:44px minmax(0,1fr) 30px;row-gap:10px}}.ix .bg{{opacity:1}}.ix p,.ix .pl{{grid-column:2/3}}.ix .ar{{grid-row:1;grid-column:3}}.ix h3{{font-size:clamp(30px,9vw,44px)}}.band figure{{width:46vw}}.os{{aspect-ratio:1}}.os .ring,.os .knob,.os .line{{display:none}}.ce{{width:78%}}.ce .ph{{transform:rotate(var(--a)) translateY(-38vw)}}
+ .s0,.s1{{top:-2%}}.s2,.s3{{bottom:-2%}}}}
+@media(prefers-reduced-motion:reduce){{*{{animation:none!important;transition:none!important}}.rv,.ttl .ch{{opacity:1;transform:none}}.trk{{transform:none!important}}}}
 </style>
 </head>
 <body>
@@ -193,15 +202,9 @@ a{{color:inherit;text-decoration:none}}button{{font:inherit;color:inherit;backgr
   <div class="scroll">SCROLL</div>
 </section>
 <section class="syn rv" id="syn"><div><div class="lbl">{t['syn_l']}</div><h2>{t['syn_h']}</h2></div><p>{t['syn_p']}</p></section>
-<section class="split rv" id="split" aria-label="{t['split'][0]} / {t['split'][1]}">
-  <div class="L"><img src="/img/dk-3.jpg" alt=""><span class="w">{t['split'][0]}</span></div>
-  <div class="R"><img src="/img/dk-3.jpg" alt="Портрет — MAKER.MEDIAX"><span class="w">{t['split'][1]}</span></div>
-  <span class="cn a">01 / 05</span><span class="cn b">MMX</span><span class="cn c">photo · video</span><span class="cn d">2026</span>
-  <div class="mid"><b>{t['split_c'][0]}</b>{t['split_c'][1]}</div>
-  <div class="hd"><span>{t['drag']}</span></div>
-</section>
-<section class="inc"><div class="hdr"><div><div class="lbl">Visual Production</div><h2>{t['inc']}</h2></div><div class="nav"><button id="pv" aria-label="Prev">←</button><button id="nx" aria-label="Next">→</button></div></div>
-  <div class="car" id="car">{slides}</div><div class="dots" id="dots">{''.join('<i></i>' for _ in SUBS)}</div></section>
+<section class="strip" id="strip"><div class="sh rv"><div class="lbl">{t['strip_l']}</div><h2>{t['strip_h']}</h2></div>{strip}</section>
+<section class="inc"><div class="hdr rv"><div><div class="lbl">Visual Production · 05</div><h2>{t['inc']}</h2></div><p class="hint">{t['idx_hint']}</p></div>
+  <ol class="idxl" id="idxl">{rows}</ol></section>
 <section class="orb rv"><span class="ocn a">02 / 05</span><span class="ocn b">{t['corners'][0]} · {t['corners'][1]}</span>
   <div class="os"><i class="line"></i><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><i class="ring r4"></i><i class="knob k1"></i><i class="knob k2"></i>
     <div class="ce"><div class="ph-wrap">{phases}</div><div class="pic"><img src="/img/concert-crowd.jpg" alt="" loading="lazy"></div><div class="ot2"><b>{t['orb'][0]}</b><small>{t['orb'][1]}</small></div></div>
@@ -222,16 +225,13 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.ta
 // hero parallax
 const hv=$('#hv'),po=$('.hero .po');addEventListener('scroll',()=>{{const y=scrollY;if(y<innerHeight*1.2){{const tr=`translateY(${{y*.25}}px) scale(1.08)`;hv.style.transform=tr;po.style.transform=tr;ttl.style.transform=`translateY(${{y*.12}}px)`;}}}},{{passive:true}});
 if(RM)hv.pause();
-// split drag
-const sp=$('#split');let drag=false;const setX=cx=>{{const r=sp.getBoundingClientRect();const p=Math.max(8,Math.min(92,(cx-r.left)/r.width*100));sp.style.setProperty('--x',p+'%')}};
-sp.addEventListener('pointermove',e=>{{if(e.pointerType==='mouse'||drag)setX(e.clientX)}});sp.addEventListener('pointerdown',e=>{{drag=true;setX(e.clientX)}});addEventListener('pointerup',()=>drag=false);
-sp.addEventListener('pointerleave',e=>{{if(e.pointerType==='mouse')sp.style.setProperty('--x','50%')}});
-// carousel
-const sl=$$('.sl'),dots=$$('#dots i');let ci=0;const N=sl.length;
-function lay(){{const w=sl[0].offsetWidth,gap=innerWidth<900?16:40;sl.forEach((s,i)=>{{let d=((i-ci)%N+N)%N;if(d>N/2)d-=N;const x=-w/2+d*(w+gap);s.classList.toggle('c',d===0);s.style.transform=`translateX(${{x}}px) scale(${{d===0?1:.86}})`;s.style.filter=d===0?'none':'blur(4px) brightness(.45)';s.style.opacity=Math.abs(d)>1?0:1;s.style.zIndex=d===0?2:1;}});dots.forEach((d,i)=>d.classList.toggle('on',i===ci))}}
-const go=s=>{{ci=(ci+s+N)%N;lay()}};$('#nx').onclick=()=>go(1);$('#pv').onclick=()=>go(-1);sl.forEach((s,i)=>s.addEventListener('click',e=>{{if(e.target.closest('.pl'))return;if(i!==ci){{ci=i;lay()}}}}));
-let tx=null;const car=$('#car');car.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{{passive:true}});car.addEventListener('touchend',e=>{{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(dx<0?1:-1);tx=null}});
-addEventListener('keydown',e=>{{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')closeLb()}});addEventListener('resize',lay);lay();
+// film strip: moves with scroll
+const bands=$$('.band .trk'),strip=$('#strip');
+function sm(){{const r=strip.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=(innerHeight-r.top)/(innerHeight+r.height);bands.forEach((t,i)=>{{const w=t.scrollWidth/2;const x=(i?-1:1)*(p*w*.55)-(i?0:w*.35);t.style.transform=`translate3d(${{x}}px,0,0)`}})}}
+if(!RM){{addEventListener('scroll',sm,{{passive:true}});sm();}}
+// index rows: tap to open on touch
+$$('.ix').forEach(r=>r.addEventListener('click',e=>{{if(e.target.closest('.pl'))return;const o=r.classList.contains('op');$$('.ix').forEach(x=>x.classList.remove('op'));if(!o)r.classList.add('op')}}));
+addEventListener('keydown',e=>{{if(e.key==='Escape')closeLb()}});
 // lightbox
 const lb=$('#lb'),lbv=$('#lbv');function closeLb(){{lb.classList.remove('on');lbv.pause();lbv.removeAttribute('src');lbv.load()}}
 $$('.pl').forEach(b=>b.addEventListener('click',()=>{{lbv.src=b.dataset.v;lb.classList.add('on');lbv.play().catch(()=>{{}})}}));$('#lbx').onclick=closeLb;lb.addEventListener('click',e=>{{if(e.target===lb)closeLb()}});
