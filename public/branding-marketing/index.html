@@ -43,6 +43,17 @@ h2{margin:70px 0 22px;font:500 12px var(--M);letter-spacing:.3em;text-transform:
 .w img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s cubic-bezier(.16,1,.3,1),filter .6s;filter:brightness(.7)}
 .w::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 45%,rgba(10,10,12,.85))}
 .w:hover img{transform:scale(1.07);filter:brightness(.9)}.w i{margin-left:auto;font-style:normal;color:var(--acc)}
+.site{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-bottom:56px}
+.dev{position:relative;padding-bottom:40px}
+.dk{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#16161a;box-shadow:0 30px 80px rgba(0,0,0,.5);transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.dk>i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3a3a40;margin:12px 0 0 6px}.dk>i:first-child{margin-left:14px}
+.dk span{position:absolute;left:50%;top:7px;transform:translateX(-50%);font:500 11px var(--M);color:var(--mute);padding:3px 14px;border-radius:99px;background:rgba(255,255,255,.06)}
+.dk img{display:block;width:100%;margin-top:10px}
+.ph{position:absolute;right:-10px;bottom:0;width:26%;border-radius:22px;overflow:hidden;border:5px solid #1c1c21;box-shadow:0 20px 50px rgba(0,0,0,.6);transition:transform .8s cubic-bezier(.16,1,.3,1)}.ph img{display:block;width:100%}
+.site:hover .dk{transform:translateY(-6px)}.site:hover .ph{transform:translateY(-14px) rotate(-2deg)}
+.sx small{font:500 12px var(--M);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}.sx h3{margin:8px 0 12px;font:900 clamp(26px,3.4vw,44px)/1 var(--D);letter-spacing:-.03em;text-transform:uppercase}
+.sx p{margin:0 0 16px;color:var(--mute)}.sx ul{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:8px}.sx li{position:relative;padding-left:22px;font-size:15px}.sx li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:2px;background:var(--acc)}
+.lks{display:flex;flex-wrap:wrap;gap:10px}.lk{padding:13px 20px;border-radius:99px;background:var(--ivory);color:var(--ink);font:700 14px var(--D)}.lk2{padding:13px 20px;border-radius:99px;border:1px solid var(--line);font:600 14px var(--B)}.lk2:hover{border-color:var(--ivory)}
 .soon{max-width:60ch;color:var(--mute);padding:22px;border:1px dashed var(--line);border-radius:18px;margin:0}
 .cta{margin-top:70px;padding:clamp(28px,5vw,60px);border-radius:28px;background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 85%,#000),#1a1a20);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 .cta b{display:block;font:900 clamp(26px,4vw,52px)/1 var(--D);text-transform:uppercase;letter-spacing:-.03em}.cta span{color:rgba(255,255,255,.85)}
@@ -52,7 +63,7 @@ h2{margin:70px 0 22px;font:500 12px var(--M);letter-spacing:.3em;text-transform:
 .o:hover{border-color:var(--a)}.o:hover i{transform:translateX(5px)}
 .ft{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font:500 12px var(--M);color:var(--mute)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}.rv.on{opacity:1;transform:none}
-@media(max-width:900px){.subs,.wk,.ot{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.lg{display:none}.wk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.site{grid-template-columns:minmax(0,1fr)}.ph{width:30%;right:0}.subs,.wk,.ot{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.lg{display:none}.wk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.wk{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
@@ -63,8 +74,8 @@ h2{margin:70px 0 22px;font:500 12px var(--M);letter-spacing:.3em;text-transform:
 <main>
   <h2 class="rv">Що входить</h2>
   <ul class="subs"><li class="rv"><span class="n">01</span><h3>Brand Identity</h3><p>Логотип, кольори, шрифти й правила — система, яку впізнають.</p></li><li class="rv"><span class="n">02</span><h3>Graphic Design</h3><p>Поліграфія, банери, прайси, вітрини, наліпки й дизайн для соцмереж.</p></li><li class="rv"><span class="n">03</span><h3>Marketing Strategy</h3><p>Позиціонування, контент-план і канали, через які бренд знаходить клієнтів.</p></li><li class="rv"><span class="n">04</span><h3>Advertising</h3><p>Рекламні кампанії й креативи для Instagram, TikTok і Meta.</p></li><li class="rv"><span class="n">05</span><h3>Packaging Design</h3><p>Етикетки й упаковка, які виділяються на полиці.</p></li><li class="rv"><span class="n">06</span><h3>Art Direction</h3><p>Візуальна концепція зйомок і кампаній — від мудборду до фінального кадру.</p></li></ul>
-  <h2 class="rv">Пов’язані роботи</h2>
-  <div class="wk"><a class="w rv" href="/#c-lesni"><img src="/img/lu-product-trio.jpg" alt="" loading="lazy"><span>Lesní Údolí</span><i>↗</i></a><a class="w rv" href="/#c-beauty"><img src="/img/asiya-concept.jpg" alt="" loading="lazy"><span>Beauty-айдентики</span><i>↗</i></a><a class="w rv" href="/#c-fork"><img src="/img/fork-folder.jpg" alt="" loading="lazy"><span>Forkozado Work</span><i>↗</i></a><a class="w rv" href="/#c-logos"><img src="/img/mx-logo.png" alt="" loading="lazy"><span>Логотипи</span><i>↗</i></a><a class="w rv" href="/#c-mx"><img src="/img/mx-price-main.jpg" alt="" loading="lazy"><span>MAKER.MEDIAX</span><i>↗</i></a><a class="w rv" href="/#c-promo"><img src="/img/deni-valentine.jpg" alt="" loading="lazy"><span>Промо та HoReCa</span><i>↗</i></a></div>
+  
+  <h2 class="rv">Пов’язані роботи</h2><div class="wk"><a class="w rv" href="/#c-lesni"><img src="/img/lu-product-trio.jpg" alt="" loading="lazy"><span>Lesní Údolí</span><i>↗</i></a><a class="w rv" href="/#c-beauty"><img src="/img/asiya-concept.jpg" alt="" loading="lazy"><span>Beauty-айдентики</span><i>↗</i></a><a class="w rv" href="/#c-fork"><img src="/img/fork-folder.jpg" alt="" loading="lazy"><span>Forkozado Work</span><i>↗</i></a><a class="w rv" href="/#c-logos"><img src="/img/mx-logo.png" alt="" loading="lazy"><span>Логотипи</span><i>↗</i></a><a class="w rv" href="/#c-mx"><img src="/img/mx-price-main.jpg" alt="" loading="lazy"><span>MAKER.MEDIAX</span><i>↗</i></a><a class="w rv" href="/#c-promo"><img src="/img/deni-valentine.jpg" alt="" loading="lazy"><span>Промо та HoReCa</span><i>↗</i></a></div>
   <h2 class="rv">Як працюємо</h2>
   <ol class="steps"><li class="rv"><span>01</span>Бриф і ціль</li><li class="rv"><span>02</span>Концепція</li><li class="rv"><span>03</span>Продакшн</li><li class="rv"><span>04</span>Запуск і підтримка</li></ol>
   <div class="cta rv"><div><b>Обговорити проєкт</b><span>Розкажи про задачу — запропоную рішення.</span></div><a href="/contact/">Контакти ↗</a></div>
