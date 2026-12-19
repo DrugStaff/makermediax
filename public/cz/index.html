@@ -134,6 +134,9 @@ html:not(.js) .statement .w{opacity:1}
 .about .bio{grid-column:6/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;color:var(--mute);font-size:17px;max-width:900px}
 .about .bio p{margin:0}
 .about .bio strong{color:var(--fg);font-weight:600}
+.about .bio mark{color:var(--fg);font-weight:600;background:linear-gradient(100deg,rgba(139,61,255,.42),rgba(255,59,48,.32)) no-repeat 0 82%/0% .5em;padding:0 .12em;margin:0 -.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.1s var(--ease) .35s}
+.about .bio p.hl mark,html:not(.anim) .about .bio mark{background-size:100% .5em}
+.about .bio em{font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:1.22em;line-height:1;letter-spacing:-.005em;color:var(--fg)}
 .lbl{grid-column:1/6;display:flex;flex-direction:column;gap:12px}
 .stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(20px,4vw,60px)}
 .stat{padding:28px 20px 0 0;display:flex;flex-direction:column;gap:6px}
@@ -480,11 +483,11 @@ html,body{overflow-x:clip}
     <p class="statement" id="statement" data-k="about.t2">Tvořím atmosféru, identitu a příběhy, které si lidé pamatují. Od prvního záběru po hotovou značku.</p>
     <div class="lbl" style="margin-top:20px"><span class="serif" style="font-size:clamp(26px,2.6vw,40px);line-height:1.1" data-k="about.t3">Romko Tsubera,<br>zakladatel MAKER.MEDIAX</span></div>
     <div class="bio" style="margin-top:20px">
-      <p data-rv data-k="about.t4">Fotit jsem začal v <strong>16 letech</strong>. Na Ukrajině: svatby, absolventská alba, ateliér, portréty a reportáže. Odtud pochází moje láska k opravdovým emocím a poctivému světlu.</p>
-      <p data-rv data-k="about.t5">Pak přišlo video, komerční obsah, grafický design a marketing. Při focení festivalů jsem se ocitl u DJ pultu, a tak vznikl <strong>DJ NOREN</strong>.</p>
-      <p data-rv data-k="about.t12">Za tu dobu jsem spolupracoval s hudebními umělci a natáčel jejich vystoupení: <strong>SAMUEL MORIERO</strong>, <strong>ElMefti</strong>, <strong>V$XV PRiNCE</strong>, <strong>ELYAPLUGG</strong>, <strong>UGLYSTEPHAN</strong>, <strong>KISLO-SLADKIY</strong>, <strong>FENDI-GLOCK</strong> a <strong>ERICKOSIMANS</strong>. Festivaly, pódium, hudba a okamžiky, které se nedají zopakovat.</p>
-      <p data-rv data-k="about.t6">Dnes je <strong>MAKER.MEDIAX</strong> nezávislá produkce v Česku, Německu a celé Evropě. Projekt vezmu od nápadu po hotový materiál: natáčení, střih, identita, tisk, sociální sítě.</p>
-      <p data-rv data-k="about.t7">Můj styl je filmový editorial: jemný kontrast, tlumené barvy, decentní filmové zrno. Základem je skutečná fotografie, grafika a AI jsou nástroje.</p>
+      <p data-rv data-k="about.t4">Fotit jsem začal v <mark>16&nbsp;letech</mark>. Na Ukrajině: svatby, absolventská alba, ateliér, portréty a reportáže. Odtud pochází moje láska k <em>opravdovým emocím</em> a <em>poctivému světlu</em>.</p>
+      <p data-rv data-k="about.t5">Pak přišlo <strong>video, komerční obsah, grafický design a marketing</strong>. Při focení festivalů jsem se ocitl u DJ pultu, a tak vznikl <mark>DJ&nbsp;NOREN</mark>.</p>
+      <p data-rv data-k="about.t12">Za tu dobu jsem spolupracoval s hudebními umělci a natáčel jejich vystoupení: <strong>SAMUEL MORIERO</strong>, <strong>ElMefti</strong>, <strong>V$XV PRiNCE</strong>, <strong>ELYAPLUGG</strong>, <strong>UGLYSTEPHAN</strong>, <strong>KISLO-SLADKIY</strong>, <strong>FENDI-GLOCK</strong> a <strong>ERICKOSIMANS</strong>. Festivaly, pódium, hudba a <em>okamžiky, které se nedají zopakovat</em>.</p>
+      <p data-rv data-k="about.t6">Dnes je <mark>MAKER.MEDIAX</mark> <strong>nezávislá produkce</strong> v Česku, Německu a celé Evropě. Projekt vezmu <em>od nápadu po hotový materiál</em>: natáčení, střih, identita, tisk, sociální sítě.</p>
+      <p data-rv data-k="about.t7">Můj styl je <mark>filmový editorial</mark>: jemný kontrast, tlumené barvy, decentní filmové zrno. <strong>Základem je skutečná fotografie</strong>, grafika a AI jsou nástroje.</p>
     </div>
     <div class="stats">
       <div class="stat" data-rv><b data-count="8" data-kn="about.n1">0</b><span data-k="about.t8">let ve fotografii</span></div>
@@ -1194,5 +1197,6 @@ if(c&&'IntersectionObserver' in window)new IntersectionObserver(function(e){cv=e
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){var a=bs[i];a.classList.remove('on');a.classList.add('out');i=(i+1)%bs.length;var b=bs[i];b.classList.remove('out');void b.offsetWidth;b.classList.add('on');setTimeout(function(){a.classList.remove('out')},700)},3200);
 })();
 </script>
+<script>(function(){var ps=document.querySelectorAll('.about .bio p');if(!('IntersectionObserver' in window)){ps.forEach(function(p){p.classList.add('hl')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('hl');io.unobserve(e.target)}})},{rootMargin:'0px 0px -18% 0px'});ps.forEach(function(p){io.observe(p)})})();</script>
 </body>
 </html>
