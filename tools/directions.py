@@ -155,7 +155,7 @@ h2{{margin:70px 0 22px;font:500 12px var(--M);letter-spacing:.3em;text-transform
 </html>
 '''
 for d in D:
-    if d['slug'] == 'visual-production': continue  # свій дизайн: tools/visual_page.py
+    if d['slug'] in ('visual-production', 'branding-marketing'): continue  # свій дизайн: tools/visual_page.py, tools/brand_page.py
     for k, L in LG.items():
         p = os.path.join(BASE, L['pre'].lstrip('/'), d['slug']); os.makedirs(p, exist_ok=True)
         open(os.path.join(p, 'index.html'), 'w').write(page(d, k))
@@ -174,4 +174,4 @@ for k, f in HOME.items():
     open(fp, 'w').write(h)
 print('ok')
 
-import sys; sys.path.insert(0, os.path.dirname(__file__)); import visual_page; visual_page.build()
+import sys; sys.path.insert(0, os.path.dirname(__file__)); import visual_page, brand_page; visual_page.build(); brand_page.build()
