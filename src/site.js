@@ -263,6 +263,14 @@ async function lead(req, env, ctx) {
   return jres({ ok: true });
 }
 
+// ── party tickets: the MMX panel renders them, guests see them on this domain ──
+// /<short>, /e/<event>, /q/<ticket>, /pr/<promoter> + their logos. Nothing else of the panel is reachable from here.
+const TICKET = /^\/(?:e\/[a-z0-9-]{2,48}|q\/[a-z0-9]{10,40}|pr\/[a-z0-9]{10,40})\/?$/;
+async function ticketPage(req, env, url, path = url.pathname) {
+  const to = new URL(path + url.search, url.origin);
+  return env.PANEL.fetch(new Request(to, req), { redirect: 'manual' });
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -297,7 +305,15 @@ export default {
       const u = ['', 'contact/', 'visual-production/', 'digital-development/', 'branding-marketing/'].map(grp).join('');
       return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${u}</urlset>`, { headers: { 'content-type': 'application/xml' } });
     }
-    const r = await env.ASSETS.fetch(req);
-    return r;
+    if (env.PANEL && ['GET', 'HEAD', 'POST'].includes(req.method)) {
+      if (TICKET.test(p) || (/^\/brand\/clients\/(montana|noren)[a-z-]*\.(webp|png|jpg)$/.test(p) && req.method !== 'POST')) return ticketPage(req, env, url);
+      // short party address, e.g. /bila-tma; an unknown one falls through to the site's own 404
+      const short = /^\/([a-z0-9][a-z0-9-]{2,47})\/?$/.exec(p);
+      if (short) {
+        const r = await ticketPage(req.method === 'POST' ? req.clone() : req, env, url, '/e/' + short[1]).catch(e => { console.log('panel unreachable', e); return null; });
+        if (r && r.status !== 404) return r;
+      }
+    }
+    return env.ASSETS.fetch(req);
   }
 };
