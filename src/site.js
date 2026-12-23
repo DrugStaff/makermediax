@@ -266,6 +266,8 @@ async function lead(req, env, ctx) {
 // ── party tickets: the MMX panel renders them, guests see them on this domain ──
 // /<short>, /e/<event>, /q/<ticket>, /pr/<promoter> + their logos. Nothing else of the panel is reachable from here.
 const TICKET = /^\/(?:e\/[a-z0-9-]{2,48}|q\/[a-z0-9]{10,40}|pr\/[a-z0-9]{10,40})\/?$/;
+// living posters: /ar/<code>, its files and the page's scripts
+const AR = /^\/ar\/(?:(?:scene|live|mind)\.js|[a-z0-9]{6}(?:\/(?:hit|[a-f0-9]{16}\.(?:jpg|mind|mp4|mp3)))?)\/?$/;
 async function ticketPage(req, env, url, path = url.pathname) {
   const to = new URL(path + url.search, url.origin);
   return env.PANEL.fetch(new Request(to, req), { redirect: 'manual' });
@@ -306,7 +308,7 @@ export default {
       return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${u}</urlset>`, { headers: { 'content-type': 'application/xml' } });
     }
     if (env.PANEL && ['GET', 'HEAD', 'POST'].includes(req.method)) {
-      if (TICKET.test(p) || (/^\/brand\/clients\/(montana|noren)[a-z-]*\.(webp|png|jpg)$/.test(p) && req.method !== 'POST')) return ticketPage(req, env, url);
+      if (TICKET.test(p) || AR.test(p) || (/^\/brand\/clients\/(montana|noren)[a-z-]*\.(webp|png|jpg)$/.test(p) && req.method !== 'POST')) return ticketPage(req, env, url);
       // short party address, e.g. /bila-tma; an unknown one falls through to the site's own 404
       const short = /^\/([a-z0-9][a-z0-9-]{2,47})\/?$/.exec(p);
       if (short) {
