@@ -2,7 +2,8 @@
 // Static page from ./public + overrides from D1 (texts, images, cases, SEO) edited in the MMX panel.
 // Media uploaded in the panel live in KV (MEDIA) and are served from /m/<id>.
 
-const LANGS = { ua: { path: '/', file: '/index.html', html: 'uk' }, en: { path: '/en/', file: '/en/index.html', html: 'en' }, cz: { path: '/cz/', file: '/cz/index.html', html: 'cs' } };
+// Портфоліо з кейсами (колишня головна) живе на /works/; нова головна (/) — статична tools/home_v3.py.
+const LANGS = { ua: { path: '/works/', file: '/works/index.html', html: 'uk' }, en: { path: '/en/works/', file: '/en/works/index.html', html: 'en' }, cz: { path: '/cz/works/', file: '/cz/works/index.html', html: 'cs' } };
 // SEO за замовчуванням (панель → SEO може перекрити title/desc для кожної мови)
 const SEO = {
   ua: { title: 'Romko Tsubera — фотограф, відеограф і дизайнер | MAKER.MEDIAX', desc: 'Фото, відео, сайти й брендинг у Чехії та Німеччині: концерти, артисти, портрети й реклама для бізнесу. Портфоліо Romko Tsubera — MAKER.MEDIAX.', locale: 'uk_UA' },
@@ -181,7 +182,7 @@ function rewriter(lang, st, env, url, edit, total) {
         ] };
         el.append(`
 <link rel="canonical" href="${page}">
-<link rel="alternate" hreflang="uk" href="${site}/"><link rel="alternate" hreflang="en" href="${site}/en/"><link rel="alternate" hreflang="cs" href="${site}/cz/"><link rel="alternate" hreflang="x-default" href="${site}/">
+<link rel="alternate" hreflang="uk" href="${site}/works/"><link rel="alternate" hreflang="en" href="${site}/en/works/"><link rel="alternate" hreflang="cs" href="${site}/cz/works/"><link rel="alternate" hreflang="x-default" href="${site}/works/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Romko Tsubera">
 <meta name="theme-color" content="#0A0A0C">
@@ -284,10 +285,10 @@ export default {
       const gh = env.GALLERY_HOST || 'gallery.mmediax.space';
       return Response.redirect('https://' + gh + p + url.search, 301);
     }
-    if ((p === '/' || p === '/index.html') && (req.method === 'GET' || req.method === 'HEAD')) return renderPage(req, env, url, 'ua');
-    for (const lg of ['en', 'cz']) {
-      if ((p === `/${lg}/` || p === `/${lg}` || p === `/${lg}/index.html`) && (req.method === 'GET' || req.method === 'HEAD')) {
-        if (p === `/${lg}`) return Response.redirect(url.origin + `/${lg}/` + url.search, 301);
+    for (const lg of ['ua', 'en', 'cz']) {
+      const b = lg === 'ua' ? '/works' : `/${lg}/works`;
+      if ((p === b + '/' || p === b || p === b + '/index.html') && (req.method === 'GET' || req.method === 'HEAD')) {
+        if (p === b) return Response.redirect(url.origin + b + '/' + url.search, 301);
         return renderPage(req, env, url, lg);
       }
     }
@@ -304,7 +305,7 @@ export default {
     if (p === '/sitemap.xml') {
       const day = new Date().toISOString().slice(0, 10);
       const grp = slug => { const p = ['/', '/en/', '/cz/'].map(x => x + slug); const al = `<xhtml:link rel="alternate" hreflang="uk" href="${O}${p[0]}"/><xhtml:link rel="alternate" hreflang="en" href="${O}${p[1]}"/><xhtml:link rel="alternate" hreflang="cs" href="${O}${p[2]}"/><xhtml:link rel="alternate" hreflang="x-default" href="${O}${p[0]}"/>`; return p.map(x => `<url><loc>${O}${x}</loc><lastmod>${day}</lastmod>${al}</url>`).join(''); };
-      const u = ['', 'contact/', 'visual-production/', 'digital-development/', 'branding-marketing/'].map(grp).join('');
+      const u = ['', 'works/', 'contact/', 'visual-production/', 'digital-development/', 'branding-marketing/'].map(grp).join('');
       return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${u}</urlset>`, { headers: { 'content-type': 'application/xml' } });
     }
     if (env.PANEL && ['GET', 'HEAD', 'POST'].includes(req.method)) {

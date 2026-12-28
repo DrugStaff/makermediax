@@ -8,7 +8,7 @@
 	"assets": {
 		"directory": "./public",
 		"binding": "ASSETS",
-		"run_worker_first": ["/", "/index.html", "/en", "/en/", "/en/index.html", "/cz", "/cz/", "/cz/index.html", "/m/*", "/api/*", "/fields.json", "/robots.txt", "/sitemap.xml", "/disk", "/disk/*"]
+		"run_worker_first": ["/works", "/works/", "/works/index.html", "/en/works", "/en/works/", "/en/works/index.html", "/cz/works", "/cz/works/", "/cz/works/index.html", "/m/*", "/api/*", "/fields.json", "/robots.txt", "/sitemap.xml", "/disk", "/disk/*"]
 	},
 	"observability": { "enabled": true },
 	// Тексти, кейси, SEO і заявки (ту саму базу бачить MMX панель)

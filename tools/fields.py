@@ -30,9 +30,9 @@ def collect(path):
                     v = [text_of(c).strip() for c in items]
                 vals[k] = {'attr': attr, 'v': v, 'tag': n.tag, 'node': n}
     return s, vals, secs
-ua_s, ua, secs_ua = collect('public/index.html')
-en_s, en, secs_en = collect('public/en/index.html')
-cz_s, cz, secs_cz = collect('public/cz/index.html')
+ua_s, ua, secs_ua = collect('public/works/index.html')
+en_s, en, secs_en = collect('public/en/works/index.html')
+cz_s, cz, secs_cz = collect('public/cz/works/index.html')
 from annotate import inner_html
 TYPES = {'data-k':'t','data-ki':'i','data-kp':'i','data-kh':'i','data-kn':'n','data-kc':'c','data-ka':'a','data-kl':'l'}
 fields = []

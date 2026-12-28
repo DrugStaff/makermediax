@@ -51,7 +51,7 @@ def page(k):
         return f'<div class="band {cls}"><div class="trk">{fr}</div></div>'
     strip = band(STRIP[:half], 'b1') + band(STRIP[half:], 'b2')
     steps = ''.join(f'<li class="st s{i}"><span>{i+1:02d}</span>{s}</li>' for i, s in enumerate(t['steps']))
-    works = ''.join(f'<a class="wc rv" href="{L["home"]}#{cid}"><div class="im"><img src="{img}" alt="" loading="lazy"></div><span class="tg"><em>{tag}</em> MAKER.MEDIAX</span><b>{nm[k]}</b><i>{t["view"]} ↗</i></a>' for cid, img, tag, nm in WORKS)
+    works = ''.join(f'<a class="wc rv" href="{L["home"]}works/#{cid}"><div class="im"><img src="{img}" alt="" loading="lazy"></div><span class="tg"><em>{tag}</em> MAKER.MEDIAX</span><b>{nm[k]}</b><i>{t["view"]} ↗</i></a>' for cid, img, tag, nm in WORKS)
     others = ''.join(f'<a class="ot" href="{L["pre"]}/{s}/"><small>{n}</small><b>{name}</b><i>→</i></a>' for s, n, name in OTHERS)
     phases = ''.join(f'<i class="ph" style="--a:{a}deg"><s></s></i>' for a in range(0, 360, 45))
     ld = json.dumps({"@context": "https://schema.org", "@type": "Service", "name": "Visual Production", "description": t['desc'], "url": url, "inLanguage": L['html'], "provider": {"@id": SITE + "/#studio"}, "areaServed": ["CZ", "DE"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Visual Production", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": nm, "description": d[k]}} for nm, _, _, d in SUBS]}}, ensure_ascii=False)
@@ -192,7 +192,7 @@ a{{color:inherit;text-decoration:none}}button{{font:inherit;color:inherit;backgr
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></svg>
-<header class="top"><a class="brand" href="{L['home']}">MAKER.MEDIAX</a><nav class="lg" aria-label="Language">{langs}</nav><div class="tb"><a class="ghost" href="{L['home']}#services">{t['back']}</a><a href="{L['pre']}/contact/">{t['cta_top']}</a></div></header>
+<header class="top"><a class="brand" href="{L['home']}">MAKER.MEDIAX</a><nav class="lg" aria-label="Language">{langs}</nav><div class="tb"><a class="ghost" href="{L['home']}#dirs">{t['back']}</a><a href="{L['pre']}/contact/">{t['cta_top']}</a></div></header>
 <section class="hero">
   <img class="po" src="/vid/hero-poster.jpg" alt="">
   <video id="hv" src="/vid/hero.mp4" poster="/vid/hero-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>

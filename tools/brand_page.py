@@ -313,11 +313,11 @@ def page(k):
     alt = ''.join(f'<link rel="alternate" hreflang="{LG[x]["html"]}" href="{SITE}{LG[x]["pre"]}/{SLUG}/">' for x in LG) + f'<link rel="alternate" hreflang="x-default" href="{SITE}/{SLUG}/">'
     langs = ''.join(f'<a href="{LG[x]["pre"]}/{SLUG}/" hreflang="{LG[x]["html"]}"{" class=on" if x == k else ""}>{ {"ua":"UA","en":"EN","cz":"CZ"}[x]}</a>' for x in LG)
     H = L['home']
-    hc = {pos: f'<a class="hc {pos} rv" href="{H}#{cid}"><img src="{img}" alt="{t["cards"][pos]}" loading="eager"><span><b>{t["cards"][pos]}</b>→</span></a>' for cid, img, pos in HERO_CARDS}
+    hc = {pos: f'<a class="hc {pos} rv" href="{H}works/#{cid}"><img src="{img}" alt="{t["cards"][pos]}" loading="eager"><span><b>{t["cards"][pos]}</b>→</span></a>' for cid, img, pos in HERO_CARDS}
     drips = ''.join(f'<i class="drip" style="left:{x}%;--h:{h}px"></i>' for x, h in [(22, 70), (41, 120), (63, 54), (78, 96)])
     rows = ''.join(f'<li class="rv" data-t="{nm}"><span class="n">{i+1:02d}</span><h3>{nm}</h3><p>{d[k]}</p><i>→</i><div class="bgm"><img src="{img}" alt="{nm}" loading="lazy"></div></li>' for i, (nm, img, d) in enumerate(SUBS))
     pvs = ''.join(f'<img src="{img}" alt="" loading="lazy">' for _, img, _ in SUBS)
-    rack = ''.join(f'<a class="wc rv" href="{H}#{cid}" style="transition-delay:{i*.07:.2f}s"><div class="im"><img src="{img}" alt="{nm}" loading="lazy"><span class="go">{t["view"]} ↗</span><div class="cap"><b>{nm}</b><span>{sub[k]}</span></div></div><div class="vl"><b>{lab[k]}</b><small>MMX {i+1:02d}</small></div></a>' for i, (cid, img, lab, nm, sub) in enumerate(WORKS))
+    rack = ''.join(f'<a class="wc rv" href="{H}works/#{cid}" style="transition-delay:{i*.07:.2f}s"><div class="im"><img src="{img}" alt="{nm}" loading="lazy"><span class="go">{t["view"]} ↗</span><div class="cap"><b>{nm}</b><span>{sub[k]}</span></div></div><div class="vl"><b>{lab[k]}</b><small>MMX {i+1:02d}</small></div></a>' for i, (cid, img, lab, nm, sub) in enumerate(WORKS))
     rnd = random.Random(5)
     stk = ''.join(f'<figure class="sk {c} rv" style="--r:{rnd.uniform(-9, 9):.1f}deg;transition-delay:{i*.06:.2f}s"><div class="in"><img src="/img/{f}" alt="{n}" loading="lazy"></div><figcaption>{n}</figcaption></figure>' for i, (f, n, c) in enumerate(LOGOS))
     stats = ''.join(f'<div class="rv"><b data-n="{n}">{n}</b><span>{s}</span></div>' for n, s in t['stats'])
@@ -343,7 +343,7 @@ def page(k):
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><a class="brand" href="{H}">Romko Tsubera<small>MAKER.MEDIAX</small></a><nav class="lg" aria-label="Language">{langs}</nav><div class="tb"><a class="gh" href="{H}#services">{t['back']}</a><a href="{L['pre']}/contact/">{t['cta_top']}</a></div></header>
+<header class="top"><a class="brand" href="{H}">Romko Tsubera<small>MAKER.MEDIAX</small></a><nav class="lg" aria-label="Language">{langs}</nav><div class="tb"><a class="gh" href="{H}#dirs">{t['back']}</a><a href="{L['pre']}/contact/">{t['cta_top']}</a></div></header>
 <main>
 <section class="hero wall" id="top">
   <h1 class="ttl">Branding <b>&amp;</b> Marketing</h1>
@@ -365,13 +365,13 @@ def page(k):
 </section>
 <section class="show" id="works">
   {tear(11, 't', '#C6FF3D')}
-  <div class="top2"><h2 class="rv">{t['show']}</h2><span class="tag rv" aria-hidden="true">Show<em>Room</em></span><div class="rt rv"><p>{t['show_p']}</p><a class="hb" href="{H}#works">{t['all']}{HEX}</a></div></div>
+  <div class="top2"><h2 class="rv">{t['show']}</h2><span class="tag rv" aria-hidden="true">Show<em>Room</em></span><div class="rt rv"><p>{t['show_p']}</p><a class="hb" href="{H}works/#works">{t['all']}{HEX}</a></div></div>
   <div class="line"></div>
   <div class="rack">{rack}</div>
   {tear(23, 'b', '#C6FF3D')}
 </section>
 <section class="lw wall">
-  <div class="hd rv"><h2>{t['logos']}</h2><a class="hb" href="{H}#c-logos">{t['logos_a']}{HEX}</a></div>
+  <div class="hd rv"><h2>{t['logos']}</h2><a class="hb" href="{H}works/#c-logos">{t['logos_a']}{HEX}</a></div>
   <p class="mono desc rv">{t['logos_p']}</p>
   <div class="stk">{stk}</div>
   <div class="stats">{stats}</div>
@@ -384,12 +384,12 @@ def page(k):
   <div class="hd rv"><h2>{t['ct']}</h2></div>
   <div class="row">
     <div class="rv"><span class="lab">{t['phone']}</span><a class="big" href="tel:+420728604363">+420 728 604 363</a><span class="lab">Telegram</span><a class="big" href="https://t.me/makermediaa" target="_blank" rel="noopener">@makermediaa</a><div class="soc">{soc}</div></div>
-    <div class="acts rv"><p class="lead">{t['ct_p']}</p><a class="main" href="{H}#contact">{t['brief']} →</a><a class="hb" href="{L['pre']}/contact/">{t['allc']}{HEX}</a></div>
+    <div class="acts rv"><p class="lead">{t['ct_p']}</p><a class="main" href="{H}works/#contact">{t['brief']} →</a><a class="hb" href="{L['pre']}/contact/">{t['allc']}{HEX}</a></div>
   </div>
   <nav class="oth" aria-label="{t['other']}">{others}</nav>
 </section>
 </main>
-<footer class="ft wall"><span class="tag" aria-hidden="true">Maker.MediaX</span><nav><a href="{H}">MAKER.MEDIAX</a><a href="{H}#works">Portfolio</a><a href="{L['pre']}/visual-production/">Visual</a><a href="{L['pre']}/digital-development/">Digital</a><a href="{L['pre']}/contact/">{t['allc']}</a><span>© 2026 Romko Tsubera</span></nav></footer>
+<footer class="ft wall"><span class="tag" aria-hidden="true">Maker.MediaX</span><nav><a href="{H}">MAKER.MEDIAX</a><a href="{H}works/#works">Portfolio</a><a href="{L['pre']}/visual-production/">Visual</a><a href="{L['pre']}/digital-development/">Digital</a><a href="{L['pre']}/contact/">{t['allc']}</a><span>© 2026 Romko Tsubera</span></nav></footer>
 <script>{JS}</script>
 <script defer src="https://mmx-panel.tsuberaromko.workers.dev/t.js" data-site="mmx"></script>
 </body>

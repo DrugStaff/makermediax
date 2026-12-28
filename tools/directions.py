@@ -62,11 +62,11 @@ def page(d, k):
     sites = ''
     for st in d.get('sites', []):
         pts = ''.join(f'<li>{x}</li>' for x in st['pts'][k])
-        bl = f'<a class="lk2" href="{L["home"]}#{st["case"]}">{t["brand"]} →</a>' if st['case'] else ''
+        bl = f'<a class="lk2" href="{L["home"]}works/#{st["case"]}">{t["brand"]} →</a>' if st['case'] else ''
         sites += f'<article class="site rv"><div class="dev"><div class="dk"><i></i><i></i><i></i><span>{st["host"]}</span><img src="{st["d"]}" alt="{st["name"]} — {st["host"]}" loading="lazy"></div><div class="ph"><img src="{st["m"]}" alt="" loading="lazy"></div></div><div class="sx"><small>{st["tag"][k]}</small><h3>{st["name"]}</h3><p>{st["about"][k]}</p><ul>{pts}</ul><div class="lks"><a class="lk" href="{st["url"]}" target="_blank" rel="noopener">{t["open"]} ↗</a>{bl}</div></div></article>'
     if sites: sites = f'<h2 class="rv">{t["sites"]}</h2>{sites}<p class="soon rv">{t["mine"]}</p>'
     if d['works']:
-        works = '<div class="wk">' + ''.join(f'<a class="w rv" href="{L["home"]}#{cid}"><img src="{img}" alt="" loading="lazy"><span>{nm[k]}</span><i>↗</i></a>' for cid, img, nm in d['works']) + '</div>'
+        works = '<div class="wk">' + ''.join(f'<a class="w rv" href="{L["home"]}works/#{cid}"><img src="{img}" alt="" loading="lazy"><span>{nm[k]}</span><i>↗</i></a>' for cid, img, nm in d['works']) + '</div>'
     else:
         works = f'<p class="soon rv">{t["soon"]}</p>'
     others = ''.join(f'<a class="o rv" href="{L["pre"]}/{o["slug"]}/" style="--a:{o["acc"]}"><small>{o["no"]}</small><b>{o["name"]}</b><i>→</i></a>' for o in D if o is not d)
@@ -143,7 +143,7 @@ h2{{margin:70px 0 22px;font:500 12px var(--M);letter-spacing:.3em;text-transform
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="{L['home']}">Romko Tsubera<small>MAKER.MEDIAX</small></a><nav class="lg" aria-label="Language">{langs}</nav><a class="back" href="{L['home']}#services">{t['back']}</a></header>
+<header class="top"><a class="brand" href="{L['home']}">Romko Tsubera<small>MAKER.MEDIAX</small></a><nav class="lg" aria-label="Language">{langs}</nav><a class="back" href="{L['home']}#dirs">{t['back']}</a></header>
 <section class="hero"><img src="{d['img']}" alt="" fetchpriority="high"><div class="hi"><div class="no">{d['no']} / 03 · {t['dirs']}</div><h1>{d['name']}</h1><p>{d['desc'][k]}</p><span class="sl">{d['slogan']}</span></div></section>
 <main>
   <h2 class="rv">{t['what']}</h2>
@@ -168,7 +168,7 @@ for d in D:
         p = os.path.join(BASE, L['pre'].lstrip('/'), d['slug']); os.makedirs(p, exist_ok=True)
         open(os.path.join(p, 'index.html'), 'w').write(page(d, k))
 # homepage block
-HOME = {'ua': 'index.html', 'en': 'en/index.html', 'cz': 'cz/index.html'}
+HOME = {'ua': 'works/index.html', 'en': 'en/works/index.html', 'cz': 'cz/works/index.html'}
 CSS = '\n.svc a.r{text-decoration:none;color:inherit}.svc .nm p{margin:10px 0 0;color:var(--mute);font-size:15px;max-width:42ch;line-height:1.5}.svc .r .tags{grid-column:auto;display:flex;flex-wrap:wrap;gap:6px;align-content:center}.svc .tags span{padding:5px 10px;border:1px solid var(--line);border-radius:99px;font-size:12px;line-height:1.3;white-space:nowrap}.svc li:hover .tags span{border-color:rgba(241,238,232,.35)}@media(max-width:900px){.svc .r .tags{grid-column:2/3}}\n'
 for k, f in HOME.items():
     fp = os.path.join(BASE, f); h = open(fp).read()
@@ -176,7 +176,7 @@ for k, f in HOME.items():
     for i, d in enumerate(D):
         n = i + 1
         tags = ''.join(f'<span>{s}</span>' for s, _ in d['subs'])
-        items += f'      <li data-img="{("" if k == "ua" else "../") + d["hov"]}" data-kh="services.xi{n}"><a class="r" href="{d["slug"]}/" data-ext><span class="mono" data-k="services.xn{n}">{d["no"]}</span><div class="nm"><h3 data-k="services.xt{n}">{d["name"]}</h3><p data-k="services.xd{n}">{d["desc"][k]}</p></div><span class="it tags" data-kl="services.xl{n}" data-klt="span">{tags}</span>{ARR}</a></li>\n'
+        items += f'      <li data-img="/{d["hov"]}" data-kh="services.xi{n}"><a class="r" href="{LG[k]["pre"]}/{d["slug"]}/" data-ext><span class="mono" data-k="services.xn{n}">{d["no"]}</span><div class="nm"><h3 data-k="services.xt{n}">{d["name"]}</h3><p data-k="services.xd{n}">{d["desc"][k]}</p></div><span class="it tags" data-kl="services.xl{n}" data-klt="span">{tags}</span>{ARR}</a></li>\n'
     h = re.sub(r'(<ul class="svc">\n)(.*?)(    </ul>)', lambda m: m.group(1) + items + m.group(3), h, count=1, flags=re.S)
     if '.svc a.r{' not in h: h = h.replace('.svc li{border-bottom:1px solid var(--line)}', '.svc li{border-bottom:1px solid var(--line)}' + CSS, 1)
     open(fp, 'w').write(h)

@@ -135,7 +135,7 @@ h2::after{{content:"";flex:1;height:1px;background:var(--line)}}
     <div class="stack">
       <button class="cd btn phn rv" id="cp" type="button" data-copy="+420728604363"><span class="ic">{ic('ph')}</span><span class="tx"><small>{t['phl']}</small><b>+420 728 604 363</b></span><i class="ar" id="cpl">{t['copy']}</i></button>
       <a class="cd vcd rv" href="/romko-tsubera.vcf" download><span class="ic">{ic('vc')}</span><span class="tx"><small>{t['vcfs']}</small><b>{t['vcf']}</b></span><i class="ar">↓</i></a>
-      <a class="cd brf rv" href="{t['home']}#contact"><span class="ic">{ic('br')}</span><span class="tx"><small>{t['briefs']}</small><b>{t['brief']}</b></span><i class="ar">→</i></a>
+      <a class="cd brf rv" href="{t['home']}works/#contact"><span class="ic">{ic('br')}</span><span class="tx"><small>{t['briefs']}</small><b>{t['brief']}</b></span><i class="ar">→</i></a>
     </div>
     <div class="qr rv">{QR}<small>{t['qr']}</small></div>
   </div>
