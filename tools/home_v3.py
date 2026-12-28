@@ -1,6 +1,6 @@
 # Нова головна (v3: неон + 3D) у трьох мовах. Шаблон: tools/home_v3.html (UA-тексти).
 # Старий головний з кейсами тепер живе на /works/ (портфоліо).
-import os, json
+import os, json, re
 BASE = os.path.join(os.path.dirname(__file__), '..', 'public')
 SITE = 'https://mmediax.space'
 LG = {'ua': dict(html='uk', pre='', loc='uk_UA'), 'en': dict(html='en', pre='/en', loc='en_US'), 'cz': dict(html='cs', pre='/cz', loc='cs_CZ')}
@@ -79,6 +79,16 @@ def build():
     tpl = open(os.path.join(os.path.dirname(__file__), 'home_v3.html'), encoding='utf-8').read()
     for i, k in enumerate(['ua', 'en', 'cz']):
         L = LG[k]; s = tpl
+        w = open(os.path.join(BASE, L['pre'].strip('/'), 'works', 'index.html'), encoding='utf-8').read()
+        def g(key):
+            m = re.search(r'<(\w+)[^>]*data-k="%s"[^>]*>(.*?)</\1>' % re.escape(key), w, re.S); return m.group(2).strip()
+        roles = re.search(r'data-kl="top.l1">(.*?)</span>', w, re.S).group(1)
+        role_i = re.search(r'<div class="roles"[^>]*><span>(.*?)</span>', w).group(1)
+        rep = {'{ROLE_I}': role_i, '{ROLES}': roles, '{ABOUT_LAB}': g('about.t1'), '{STATEMENT}': g('about.t2'),
+               '{SIG}': re.search(r'data-k="about.t3">(.*?)</span></div>', w, re.S).group(1),
+               '{T4}': g('about.t4'), '{T5}': g('about.t5'), '{T12}': g('about.t12'), '{T6}': g('about.t6'), '{T7}': g('about.t7'),
+               '{MX_LEAD}': g('c-mx.t3'), '{MX_QUOTE}': g('c-mx.t8'), '{FAN_HINT}': g('c-mx.t10')}
+        for a2, b2 in rep.items(): s = s.replace(a2, b2)
         if k != 'ua':
             for row in TR:
                 if row[0] not in s: print("  (no match)", k, row[0][:40])
